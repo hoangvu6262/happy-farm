@@ -1,6 +1,8 @@
 extends Node
 
 const PigActivity = preload("res://scripts/animals/pig_activity.gd")
+const SUN_ICON = preload("res://assets/ui/icons/sun.png")
+const MOON_ICON = preload("res://assets/ui/icons/moon.png")
 const MINUTES_PER_DAY: float = 1440.0
 const TICK_SECONDS: float = 0.2
 const DAWN_HOUR: float = 6.0
@@ -17,7 +19,8 @@ const STAGGER_SECONDS: float = 0.65
 @onready var _sun: DirectionalLight3D = $"../DirectionalLight3D"
 @onready var _environment: Environment = $"../WorldEnvironment".environment
 @onready var _lantern: OmniLight3D = $"../BarnLight"
-@onready var _time_label: Label = $"../FeedingHud/Clock/Card/Time"
+@onready var _time_label: Label = $"../FeedingHud/Clock/Card/Row/Time"
+@onready var _phase_icon: TextureRect = $"../FeedingHud/Clock/Card/Row/PhaseIcon"
 @onready var _day_sun_energy: float = _sun.light_energy
 @onready var _day_sun_color: Color = _sun.light_color
 @onready var _day_ambient_energy: float = _environment.ambient_light_energy
@@ -49,6 +52,9 @@ func _update_time() -> void:
 	var minutes := fposmod(_elapsed_minutes, MINUTES_PER_DAY)
 	var hour := minutes / 60.0
 	var night := hour < DAWN_HOUR or hour >= NIGHT_HOUR
+	var icon: Texture2D = MOON_ICON if night else SUN_ICON
+	if _phase_icon.texture != icon:
+		_phase_icon.texture = icon
 	if night != _is_night:
 		_is_night = night
 		_dispatch_pigs()

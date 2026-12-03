@@ -8,7 +8,7 @@ func _run() -> void:
 	root.add_child(pen)
 	var clock := pen.get_node("FarmClock")
 	var pig := pen.get_node("Pig_father") as Node3D
-	var label := pen.get_node("FeedingHud/Clock/Card/Time") as Label
+	var label := pen.get_node("FeedingHud/Clock/Card/Row/Time") as Label
 	var initial_position := pig.position
 	clock.call("advance_time", 83.0)
 	if not label.text.contains("Đêm") or pig.call("activity_text") != "Về chuồng":

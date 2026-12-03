@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://h4f0d0e2x8bf"]
 
+[ext_resource type="Theme" path="res://resources/farm_ui_theme.tres" id="farm_ui"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/heart.png" id="fullness_heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/sun.png" id="clock_sun"]
+
 [ext_resource type="PackedScene" uid="uid://ydn57tm53j17" path="res://assets/props/troughs/feeding_trough._low_poly_and_game-ready..glb" id="1_ibmro"]
 [ext_resource type="PackedScene" uid="uid://ctq0agh22wj7m" path="res://assets/animals/pigs/pig_spotted.glb" id="2_wmtd1"]
 [ext_resource type="PackedScene" uid="uid://cj68l0nmg5adi" path="res://assets/buildings/barn.glb" id="3_wmtd1"]
@@ -65,27 +69,6 @@ radial_segments = 11
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_FarmPath"]
 cull_mode = 2
 albedo_color = Color(0.59, 0.46, 0.31, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_FeedingHud"]
-bg_color = Color(0.18, 0.13, 0.085, 0.91)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_FullnessTrack"]
-bg_color = Color(0.36, 0.27, 0.18, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_FullnessFill"]
-bg_color = Color(0.57, 0.72, 0.36, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
 
 [node name="PigPen" type="Node3D" unique_id=644854245]
 
@@ -607,10 +590,10 @@ script = ExtResource("pig_selection_hud")
 visible = false
 offset_left = 18.0
 offset_top = 16.0
-offset_right = 198.0
+offset_right = 222.0
 offset_bottom = 77.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_FeedingHud")
+theme = ExtResource("farm_ui")
 
 [node name="Heading" type="Label" parent="FeedingHud/Card" unique_id=2031086542]
 layout_mode = 0
@@ -622,28 +605,37 @@ text = "Heo lớn"
 
 [node name="HungerLabel" type="Label" parent="FeedingHud/Card" unique_id=1482028618]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 28.0
 offset_top = 22.0
+mouse_filter = 2
 theme_override_font_sizes/font_size = 13
 text = "No 35%"
+
+[node name="Heart" type="TextureRect" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 23.0
+offset_right = 24.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = ExtResource("fullness_heart")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="FullnessBar" type="ProgressBar" parent="FeedingHud/Card" unique_id=1507173769]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 44.0
-offset_right = 170.0
+offset_right = 194.0
 offset_bottom = 52.0
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_FullnessTrack")
-theme_override_styles/fill = SubResource("StyleBoxFlat_FullnessFill")
 value = 35.0
 show_percentage = false
 
 [node name="Close" type="Button" parent="FeedingHud/Card" unique_id=1782126504]
 layout_mode = 0
-offset_left = 154.0
+offset_left = 178.0
 offset_top = 3.0
-offset_right = 176.0
+offset_right = 200.0
 offset_bottom = 24.0
 tooltip_text = "Đóng bảng trạng thái"
 focus_mode = 0
@@ -658,12 +650,25 @@ offset_bottom = 50.0
 mouse_filter = 2
 
 [node name="Card" type="PanelContainer" parent="FeedingHud/Clock" unique_id=1946863156]
-custom_minimum_size = Vector2(184, 32)
+custom_minimum_size = Vector2(214, 32)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_FeedingHud")
+theme = ExtResource("farm_ui")
 
-[node name="Time" type="Label" parent="FeedingHud/Clock/Card" unique_id=482814563]
+[node name="Row" type="HBoxContainer" parent="FeedingHud/Clock/Card"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="PhaseIcon" type="TextureRect" parent="FeedingHud/Clock/Card/Row"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("clock_sun")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Time" type="Label" parent="FeedingHud/Clock/Card/Row" unique_id=482814563]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_font_sizes/font_size = 14
@@ -678,6 +683,7 @@ offset_left = -68.0
 offset_top = 16.0
 offset_right = -18.0
 offset_bottom = 50.0
+theme = ExtResource("farm_ui")
 tooltip_text = "Tắt nhạc nền"
 focus_mode = 0
 toggle_mode = true
@@ -692,6 +698,7 @@ offset_left = -110.0
 offset_top = 16.0
 offset_right = -76.0
 offset_bottom = 50.0
+theme = ExtResource("farm_ui")
 tooltip_text = "Xem điều khiển"
 focus_mode = 0
 text = "?"

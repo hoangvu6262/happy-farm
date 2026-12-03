@@ -2,18 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/ui/farm_menu.gd" id="menu"]
 
-[sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.18, 0.13, 0.085, 0.98)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_left = 14
-corner_radius_bottom_right = 14
+[ext_resource type="Theme" path="res://resources/farm_ui_theme.tres" id="farm_ui"]
 
 [node name="FarmMenu" type="Control"]
 process_mode = 3
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme = ExtResource("farm_ui")
 script = ExtResource("menu")
 
 [node name="Shade" type="ColorRect" parent="."]
@@ -29,7 +25,6 @@ mouse_filter = 2
 
 [node name="PausePanel" type="PanelContainer" parent="Center"]
 custom_minimum_size = Vector2(278, 0)
-theme_override_styles/panel = SubResource("panel")
 
 [node name="Padding" type="MarginContainer" parent="Center/PausePanel"]
 theme_override_constants/margin_left = 24
@@ -68,7 +63,6 @@ text = "Tiếp tục"
 [node name="HelpPanel" type="PanelContainer" parent="Center"]
 visible = false
 custom_minimum_size = Vector2(320, 0)
-theme_override_styles/panel = SubResource("panel")
 
 [node name="Padding" type="MarginContainer" parent="Center/HelpPanel"]
 theme_override_constants/margin_left = 24

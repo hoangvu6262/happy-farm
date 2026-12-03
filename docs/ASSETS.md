@@ -147,6 +147,11 @@ The village stall uses produce and a grain sack from
 trough refill trips. The Avramania free pack is
 [CC0 1.0](../assets/props/Food_Market/License.txt).
 
+## Interface
+
+- [UI Pack – Adventure by Kenney](https://kenney.nl/assets/ui-pack-adventure) provides the button, panel and progress bar graphics in `assets/ui/buttons/` and `assets/ui/panels/`. [Bundled CC0 license](../assets/ui/kenney_ui-pack-adventure/License.txt).
+- [Seedling UI Farming Expansion by kitakitsksi / Project Genesis](https://kitakitsksi.itch.io/seedling-free-farming-ui-mini-sample) provides the heart, sun and moon icons in `assets/ui/icons/`. The original PNGs are used at reduced display sizes. [Bundled CC BY 4.0 license](../assets/ui/seedling-farming-expansion/LICENSE.md).
+
 ## Audio
 
 | Project file | Source | License |

@@ -36,6 +36,11 @@ Indicate any modifications made to these models when publishing the game.
 - Food & Market (Free Edition) by Avramania, [CC0 1.0](assets/props/Food_Market/License.txt).
 - Nature & Terrain and Village Builder (Free Editions) by Avramania, CC0 1.0. [Nature & Terrain license](assets/environment/Nature_Terrain/License.txt) · [Village Builder license](assets/environment/Village_Builder/License.txt).
 
+## Interface
+
+- [UI Pack – Adventure](https://kenney.nl/assets/ui-pack-adventure) by Kenney, [CC0](assets/ui/kenney_ui-pack-adventure/License.txt).
+- [Seedling UI Farming Expansion](https://kitakitsksi.itch.io/seedling-free-farming-ui-mini-sample) by kitakitsksi / Project Genesis (AI-assisted), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original icons displayed at reduced sizes. [Bundled license](assets/ui/seedling-farming-expansion/LICENSE.md).
+
 ## Audio
 
 - [Morning Dew](https://willosuna.itch.io/cozy-farm-music-pack) by Willosuna, used under the [Cozy Farm Music Pack license](assets/audio/music/LICENSE.txt).

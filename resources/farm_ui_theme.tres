@@ -1,0 +1,64 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_brown_dark.svg" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_brown.svg" id="button"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/progress_green_small.svg" id="progress"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/progress_transparent_small.svg" id="track"]
+
+[sub_resource type="StyleBoxTexture" id="wood_panel"]
+texture = ExtResource("panel")
+texture_margin_left = 8.0
+texture_margin_right = 8.0
+texture_margin_top = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="normal_button"]
+texture = ExtResource("button")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="hover_button"]
+texture = ExtResource("button")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.16, 1.11, 0.99, 1)
+
+[sub_resource type="StyleBoxTexture" id="pressed_button"]
+texture = ExtResource("button")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.83, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxTexture" id="fullness_fill"]
+texture = ExtResource("progress")
+texture_margin_left = 7.0
+texture_margin_right = 7.0
+content_margin_left = 0.0
+content_margin_right = 0.0
+
+[sub_resource type="StyleBoxTexture" id="fullness_track"]
+texture = ExtResource("track")
+texture_margin_left = 7.0
+texture_margin_right = 7.0
+
+[resource]
+Button/colors/font_color = Color(1, 0.95, 0.83, 1)
+Button/colors/font_hover_color = Color(1, 1, 0.94, 1)
+Button/colors/font_pressed_color = Color(1, 0.91, 0.72, 1)
+Button/styles/normal = SubResource("normal_button")
+Button/styles/hover = SubResource("hover_button")
+Button/styles/pressed = SubResource("pressed_button")
+Panel/styles/panel = SubResource("wood_panel")
+PanelContainer/styles/panel = SubResource("wood_panel")
+ProgressBar/styles/background = SubResource("fullness_track")
+ProgressBar/styles/fill = SubResource("fullness_fill")
