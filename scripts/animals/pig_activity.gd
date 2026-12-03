@@ -28,6 +28,7 @@ const ENERGY_RECOVERY: float = 4.0
 const HAPPINESS_CHANGE: float = 2.0
 
 enum FeedingState { NONE, APPROACH, EAT }
+enum GrowthStage { PIGLET, JUVENILE, ADULT }
 
 @export var route: PackedVector3Array
 @export var stop_durations: PackedFloat32Array
@@ -37,6 +38,9 @@ enum FeedingState { NONE, APPROACH, EAT }
 @export var feeding_trough_path: NodePath
 @export var water_trough_path: NodePath = NodePath("../WaterTrough/WaterInteraction")
 @export var display_name: String = "Heo"
+@export_range(0.0, 3650.0, 0.1) var starting_age_days: float = 4.0
+@export_range(1.0, 365.0, 0.1) var piglet_duration_days: float = 9.0
+@export_range(1.0, 365.0, 0.1) var juvenile_duration_days: float = 20.0
 @export var play_partner_path: NodePath
 
 @onready var _animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
@@ -45,6 +49,7 @@ enum FeedingState { NONE, APPROACH, EAT }
 @onready var _play_partner: Node3D = get_node_or_null(play_partner_path) as Node3D if not play_partner_path.is_empty() else null
 
 var hunger: float = 65.0
+var age_days: float = 0.0
 var thirst: float = 25.0
 var happiness: float = 60.0
 var energy: float = 100.0
@@ -66,6 +71,7 @@ var _barn_walking: bool = false
 var _night_rest: bool = false
 
 func _ready() -> void:
+	age_days = maxf(0.0, starting_age_days)
 	_wait_remaining = start_delay
 	_play_animation(IDLE)
 	_create_selection_target()
@@ -283,6 +289,30 @@ func _face(destination: Vector3, delta: float) -> void:
 	if not is_zero_approx(direction.x) or not is_zero_approx(direction.z):
 		var facing := atan2(direction.x, direction.z) + deg_to_rad(model_forward_offset_degrees)
 		rotation.y = rotate_toward(rotation.y, facing, TURN_SPEED * delta)
+
+func advance_age(days: float) -> void:
+	age_days += maxf(0.0, days)
+
+func growth_stage() -> GrowthStage:
+	if age_days < piglet_duration_days:
+		return GrowthStage.PIGLET
+	if age_days < piglet_duration_days + juvenile_duration_days:
+		return GrowthStage.JUVENILE
+	return GrowthStage.ADULT
+
+func growth_progress() -> float:
+	return clampf(age_days / (piglet_duration_days + juvenile_duration_days), 0.0, 1.0)
+
+func days_raised() -> float:
+	return maxf(0.0, age_days - starting_age_days)
+
+func days_until_next_stage() -> float:
+	match growth_stage():
+		GrowthStage.PIGLET:
+			return piglet_duration_days - age_days
+		GrowthStage.JUVENILE:
+			return piglet_duration_days + juvenile_duration_days - age_days
+	return 0.0
 
 func fullness() -> float:
 	return MAX_HUNGER - hunger

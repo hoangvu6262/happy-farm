@@ -94,6 +94,7 @@ stop_durations = PackedFloat32Array(3.5, 0.5, 2.4, 1)
 start_delay = 0.6
 feeding_trough_path = NodePath("../trough/FeedInteraction")
 display_name = "Heo bố"
+starting_age_days = 36.0
 
 [node name="Skeleton3D" parent="Pig_father/Sketchfab_model/ff5150d6a825427a9a9c1d86002fc269_fbx/Object_2/RootNode/8(C)_ Pig_White/Object_5" parent_id_path=PackedInt32Array(1539945809, 351106304) index="0" unique_id=723785624]
 bones/2/position = Vector3(-0.013859832, 1.0637312, -0.5986293)
@@ -324,6 +325,7 @@ walk_speed = 0.37
 start_delay = 1.4
 feeding_trough_path = NodePath("../Trough02/FeedInteraction")
 display_name = "Heo trưởng thành"
+starting_age_days = 29.0
 
 [node name="PigYoung" parent="." unique_id=1529751066 instance=ExtResource("2_wmtd1")]
 transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, -1.38, -0.15, 0.83)
@@ -334,6 +336,7 @@ walk_speed = 0.49
 start_delay = 2.1
 feeding_trough_path = NodePath("../Trough02/FeedInteraction")
 display_name = "Heo tơ"
+starting_age_days = 14.0
 
 [node name="Piglet" parent="." unique_id=598295069 instance=ExtResource("2_wmtd1")]
 transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 1.42, -0.15, 0.96)
@@ -608,61 +611,49 @@ one_shot = true
 [node name="FeedingHud" type="CanvasLayer" parent="." unique_id=1289727373]
 script = ExtResource("pig_selection_hud")
 
+[node name="HerdButton" type="Button" parent="FeedingHud"]
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 111.0
+offset_bottom = 48.0
+theme = ExtResource("farm_ui")
+text = "Đàn heo"
+
 [node name="Card" type="Panel" parent="FeedingHud" unique_id=1985767492]
 visible = false
 offset_left = 18.0
-offset_top = 16.0
-offset_right = 200.0
-offset_bottom = 170.0
+offset_top = 55.0
+offset_right = 190.0
+offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("farm_ui")
 
 [node name="Heading" type="LineEdit" parent="FeedingHud/Card" unique_id=2031086542]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 9.0
-offset_right = 148.0
-offset_bottom = 32.0
+offset_top = 7.0
+offset_right = 139.0
+offset_bottom = 30.0
 tooltip_text = "Nhập tên mới rồi nhấn Enter"
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_font_sizes/font_size = 13
 max_length = 32
 text = "Heo lớn"
 
-[node name="HungerLabel" type="Label" parent="FeedingHud/Card" unique_id=1482028618]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 35.0
-mouse_filter = 2
+[node name="Growth" type="Label" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 32.0
+offset_right = 162.0
+mouse_filter = 1
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_font_sizes/font_size = 12
-text = "No 35%"
-
-[node name="Heart" type="TextureRect" parent="FeedingHud/Card"]
-offset_left = 10.0
-offset_top = 37.0
-offset_right = 21.0
-offset_bottom = 48.0
-mouse_filter = 2
-texture = ExtResource("fullness_heart")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="FullnessBar" type="ProgressBar" parent="FeedingHud/Card" unique_id=1507173769]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 53.0
-offset_right = 172.0
-offset_bottom = 59.0
-mouse_filter = 2
-value = 35.0
-show_percentage = false
 
 [node name="Close" type="Button" parent="FeedingHud/Card" unique_id=1782126504]
 layout_mode = 0
-offset_left = 150.0
-offset_top = 9.0
-offset_right = 174.0
-offset_bottom = 32.0
+offset_left = 141.0
+offset_top = 7.0
+offset_right = 165.0
+offset_bottom = 30.0
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 0.94, 1)
 tooltip_text = "Đóng bảng trạng thái"
@@ -670,36 +661,115 @@ focus_mode = 0
 text = "×"
 flat = true
 
-[node name="Wellbeing" type="Label" parent="FeedingHud/Card"]
+
+[node name="Fullness" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 64.0
+offset_top = 52.0
+offset_right = 83.0
+mouse_filter = 1
+tooltip_text = "Độ no"
+
+[node name="Icon" type="TextureRect" parent="FeedingHud/Card/Fullness"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("feed_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="FeedingHud/Card/Fullness"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+[node name="Thirst" type="HBoxContainer" parent="FeedingHud/Card"]
+offset_left = 88.0
+offset_top = 52.0
+offset_right = 161.0
+mouse_filter = 1
+tooltip_text = "Độ khát"
+
+[node name="Icon" type="TextureRect" parent="FeedingHud/Card/Thirst"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("water_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="FeedingHud/Card/Thirst"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+[node name="Happiness" type="HBoxContainer" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 73.0
+offset_right = 83.0
+mouse_filter = 1
+tooltip_text = "Hạnh phúc"
+
+[node name="Icon" type="TextureRect" parent="FeedingHud/Card/Happiness"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("fullness_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="FeedingHud/Card/Happiness"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+[node name="Energy" type="HBoxContainer" parent="FeedingHud/Card"]
+offset_left = 88.0
+offset_top = 73.0
+offset_right = 161.0
+mouse_filter = 1
+tooltip_text = "Năng lượng"
+
+[node name="Icon" type="Label" parent="FeedingHud/Card/Energy"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+text = "⚡"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="FeedingHud/Card/Energy"]
+layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 
 [node name="Activity" type="Label" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 98.0
+offset_top = 95.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.66, 1)
 theme_override_font_sizes/font_size = 12
 
 [node name="CareActions" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 115.0
-offset_right = 172.0
-offset_bottom = 145.0
+offset_top = 110.0
+offset_right = 162.0
+offset_bottom = 132.0
 
 [node name="Eat" type="Button" parent="FeedingHud/Card/CareActions"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-text = "Đi ăn"
+theme_override_font_sizes/font_size = 11
+icon = ExtResource("feed_icon")
+icon_alignment = 1
+theme_override_constants/icon_max_width = 19
+tooltip_text = "Đi ăn"
 
 [node name="Drink" type="Button" parent="FeedingHud/Card/CareActions"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-text = "Đi uống"
+theme_override_font_sizes/font_size = 11
+icon = ExtResource("water_icon")
+icon_alignment = 1
+theme_override_constants/icon_max_width = 19
+tooltip_text = "Đi uống"
 
 [node name="Clock" type="CenterContainer" parent="FeedingHud" unique_id=970790694]
 anchors_preset = 10
@@ -810,6 +880,47 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
 text = "Chọn cám hoặc nước ở góc phải, rồi bấm máng cần nạp"
 horizontal_alignment = 1
+
+[node name="HerdPanel" type="PanelContainer" parent="FeedingHud"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -272.0
+offset_top = 58.0
+offset_right = 272.0
+offset_bottom = 350.0
+theme = ExtResource("farm_ui")
+
+[node name="Content" type="VBoxContainer" parent="FeedingHud/HerdPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="FeedingHud/HerdPanel/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="FeedingHud/HerdPanel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Đàn heo"
+
+[node name="Close" type="Button" parent="FeedingHud/HerdPanel/Content/Header"]
+layout_mode = 2
+text = "×"
+tooltip_text = "Đóng bảng đàn heo"
+
+[node name="Pigs" type="Tree" parent="FeedingHud/HerdPanel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 7
+column_titles_visible = true
+hide_root = true
+select_mode = 2
+theme_override_constants/v_separation = 5
+theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/title_button_font_size = 12
+
+[node name="HerdRefresh" type="Timer" parent="FeedingHud"]
+wait_time = 0.5
 
 [node name="FarmMenu" parent="FeedingHud" unique_id=833482462 instance=ExtResource("farm_menu")]
 layout_mode = 3

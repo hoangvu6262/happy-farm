@@ -10,6 +10,24 @@ func _run() -> void:
 		_fail("Camera rotation exposes the background at a viewport corner.")
 		return
 	var hud := pen.get_node("FeedingHud")
+	(hud.get_node("HerdButton") as Button).pressed.emit()
+	var herd := hud.get_node("HerdPanel/Content/Pigs") as Tree
+	var rows := herd.get_root().get_children()
+	var pig_count := 0
+	for child in pen.get_children():
+		if child.has_signal("selected"):
+			pig_count += 1
+	if rows.size() != pig_count or not herd.is_visible_in_tree():
+		_fail("The herd panel did not list every pig.")
+		return
+	if rows[0].get_text(3) != "100%" or rows[-1].get_text(3) != "13%" or rows[0].get_icon(4) == null or rows[0].get_icon(5) == null or rows[0].get_icon(6) == null:
+		_fail("The herd panel did not show growth progress and the three care icons.")
+		return
+	rows[0].select(0)
+	herd.item_selected.emit()
+	if herd.is_visible_in_tree() or not (hud.get_node("Card") as Panel).visible:
+		_fail("Selecting a herd row did not open the pig card.")
+		return
 	var first_pig := pen.get_node("Pig_father")
 	var other_pig := pen.get_node("PigAdult")
 	var other_name: String = other_pig.get("display_name")
@@ -86,14 +104,15 @@ func _run() -> void:
 		_fail("Escape did not open the pause menu and stop the simulation.")
 		return
 	var paused_thirst: float = first_pig.get("thirst")
+	var paused_age: float = first_pig.get("age_days")
 	var paused_position: Vector3 = (first_pig as Node3D).position
 	await create_timer(0.5, true).timeout
-	if float(first_pig.get("thirst")) != paused_thirst or (first_pig as Node3D).position != paused_position:
+	if float(first_pig.get("thirst")) != paused_thirst or float(first_pig.get("age_days")) != paused_age or (first_pig as Node3D).position != paused_position:
 		_fail("The pig continued to simulate while the game was paused.")
 		return
 	(menu.get_node("Center/PausePanel/Padding/Items/Resume") as Button).pressed.emit()
 	await create_timer(0.5).timeout
-	if paused or menu.visible or float(first_pig.get("thirst")) <= paused_thirst:
+	if paused or menu.visible or float(first_pig.get("thirst")) <= paused_thirst or float(first_pig.get("age_days")) <= paused_age:
 		_fail("Resume did not restart the simulation.")
 		return
 	print("Pig selection, care, empty troughs, rest and pause/resume verified.")

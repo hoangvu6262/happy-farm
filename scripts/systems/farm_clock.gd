@@ -44,7 +44,11 @@ func _ready() -> void:
 	tick.start()
 
 func advance_time(real_seconds: float) -> void:
-	_elapsed_minutes += maxf(real_seconds, 0.0) * MINUTES_PER_DAY / day_length_seconds
+	var days := maxf(real_seconds, 0.0) / day_length_seconds
+	_elapsed_minutes += days * MINUTES_PER_DAY
+	for pig in _pigs:
+		if is_instance_valid(pig):
+			pig.advance_age(days)
 	_update_time()
 
 func _update_time() -> void:

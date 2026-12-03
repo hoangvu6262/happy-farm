@@ -820,7 +820,7 @@ Goal: Implement a meaningful animal lifecycle.
 
 ## GAME-033 — Animal Age and Growth Data
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-032
 
@@ -836,6 +836,15 @@ Acceptance criteria:
 - Age follows simulation time.
 - Growth stages are configurable.
 - Growth progress remains valid.
+
+Each pig has a starting age and configurable piglet and juvenile durations.
+The prototype groups ages below 9 game days as piglet, from 9 to under 29
+as juvenile, and from 29 as adult. The farm clock advances age and growth
+progress stays within 0–100%. Godot 4.7.2 headless verified configurable
+stage boundaries, ages advancing together, pause/resume, negative time,
+and capped growth progress. The pig card shows elapsed days since joining
+the farm and the countdown to the next stage. GAME-032 is still in visual review. Model
+scaling belongs to GAME-034 and care-based growth to GAME-035.
 
 ## GAME-034 — Visual Growth
 
