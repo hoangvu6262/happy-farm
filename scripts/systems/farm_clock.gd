@@ -1,0 +1,83 @@
+extends Node
+
+const PigActivity = preload("res://scripts/animals/pig_activity.gd")
+const MINUTES_PER_DAY: float = 1440.0
+const TICK_SECONDS: float = 0.2
+const DAWN_HOUR: float = 6.0
+const NIGHT_HOUR: float = 19.0
+const NIGHT_LIGHT_COLOR: Color = Color(0.56, 0.67, 1.0)
+const NIGHT_AMBIENT_COLOR: Color = Color(0.48, 0.59, 0.9)
+const STAGGER_SECONDS: float = 0.65
+
+@export_range(0.0, 23.99) var start_hour: float = 8.0
+@export_range(30.0, 1200.0) var day_length_seconds: float = 180.0
+@export var barn_entry: PackedVector3Array
+@export var resting_spots: PackedVector3Array
+
+@onready var _sun: DirectionalLight3D = $"../DirectionalLight3D"
+@onready var _environment: Environment = $"../WorldEnvironment".environment
+@onready var _lantern: OmniLight3D = $"../BarnLight"
+@onready var _time_label: Label = $"../FeedingHud/Clock/Card/Time"
+@onready var _day_sun_energy: float = _sun.light_energy
+@onready var _day_sun_color: Color = _sun.light_color
+@onready var _day_ambient_energy: float = _environment.ambient_light_energy
+@onready var _day_ambient_color: Color = _environment.ambient_light_color
+
+var _pigs: Array[PigActivity] = []
+var _elapsed_minutes: float
+var _is_night: bool = false
+
+func _ready() -> void:
+	for child in get_parent().get_children():
+		var pig := child as PigActivity
+		if pig != null:
+			_pigs.append(pig)
+	_elapsed_minutes = start_hour * 60.0
+	_update_time()
+	var tick := Timer.new()
+	tick.wait_time = TICK_SECONDS
+	add_child(tick)
+	tick.timeout.connect(advance_time.bind(TICK_SECONDS))
+	tick.start()
+
+func advance_time(real_seconds: float) -> void:
+	_elapsed_minutes += maxf(real_seconds, 0.0) * MINUTES_PER_DAY / day_length_seconds
+	_update_time()
+
+func _update_time() -> void:
+	var day := floori(_elapsed_minutes / MINUTES_PER_DAY) + 1
+	var minutes := fposmod(_elapsed_minutes, MINUTES_PER_DAY)
+	var hour := minutes / 60.0
+	var night := hour < DAWN_HOUR or hour >= NIGHT_HOUR
+	if night != _is_night:
+		_is_night = night
+		_dispatch_pigs()
+
+	var phase := "Ngày"
+	if night:
+		phase = "Đêm"
+	elif hour < 9.0:
+		phase = "Sáng"
+	elif hour >= 17.0:
+		phase = "Chiều"
+	var caption := "Ngày %d · %02d:%02d · %s" % [day, floori(hour), floori(minutes) % 60, phase]
+	if _time_label.text != caption:
+		_time_label.text = caption
+
+	var daylight := smoothstep(5.5, 7.5, hour) * (1.0 - smoothstep(17.0, 20.0, hour))
+	_sun.light_energy = lerpf(0.14, _day_sun_energy, daylight)
+	_sun.light_color = NIGHT_LIGHT_COLOR.lerp(_day_sun_color, daylight)
+	_environment.ambient_light_energy = lerpf(0.26, _day_ambient_energy, daylight)
+	_environment.ambient_light_color = NIGHT_AMBIENT_COLOR.lerp(_day_ambient_color, daylight)
+	_lantern.light_energy = (1.0 - daylight) * 0.65
+
+func _dispatch_pigs() -> void:
+	if barn_entry.is_empty() or resting_spots.is_empty():
+		return
+	for i in mini(_pigs.size(), resting_spots.size()):
+		var path := barn_entry.duplicate()
+		if _is_night:
+			path.append(resting_spots[i])
+		else:
+			path.reverse()
+		_pigs[i].set_barn_route(path, float(i) * STAGGER_SECONDS, _is_night)

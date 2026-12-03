@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/trough_feed.gd" id="1_feed"]
+[ext_resource type="AudioStream" path="res://assets/audio/feed_pour.wav" id="2_pour"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Trough"]
+size = Vector3(2.27, 0.74, 1.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Feed"]
+albedo_color = Color(0.75, 0.51, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_Feed"]
+material = SubResource("StandardMaterial3D_Feed")
+size = Vector3(1.95, 0.12, 0.64)
+
+[node name="FeedInteraction" type="Area3D"]
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_feed")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_Trough")
+
+[node name="Feed" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.048, 0)
+visible = false
+mesh = SubResource("BoxMesh_Feed")
+
+[node name="FeedingSpot" type="Marker3D" parent="."]
+position = Vector3(0, 0, -1.25)
+
+[node name="Hint" type="Label3D" parent="."]
+visible = false
+billboard = 1
+fixed_size = true
+pixel_size = 0.002
+modulate = Color(1, 0.95, 0.82, 1)
+outline_modulate = Color(0.15, 0.10, 0.05, 1)
+font_size = 19
+outline_size = 6
+
+[node name="PourSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_pour")
+volume_db = -14.0
+bus = &"SFX"

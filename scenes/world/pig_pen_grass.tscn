@@ -1,0 +1,290 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/quaternius_nature/glTF/Grass_Small.gltf" id="1_grass"]
+
+[node name="GrassPatches" type="Node3D"]
+
+[node name="Grass01" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -3.65, -0.15, -2.8)
+
+[node name="Grass02" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.1896, 0, 0.4842, 0, 0.52, 0, -0.4842, 0, -0.1896, -3.82, -0.15, -2.645)
+
+[node name="Grass03" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4332, 0, -0.4006, 0, 0.59, 0, 0.4006, 0, -0.4332, -3.622, -0.15, -3.124)
+
+[node name="Grass04" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4409, 0, -0.2137, 0, 0.49, 0, 0.2137, 0, 0.4409, -3.408, -0.15, -2.484)
+
+[node name="Grass05" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.0437, 0, 0.5583, 0, 0.56, 0, -0.5583, 0, 0.0437, -4.103, -0.15, -2.88)
+
+[node name="Grass06" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4401, 0, -0.1338, 0, 0.46, 0, 0.1338, 0, -0.4401, -3.216, -0.15, -3.076)
+
+[node name="Grass07" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.3284, 0, -0.416, 0, 0.53, 0, 0.416, 0, 0.3284, -3.796, -0.15, -2.256)
+
+[node name="Grass08" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.303, 0, 0.5179, 0, 0.6, 0, -0.5179, 0, 0.303, -3.93, -0.15, -3.34)
+
+[node name="Grass09" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4939, 0, 0.0778, 0, 0.5, 0, -0.0778, 0, -0.4939, -3.039, -0.15, -2.577)
+
+[node name="Grass10" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4909, 0, 0.4106, 0, 0.64, 0, -0.4106, 0, 0.4909, -3.55, -0.15, 0.95)
+
+[node name="Grass11" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6227, 0, 0.341, 0, 0.71, 0, -0.341, 0, -0.6227, -3.778, -0.15, 0.923)
+
+[node name="Grass12" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.0995, 0, -0.7736, 0, 0.78, 0, 0.7736, 0, -0.0995, -3.286, -0.15, 0.76)
+
+[node name="Grass13" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.6596, 0, 0.1651, 0, 0.68, 0, -0.1651, 0, 0.6596, -3.631, -0.15, 1.34)
+
+[node name="Grass14" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4349, 0, 0.6111, 0, 0.75, 0, -0.6111, 0, -0.4349, -3.785, -0.15, 0.554)
+
+[node name="Grass15" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.3557, 0, -0.544, 0, 0.65, 0, 0.544, 0, -0.3557, -3.058, -0.15, 1.099)
+
+[node name="Grass16" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.7048, 0, -0.1472, 0, 0.72, 0, 0.1472, 0, 0.7048, -4.058, -0.15, 1.194)
+
+[node name="Grass17" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.1315, 0, 0.779, 0, 0.79, 0, -0.779, 0, -0.1315, -3.324, -0.15, 0.385)
+
+[node name="Grass18" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.5917, 0, -0.355, 0, 0.69, 0, 0.355, 0, -0.5917, -3.32, -0.15, 1.559)
+
+[node name="Grass19" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.0813, 0, 0.4528, 0, 0.46, 0, -0.4528, 0, 0.0813, -1.5, -0.15, -3.35)
+
+[node name="Grass20" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.5199, 0, -0.103, 0, 0.53, 0, 0.103, 0, -0.5199, -1.628, -0.15, -3.541)
+
+[node name="Grass21" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.3231, 0, -0.5055, 0, 0.6, 0, 0.5055, 0, 0.3231, -1.184, -0.15, -3.274)
+
+[node name="Grass22" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.2941, 0, 0.4043, 0, 0.5, 0, -0.4043, 0, 0.2941, -1.849, -0.15, -3.157)
+
+[node name="Grass23" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.5515, 0, 0.1442, 0, 0.57, 0, -0.1442, 0, -0.5515, -1.353, -0.15, -3.786)
+
+[node name="Grass24" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.0551, 0, -0.4668, 0, 0.47, 0, 0.4668, 0, 0.0551, -1.292, -0.15, -2.88)
+
+[node name="Grass25" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4763, 0, 0.2544, 0, 0.54, 0, -0.2544, 0, 0.4763, -2.016, -0.15, -3.575)
+
+[node name="Grass26" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4638, 0, 0.3962, 0, 0.61, 0, -0.3962, 0, -0.4638, -0.924, -0.15, -3.547)
+
+[node name="Grass27" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.1671, 0, -0.4818, 0, 0.51, 0, 0.4818, 0, -0.1671, -1.812, -0.15, -2.779)
+
+[node name="Grass28" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.3224, 0, 0.5644, 0, 0.65, 0, -0.5644, 0, -0.3224, 1.75, -0.15, -3.5)
+
+[node name="Grass29" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.452, 0, -0.5605, 0, 0.72, 0, 0.5605, 0, -0.452, 1.811, -0.15, -3.722)
+
+[node name="Grass30" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.7534, 0, -0.2376, 0, 0.79, 0, 0.2376, 0, 0.7534, 1.898, -0.15, -3.211)
+
+[node name="Grass31" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.0467, 0, 0.6884, 0, 0.69, 0, -0.6884, 0, -0.0467, 1.376, -0.15, -3.639)
+
+[node name="Grass32" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6873, 0, -0.3243, 0, 0.76, 0, 0.3243, 0, -0.6873, 2.176, -0.15, -3.673)
+
+[node name="Grass33" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4799, 0, -0.4531, 0, 0.66, 0, 0.4531, 0, 0.4799, 1.53, -0.15, -3.035)
+
+[node name="Grass34" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.2732, 0, 0.677, 0, 0.73, 0, -0.677, 0, 0.2732, 1.584, -0.15, -4.038)
+
+[node name="Grass35" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.8, 0, 0.0083, 0, 0.8, 0, -0.0083, 0, -0.8, 2.275, -0.15, -3.192)
+
+[node name="Grass36" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.2484, 0, -0.6544, 0, 0.7, 0, 0.6544, 0, 0.2484, 1.114, -0.15, -3.363)
+
+[node name="Grass37" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4407, 0, 0.1635, 0, 0.47, 0, -0.1635, 0, -0.4407, 3.48, -0.15, -1.6)
+
+[node name="Grass38" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.0097, 0, -0.5399, 0, 0.54, 0, 0.5399, 0, 0.0097, 3.688, -0.15, -1.699)
+
+[node name="Grass39" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.5639, 0, 0.2326, 0, 0.61, 0, -0.2326, 0, 0.5639, 3.358, -0.15, -1.299)
+
+[node name="Grass40" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.3529, 0, 0.3681, 0, 0.51, 0, -0.3681, 0, -0.3529, 3.341, -0.15, -1.973)
+
+[node name="Grass41" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.2435, 0, -0.5264, 0, 0.58, 0, 0.5264, 0, -0.2435, 3.889, -0.15, -1.39)
+
+[node name="Grass42" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4791, 0, -0.0288, 0, 0.48, 0, 0.0288, 0, 0.4791, 2.984, -0.15, -1.464)
+
+[node name="Grass43" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.1694, 0, 0.5233, 0, 0.55, 0, -0.5233, 0, -0.1694, 3.78, -0.15, -2.077)
+
+[node name="Grass44" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4797, 0, -0.3928, 0, 0.62, 0, 0.3928, 0, -0.4797, 3.589, -0.15, -1.001)
+
+[node name="Grass45" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4535, 0, -0.2545, 0, 0.52, 0, 0.2545, 0, 0.4535, 2.962, -0.15, -1.993)
+
+[node name="Grass46" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6219, 0, -0.221, 0, 0.66, 0, 0.221, 0, -0.6219, 3.55, -0.15, 1.42)
+
+[node name="Grass47" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4784, 0, -0.5514, 0, 0.73, 0, 0.5514, 0, 0.4784, 3.76, -0.15, 1.513)
+
+[node name="Grass48" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.3716, 0, 0.7085, 0, 0.8, 0, -0.7085, 0, 0.3716, 3.242, -0.15, 1.524)
+
+[node name="Grass49" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6958, 0, 0.0768, 0, 0.7, 0, -0.0768, 0, -0.6958, 3.742, -0.15, 1.071)
+
+[node name="Grass50" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.2004, 0, -0.7435, 0, 0.77, 0, 0.7435, 0, 0.2004, 3.658, -0.15, 1.867)
+
+[node name="Grass51" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.5388, 0, 0.3982, 0, 0.67, 0, -0.3982, 0, 0.5388, 3.123, -0.15, 1.133)
+
+[node name="Grass52" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6265, 0, 0.3938, 0, 0.74, 0, -0.3938, 0, -0.6265, 4.107, -0.15, 1.336)
+
+[node name="Grass53" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.1514, 0, -0.7957, 0, 0.81, 0, 0.7957, 0, -0.1514, 3.168, -0.15, 1.893)
+
+[node name="Grass54" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.6979, 0, 0.1307, 0, 0.71, 0, -0.1307, 0, 0.6979, 3.51, -0.15, 0.771)
+
+[node name="Grass55" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.2438, 0, -0.4135, 0, 0.48, 0, 0.4135, 0, -0.2438, -1.7, -0.15, 3.28)
+
+[node name="Grass56" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.543, 0, -0.0874, 0, 0.55, 0, 0.0874, 0, 0.543, -1.633, -0.15, 3.5)
+
+[node name="Grass57" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.1314, 0, 0.6059, 0, 0.62, 0, -0.6059, 0, -0.1314, -1.98, -0.15, 3.114)
+
+[node name="Grass58" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.433, 0, -0.2879, 0, 0.52, 0, 0.2879, 0, -0.433, -1.31, -0.15, 3.198)
+
+[node name="Grass59" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4833, 0, -0.3384, 0, 0.59, 0, 0.3384, 0, 0.4833, -1.968, -0.15, 3.654)
+
+[node name="Grass60" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.1154, 0, 0.4762, 0, 0.49, 0, -0.4762, 0, 0.1154, -1.761, -0.15, 2.769)
+
+[node name="Grass61" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.5549, 0, -0.0756, 0, 0.56, 0, 0.0756, 0, -0.5549, -1.273, -0.15, 3.647)
+
+[node name="Grass62" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.3068, 0, -0.5503, 0, 0.63, 0, 0.5503, 0, 0.3068, -2.308, -0.15, 3.299)
+
+[node name="Grass63" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.337, 0, 0.4091, 0, 0.53, 0, -0.4091, 0, 0.337, -1.234, -0.15, 2.826)
+
+[node name="Grass64" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.1093, 0, -0.661, 0, 0.67, 0, 0.661, 0, 0.1093, 1.25, -0.15, 3.37)
+
+[node name="Grass65" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.6358, 0, 0.3785, 0, 0.74, 0, -0.3785, 0, 0.6358, 1.127, -0.15, 3.564)
+
+[node name="Grass66" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6396, 0, 0.497, 0, 0.81, 0, -0.497, 0, -0.6396, 1.193, -0.15, 3.05)
+
+[node name="Grass67" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.2013, 0, -0.6809, 0, 0.71, 0, 0.6809, 0, -0.2013, 1.566, -0.15, 3.612)
+
+[node name="Grass68" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.7771, 0, 0.0668, 0, 0.78, 0, -0.0668, 0, 0.7771, 0.792, -0.15, 3.41)
+
+[node name="Grass69" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.3012, 0, 0.6097, 0, 0.68, 0, -0.6097, 0, -0.3012, 1.597, -0.15, 2.991)
+
+[node name="Grass70" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.505, 0, -0.5545, 0, 0.75, 0, 0.5545, 0, -0.505, 1.25, -0.15, 3.933)
+
+[node name="Grass71" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.7658, 0, -0.2931, 0, 0.82, 0, 0.2931, 0, 0.7658, 0.839, -0.15, 2.922)
+
+[node name="Grass72" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.0055, 0, 0.72, 0, 0.72, 0, -0.72, 0, -0.0055, 1.898, -0.15, 3.426)
+
+[node name="Grass73" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.3715, 0, -0.3195, 0, 0.49, 0, 0.3195, 0, 0.3715, -2.12, -0.15, -0.75)
+
+[node name="Grass74" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.1853, 0, 0.5285, 0, 0.56, 0, -0.5285, 0, 0.1853, -2.249, -0.15, -0.731)
+
+[node name="Grass75" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6296, 0, -0.0226, 0, 0.63, 0, 0.0226, 0, -0.6296, -2.004, -0.15, -0.892)
+
+[node name="Grass76" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.2108, 0, -0.4863, 0, 0.53, 0, 0.4863, 0, 0.2108, -2.107, -0.15, -0.525)
+
+[node name="Grass77" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4256, 0, 0.4229, 0, 0.6, 0, -0.4229, 0, 0.4256, -2.306, -0.15, -0.931)
+
+[node name="Grass78" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4575, 0, 0.2017, 0, 0.5, 0, -0.2017, 0, -0.4575, -1.829, -0.15, -0.741)
+
+[node name="Grass79" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.024, 0, -0.5695, 0, 0.57, 0, 0.5695, 0, -0.024, -2.361, -0.15, -0.542)
+
+[node name="Grass80" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.6799, 0, -0.0094, 0, 0.68, 0, 0.0094, 0, 0.6799, 2.13, -0.15, 1.02)
+
+[node name="Grass81" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.2638, 0, 0.7021, 0, 0.75, 0, -0.7021, 0, -0.2638, 2.032, -0.15, 0.935)
+
+[node name="Grass82" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6096, 0, -0.5484, 0, 0.82, 0, 0.5484, 0, -0.6096, 2.314, -0.15, 1.015)
+
+[node name="Grass83" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.6435, 0, -0.3229, 0, 0.72, 0, 0.3229, 0, 0.6435, 1.968, -0.15, 1.176)
+
+[node name="Grass84" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.0725, 0, 0.7867, 0, 0.79, 0, -0.7867, 0, 0.0725, 2.146, -0.15, 0.76)
+
+[node name="Grass85" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.6629, 0, -0.1915, 0, 0.69, 0, 0.1915, 0, -0.6629, 2.313, -0.15, 1.246)
+
+[node name="Grass86" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.3879, 0, 0.3155, 0, 0.5, 0, -0.3155, 0, 0.3879, -1.65, -0.15, 2.05)
+
+[node name="Grass87" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.4961, 0, 0.2807, 0, 0.57, 0, -0.2807, 0, -0.4961, -1.649, -0.15, 1.92)
+
+[node name="Grass88" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.0903, 0, -0.6336, 0, 0.64, 0, 0.6336, 0, -0.0903, -1.526, -0.15, 2.186)
+
+[node name="Grass89" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.5256, 0, 0.1239, 0, 0.54, 0, -0.1239, 0, 0.5256, -1.874, -0.15, 2.029)
+
+[node name="Grass90" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.3468, 0, 0.5018, 0, 0.61, 0, -0.5018, 0, -0.3468, -1.443, -0.15, 1.893)
+
+[node name="Grass91" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.1312, 0, 0.6774, 0, 0.69, 0, -0.6774, 0, 0.1312, 1.83, -0.15, 2.07)
+
+[node name="Grass92" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.7475, 0, -0.1374, 0, 0.76, 0, 0.1374, 0, -0.7475, 1.929, -0.15, 1.986)
+
+[node name="Grass93" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4373, 0, -0.7054, 0, 0.83, 0, 0.7054, 0, 0.4373, 1.807, -0.15, 2.252)
+
+[node name="Grass94" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(0.4375, 0, 0.5844, 0, 0.73, 0, -0.5844, 0, 0.4375, 1.699, -0.15, 1.887)
+
+[node name="Grass95" parent="." instance=ExtResource("1_grass")]
+transform = Transform3D(-0.7711, 0, 0.213, 0, 0.8, 0, -0.213, 0, -0.7711, 2.084, -0.15, 2.124)

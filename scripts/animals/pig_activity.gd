@@ -1,0 +1,282 @@
+extends Node3D
+
+signal selected(pig: Node3D)
+
+const TroughFeed = preload("res://scripts/systems/trough_feed.gd")
+const IDLE: StringName = &"idle"
+const WALK: StringName = &"walk"
+const LYING_POSE_SOURCE: StringName = &"Death"
+const PLAY_PUSH: StringName = &"attack"
+const PLAY_MIN_DISTANCE: float = 0.30
+const PLAY_MAX_DISTANCE: float = 0.75
+const PLAY_CONTACT_DISTANCE: float = 0.25
+const PLAY_APPROACH_SPEED: float = 0.55
+const PLAY_DURATION: float = 1.25
+const TURN_SPEED: float = 7.0
+const ANIMATION_BLEND: float = 0.15
+const FOOD_PER_SECOND: float = 0.34
+const HUNGER_RELIEF_PER_PORTION: float = 30.0
+const HUNGER_GAIN_PER_SECOND: float = 0.35
+const MAX_HUNGER: float = 100.0
+const MIN_HUNGER_TO_START_EATING: float = 10.0
+
+enum FeedingState { NONE, APPROACH, EAT }
+
+@export var route: PackedVector3Array
+@export var stop_durations: PackedFloat32Array
+@export_range(0.1, 2.0) var walk_speed: float = 0.42
+@export_range(0.0, 5.0) var start_delay: float = 0.5
+@export var model_forward_offset_degrees: float = 0.0
+@export var feeding_trough_path: NodePath
+@export var display_name: String = "Heo"
+@export var play_partner_path: NodePath
+
+@onready var _animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
+@onready var _trough: TroughFeed = get_node_or_null(feeding_trough_path) as TroughFeed if not feeding_trough_path.is_empty() else null
+@onready var _play_partner: Node3D = get_node_or_null(play_partner_path) as Node3D if not play_partner_path.is_empty() else null
+
+var hunger: float = 65.0
+var _stop_index: int = 0
+var _wait_remaining: float
+var _walking: bool = false
+var _feeding_state: FeedingState = FeedingState.NONE
+var _play_cooldown: float = 8.0
+var _play_remaining: float = 0.0
+var _play_target: Node3D
+var _play_destination: Vector3
+var _selection_marker: Label3D
+var _barn_route: PackedVector3Array
+var _barn_stop: int
+var _barn_departure: float
+var _barn_walking: bool = false
+var _night_rest: bool = false
+
+func _ready() -> void:
+	_wait_remaining = start_delay
+	_play_animation(IDLE)
+	_create_selection_target()
+	set_physics_process(not route.is_empty() or _trough != null)
+
+func _physics_process(delta: float) -> void:
+	if _update_barn_route(delta):
+		return
+	if _update_play(delta):
+		return
+
+	if is_instance_valid(_trough):
+		if _feeding_state != FeedingState.EAT:
+			hunger = minf(MAX_HUNGER, hunger + HUNGER_GAIN_PER_SECOND * delta)
+		var hungry := hunger >= MIN_HUNGER_TO_START_EATING if _feeding_state == FeedingState.NONE else hunger > 0.0
+		if _trough.food_amount > 0.0 and hungry and _trough.claim_feeding_spot(self):
+			_feed_at_trough(delta)
+			return
+	if _feeding_state != FeedingState.NONE:
+		if is_instance_valid(_trough):
+			_trough.release_feeding_spot(self)
+		_feeding_state = FeedingState.NONE
+		_walking = false
+		_wait_remaining = 0.6
+		_play_animation(IDLE)
+	if _try_play(delta):
+		return
+	if route.is_empty():
+		return
+	if not _walking:
+		_wait_remaining -= delta
+		if _wait_remaining > 0.0:
+			return
+		_walking = true
+		_play_animation(WALK)
+
+	var destination := route[_stop_index]
+	destination.y = position.y
+	_face(destination, delta)
+	position = position.move_toward(destination, walk_speed * delta)
+	if position.is_equal_approx(destination):
+		_wait_remaining = stop_durations[_stop_index] if _stop_index < stop_durations.size() else 1.0
+		_stop_index = (_stop_index + 1) % route.size()
+		_walking = false
+		_play_animation(IDLE)
+
+func _try_play(delta: float) -> bool:
+	if not is_instance_valid(_play_partner):
+		return false
+	_play_cooldown -= delta
+	if _play_cooldown > 0.0 or not can_play():
+		return false
+	_play_cooldown = 1.0
+	var distance := position.distance_to(_play_partner.position)
+	if distance < PLAY_MIN_DISTANCE or distance > PLAY_MAX_DISTANCE:
+		return false
+	if not _play_partner.call("can_play"):
+		return false
+	var midpoint := position.lerp(_play_partner.position, 0.5)
+	var offset := (position - _play_partner.position).normalized() * PLAY_CONTACT_DISTANCE * 0.5
+	_play_partner.call("start_play", self, midpoint - offset)
+	start_play(_play_partner, midpoint + offset)
+	_play_cooldown = randf_range(9.0, 15.0)
+	return true
+
+func can_play() -> bool:
+	return not _night_rest and _barn_route.is_empty() and not is_instance_valid(_play_target) and _feeding_state == FeedingState.NONE
+
+func set_barn_route(path: PackedVector3Array, delay: float, staying_inside: bool) -> void:
+	var was_lying_down := _night_rest and _barn_route.is_empty()
+	if is_instance_valid(_trough):
+		_trough.release_feeding_spot(self)
+	_feeding_state = FeedingState.NONE
+	_play_target = null
+	_play_remaining = 0.0
+	_walking = false
+	_wait_remaining = 0.5
+	_barn_route = path
+	_barn_stop = 0
+	_barn_departure = delay
+	_barn_walking = false
+	_night_rest = staying_inside
+	if staying_inside or not was_lying_down:
+		_play_animation(IDLE)
+	set_physics_process(true)
+
+func _update_barn_route(delta: float) -> bool:
+	if _barn_route.is_empty():
+		return _night_rest
+	if _barn_departure > 0.0:
+		_barn_departure -= delta
+		return true
+	if not _barn_walking:
+		_barn_walking = true
+		_play_animation(WALK)
+	var destination := _barn_route[_barn_stop]
+	destination.y = position.y
+	_face(destination, delta)
+	position = position.move_toward(destination, walk_speed * delta)
+	if position.is_equal_approx(destination):
+		_barn_stop += 1
+		if _barn_stop == _barn_route.size():
+			_barn_route.clear()
+			_barn_walking = false
+			if _night_rest:
+				_show_lying_pose()
+			else:
+				_play_animation(IDLE)
+	return true
+
+func _show_lying_pose() -> void:
+	if _animation_player == null or not _animation_player.has_animation(LYING_POSE_SOURCE):
+		_play_animation(IDLE)
+		return
+	# The model has no sleep clip. Sample only the final, settled pose.
+	var clip := _animation_player.get_animation(LYING_POSE_SOURCE)
+	_animation_player.play(LYING_POSE_SOURCE, 0.0)
+	_animation_player.seek(maxf(0.0, clip.length - 0.03), true)
+	_animation_player.pause()
+
+func start_play(partner: Node3D, destination: Vector3) -> void:
+	_play_target = partner
+	_play_destination = Vector3(destination.x, position.y, destination.z)
+	_play_remaining = 0.0
+	_walking = false
+	_face(partner.position, 1.0)
+	_play_animation(WALK)
+
+func _update_play(delta: float) -> bool:
+	if not is_instance_valid(_play_target):
+		_play_remaining = 0.0
+		return false
+	_face(_play_target.position, delta)
+	if _play_remaining <= 0.0:
+		position = position.move_toward(_play_destination, PLAY_APPROACH_SPEED * delta)
+		if position.is_equal_approx(_play_destination) and position.distance_to(_play_target.position) <= PLAY_CONTACT_DISTANCE + 0.015:
+			_play_remaining = PLAY_DURATION
+			_play_animation(PLAY_PUSH)
+		return true
+	_play_remaining -= delta
+	if _play_remaining > 0.0:
+		return true
+	_play_target = null
+	_wait_remaining = 0.7
+	_play_animation(IDLE)
+	return true
+
+func _feed_at_trough(delta: float) -> void:
+	var pen := get_parent() as Node3D
+	var destination := pen.to_local(_trough.feeding_spot.global_position)
+	destination.y = position.y
+	if not position.is_equal_approx(destination):
+		if _feeding_state != FeedingState.APPROACH:
+			_feeding_state = FeedingState.APPROACH
+			_play_animation(WALK)
+		_face(destination, delta)
+		position = position.move_toward(destination, walk_speed * delta)
+		return
+	if _feeding_state != FeedingState.EAT:
+		_feeding_state = FeedingState.EAT
+		_play_animation(IDLE)
+	_face(pen.to_local(_trough.global_position), delta)
+	var portion := minf(FOOD_PER_SECOND * delta, hunger / HUNGER_RELIEF_PER_PORTION)
+	hunger = maxf(0.0, hunger - _trough.consume(portion) * HUNGER_RELIEF_PER_PORTION)
+
+func _face(destination: Vector3, delta: float) -> void:
+	var direction := destination - position
+	if not is_zero_approx(direction.x) or not is_zero_approx(direction.z):
+		var facing := atan2(direction.x, direction.z) + deg_to_rad(model_forward_offset_degrees)
+		rotation.y = rotate_toward(rotation.y, facing, TURN_SPEED * delta)
+
+func fullness() -> float:
+	return MAX_HUNGER - hunger
+
+func activity_text() -> String:
+	if not _barn_route.is_empty():
+		return "Về chuồng" if _night_rest else "Ra sân"
+	if _night_rest:
+		return "Nghỉ trong chuồng"
+	match _feeding_state:
+		FeedingState.APPROACH:
+			return "Đến máng"
+		FeedingState.EAT:
+			return "Đang ăn"
+	if is_instance_valid(_play_target):
+		return "Đang chơi"
+	return "Đi dạo" if _walking else "Đang nghỉ"
+
+func set_selected(is_selected: bool) -> void:
+	_selection_marker.visible = is_selected
+
+func _create_selection_target() -> void:
+	get_viewport().physics_object_picking = true
+	var area := Area3D.new()
+	area.collision_mask = 0
+	area.monitoring = false
+	area.monitorable = false
+	var hitbox := CollisionShape3D.new()
+	var bounds := BoxShape3D.new()
+	bounds.size = Vector3(0.019, 0.017, 0.026)
+	hitbox.shape = bounds
+	hitbox.position.y = 0.0085
+	area.add_child(hitbox)
+	add_child(area)
+	area.input_event.connect(_select_on_click)
+
+	_selection_marker = Label3D.new()
+	_selection_marker.text = "▼"
+	_selection_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_selection_marker.fixed_size = true
+	_selection_marker.font_size = 18
+	_selection_marker.pixel_size = 0.0025 / absf(scale.x)
+	_selection_marker.modulate = Color(1.0, 0.82, 0.35)
+	_selection_marker.position.y = 0.024
+	_selection_marker.hide()
+	add_child(_selection_marker)
+
+func _select_on_click(_camera: Node, event: InputEvent, _point: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		selected.emit(self)
+
+func _play_animation(clip: StringName) -> void:
+	if _animation_player == null:
+		return
+	if not _animation_player.has_animation(clip):
+		clip = IDLE
+	if _animation_player.has_animation(clip):
+		_animation_player.play(clip, ANIMATION_BLEND)

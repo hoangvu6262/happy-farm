@@ -1,0 +1,17 @@
+LICENSE - Cozy Farm Music Pack
+by Willosuna
+
+WHAT YOU CAN DO
+  - Use the music and jingles in personal and commercial games, apps, videos,
+    streams, trailers and prototypes, in any number of projects, royalty
+    free. Monetized videos and streams of your game are fine.
+  - Edit, cut, loop, remix and layer the files however you like.
+  - Attribution is not required, though it is always appreciated.
+
+WHAT YOU CANNOT DO
+  - Resell, redistribute or give away the audio files themselves, as-is or
+    modified, as a music pack, sound library or collection.
+  - Register the tracks with Content ID or any other fingerprinting service.
+
+NO WARRANTY
+  Provided "as is", without warranty of any kind.

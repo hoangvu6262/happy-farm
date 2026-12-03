@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c8skfbt0f5fe6" path="res://assets/props/low_poly_farm__villagemedieval_wood_asset_pack.glb" id="1_h8g6l"]
+
+[node name="Sketchfab_Scene" unique_id=1556617225 instance=ExtResource("1_h8g6l")]
+
+[node name="Box" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="1" unique_id=1867732660]
+visible = false
+
+[node name="Barrel" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="2" unique_id=792214549]
+visible = false
+
+[node name="Bucket" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="3" unique_id=20113952]
+visible = false
+
+[node name="Haystack" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="4" unique_id=742585757]
+visible = false
+
+[node name="Ladder" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="5" unique_id=9686740]
+visible = false
+
+[node name="Pointer" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="6" unique_id=1332362692]
+visible = false
+
+[node name="Bucket_001" parent="Sketchfab_model/LowPolyWood_fbx/RootNode" parent_id_path=PackedInt32Array(957095902) index="7" unique_id=1972195585]
+visible = false
+
+[node name="Bucket_001_Material_001_0" parent="Sketchfab_model/LowPolyWood_fbx/RootNode/Bucket_001" index="0" unique_id=2015101401]
+visible = false

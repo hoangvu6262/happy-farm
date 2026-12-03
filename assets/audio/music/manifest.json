@@ -1,0 +1,100 @@
+{
+ "pack": "Cozy Farm Music Pack (free demo)",
+ "version": "2.0",
+ "author": "Willosuna",
+ "sample_rate": 44100,
+ "bit_depth": 16,
+ "channels": 2,
+ "loudness_lufs_loops": -16.0,
+ "true_peak_ceiling_dbtp": -1.0,
+ "tracks": [
+  {
+   "name": "morning_dew",
+   "title": "Morning Dew",
+   "use": "Morning",
+   "mood": "fresh, hopeful, gentle",
+   "bpm": 92,
+   "key": "F major",
+   "time_signature": "4/4",
+   "bars": 32,
+   "loop_seconds": 83.478,
+   "loop_samples": 3681391,
+   "downbeat_sample": 10785,
+   "lufs": -16.0,
+   "true_peak_db": -4.96,
+   "files": {
+    "loop": {
+     "wav": "wav/loops/morning_dew_loop.wav",
+     "ogg": "ogg/loops/morning_dew_loop.ogg"
+    }
+   }
+  },
+  {
+   "name": "harvest_festival",
+   "title": "Harvest Festival",
+   "use": "Festival",
+   "mood": "joyful, celebratory, dancing",
+   "bpm": 132,
+   "key": "D major",
+   "time_signature": "4/4",
+   "bars": 32,
+   "loop_seconds": 58.182,
+   "loop_samples": 2565818,
+   "downbeat_sample": 7517,
+   "lufs": -16.0,
+   "true_peak_db": -3.06,
+   "files": {
+    "loop": {
+     "wav": "wav/loops/harvest_festival_loop.wav",
+     "ogg": "ogg/loops/harvest_festival_loop.ogg"
+    }
+   }
+  },
+  {
+   "name": "snowy_village",
+   "title": "Snowy Village",
+   "use": "Winter village / town",
+   "mood": "bright, frosty, friendly",
+   "bpm": 100,
+   "key": "G major",
+   "time_signature": "4/4",
+   "bars": 32,
+   "loop_seconds": 76.8,
+   "loop_samples": 3386880,
+   "downbeat_sample": 3308,
+   "lufs": -16.0,
+   "true_peak_db": -3.91,
+   "season": "winter",
+   "added_in": "2.0",
+   "files": {
+    "loop": {
+     "wav": "wav/loops/snowy_village_loop.wav",
+     "ogg": "ogg/loops/snowy_village_loop.ogg"
+    }
+   }
+  },
+  {
+   "name": "christmas_morning",
+   "title": "Christmas Morning",
+   "use": "Holiday morning",
+   "mood": "joyful, sparkling, homey",
+   "bpm": 96,
+   "key": "F major",
+   "time_signature": "4/4",
+   "bars": 32,
+   "loop_seconds": 80.0,
+   "loop_samples": 3528000,
+   "downbeat_sample": 10336,
+   "lufs": -16.0,
+   "true_peak_db": -4.75,
+   "season": "winter",
+   "added_in": "2.0",
+   "files": {
+    "loop": {
+     "wav": "wav/loops/christmas_morning_loop.wav",
+     "ogg": "ogg/loops/christmas_morning_loop.ogg"
+    }
+   }
+  }
+ ]
+}

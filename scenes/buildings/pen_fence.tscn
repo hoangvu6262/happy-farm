@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://4r2h0yffe2e4"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/pen_fence_segment.tscn" id="1_segment"]
+
+[node name="PenFence" type="Node3D"]
+
+[node name="FenceSegment01" parent="." instance=ExtResource("1_segment")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.017, 0, -1.564)
+
+[node name="FenceSegment02" parent="." instance=ExtResource("1_segment")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.017, 0, -0.4123)

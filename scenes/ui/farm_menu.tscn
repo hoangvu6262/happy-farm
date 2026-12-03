@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/farm_menu.gd" id="menu"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.18, 0.13, 0.085, 0.98)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[node name="FarmMenu" type="Control"]
+process_mode = 3
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.08, 0.055, 0.03, 0.57)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PausePanel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(278, 0)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Padding" type="MarginContainer" parent="Center/PausePanel"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Items" type="VBoxContainer" parent="Center/PausePanel/Padding"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/PausePanel/Padding/Items"]
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "Tạm dừng"
+
+[node name="MusicLabel" type="Label" parent="Center/PausePanel/Padding/Items"]
+text = "Âm lượng nhạc"
+
+[node name="Music" type="HSlider" parent="Center/PausePanel/Padding/Items"]
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="EffectsLabel" type="Label" parent="Center/PausePanel/Padding/Items"]
+text = "Âm lượng hiệu ứng"
+
+[node name="Effects" type="HSlider" parent="Center/PausePanel/Padding/Items"]
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Resume" type="Button" parent="Center/PausePanel/Padding/Items"]
+custom_minimum_size = Vector2(0, 36)
+text = "Tiếp tục"
+
+[node name="HelpPanel" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(320, 0)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Padding" type="MarginContainer" parent="Center/HelpPanel"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Items" type="VBoxContainer" parent="Center/HelpPanel/Padding"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/HelpPanel/Padding/Items"]
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "Điều khiển"
+
+[node name="Controls" type="Label" parent="Center/HelpPanel/Padding/Items"]
+text = "WASD / Mũi tên — Di chuyển camera\nQ/E hoặc kéo chuột phải — Xoay\nCuộn chuột — Phóng to / thu nhỏ\nHome — Về góc nhìn ban đầu\nBấm heo — Xem trạng thái\nBấm máng — Đổ cám\nEsc — Tạm dừng / tiếp tục"
+
+[node name="Close" type="Button" parent="Center/HelpPanel/Padding/Items"]
+custom_minimum_size = Vector2(0, 36)
+text = "Về trang trại"

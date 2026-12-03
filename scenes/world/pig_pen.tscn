@@ -1,0 +1,755 @@
+[gd_scene format=3 uid="uid://h4f0d0e2x8bf"]
+
+[ext_resource type="PackedScene" uid="uid://ydn57tm53j17" path="res://assets/props/troughs/feeding_trough._low_poly_and_game-ready..glb" id="1_ibmro"]
+[ext_resource type="PackedScene" uid="uid://ctq0agh22wj7m" path="res://assets/animals/pigs/pig_spotted.glb" id="2_wmtd1"]
+[ext_resource type="PackedScene" uid="uid://cj68l0nmg5adi" path="res://assets/buildings/barn.glb" id="3_wmtd1"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/pen_fence_segment.tscn" id="4_7h3db"]
+[ext_resource type="PackedScene" uid="uid://2omvtyvm0sn7" path="res://assets/props/feed/golden_harvest__rustic_hay_bales.glb" id="12_sys3y"]
+[ext_resource type="PackedScene" uid="uid://crk58m42pkhou" path="res://assets/farmers/Farmer by Quaternius - 7pn3R6hPvE.glb" id="farmer"]
+[ext_resource type="Script" uid="uid://dw7evvfjics7p" path="res://scripts/systems/farmer_display.gd" id="farmer_display"]
+[ext_resource type="PackedScene" uid="uid://ddk4idsr6aoac" path="res://assets/buildings/farmer-house/prehistoric_house_asparn.glb" id="farmhouse"]
+[ext_resource type="Script" uid="uid://q37fm5twqgn3" path="res://scripts/systems/farm_audio.gd" id="farm_audio"]
+[ext_resource type="Script" uid="uid://cd4xt1u1oj7wu" path="res://scripts/camera/farm_camera.gd" id="farm_camera"]
+[ext_resource type="Script" uid="uid://bda16efces5hm" path="res://scripts/systems/farm_clock.gd" id="farm_clock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/farm_menu.tscn" id="farm_menu"]
+[ext_resource type="Script" uid="uid://bxkhwckwj4u8g" path="res://scripts/systems/farm_paths.gd" id="farm_paths"]
+[ext_resource type="PackedScene" uid="uid://bvugrhrw06jbd" path="res://assets/environment/grass (1).glb" id="field_grass"]
+[ext_resource type="AudioStream" uid="uid://dghrlku6jn7xc" path="res://assets/audio/music/morning_dew_loop.ogg" id="morning_dew"]
+[ext_resource type="PackedScene" uid="uid://cyeny18111lac" path="res://assets/environment/quaternius_nature/glTF/BirchTree_1.gltf" id="nature_BirchA"]
+[ext_resource type="PackedScene" uid="uid://busyov8otllc0" path="res://assets/environment/quaternius_nature/glTF/BirchTree_3.gltf" id="nature_BirchB"]
+[ext_resource type="PackedScene" uid="uid://dpo0htjmlb3pw" path="res://assets/environment/quaternius_nature/glTF/Bush_Small.gltf" id="nature_Bush"]
+[ext_resource type="PackedScene" uid="uid://cujsvikuclj1t" path="res://assets/environment/quaternius_nature/glTF/Bush_Flowers.gltf" id="nature_Flowers"]
+[ext_resource type="PackedScene" uid="uid://d2t5rokipgmg0" path="res://assets/environment/quaternius_nature/glTF/Flower_1_Clump.gltf" id="pen_flowers"]
+[ext_resource type="Script" uid="uid://cpgbfp3e1ir6i" path="res://scripts/animals/pig_activity.gd" id="pig_activity"]
+[ext_resource type="AudioStream" uid="uid://bmbdof0ymdbqi" path="res://assets/audio/animals/pig_oink.mp3" id="pig_oink"]
+[ext_resource type="Script" uid="uid://blramsep4em0y" path="res://scripts/ui/pig_selection_hud.gd" id="pig_selection_hud"]
+[ext_resource type="PackedScene" uid="uid://cvbksffbgcj2f" path="res://assets/environment/stones_and_grass.glb" id="stone_cluster"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/trough_feed.tscn" id="trough_feed"]
+[ext_resource type="PackedScene" uid="uid://bb5asypoirmjy" path="res://assets/buildings/storage/medieval_warehouse.glb" id="warehouse"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_Farm"]
+sky_top_color = Color(0.32, 0.59, 0.83, 1)
+sky_horizon_color = Color(0.73, 0.84, 0.91, 1)
+ground_bottom_color = Color(0.25, 0.36, 0.2, 1)
+ground_horizon_color = Color(0.66, 0.77, 0.72, 1)
+
+[sub_resource type="Sky" id="Sky_Farm"]
+sky_material = SubResource("ProceduralSkyMaterial_Farm")
+
+[sub_resource type="Environment" id="Environment_Farm"]
+background_mode = 2
+sky = SubResource("Sky_Farm")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.86, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_FieldDirt"]
+albedo_color = Color(0.46, 0.35, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8tc2x"]
+material = SubResource("StandardMaterial3D_FieldDirt")
+size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="MudMaterial"]
+albedo_color = Color(0.28, 0.16, 0.09, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="MudMesh"]
+material = SubResource("MudMaterial")
+top_radius = 0.57
+bottom_radius = 0.57
+height = 0.012
+radial_segments = 11
+
+[sub_resource type="StandardMaterial3D" id="StoneMaterial"]
+albedo_color = Color(0.45, 0.46, 0.42, 1)
+
+[sub_resource type="SphereMesh" id="StoneMesh"]
+material = SubResource("StoneMaterial")
+radius = 0.14
+height = 0.17
+radial_segments = 7
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_FarmPath"]
+cull_mode = 2
+albedo_color = Color(0.59, 0.46, 0.31, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_FeedingHud"]
+bg_color = Color(0.18, 0.13, 0.085, 0.91)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_FullnessTrack"]
+bg_color = Color(0.36, 0.27, 0.18, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_FullnessFill"]
+bg_color = Color(0.57, 0.72, 0.36, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="PigPen" type="Node3D" unique_id=644854245]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=483322670]
+environment = SubResource("Environment_Farm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1631863981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10335159, -0.15569162, 0.17339039)
+mesh = SubResource("PlaneMesh_8tc2x")
+
+[node name="trough" parent="." unique_id=1152640591 instance=ExtResource("1_ibmro")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.55, -0.07587, 1.65)
+
+[node name="FeedInteraction" parent="trough" unique_id=571316204 instance=ExtResource("trough_feed")]
+
+[node name="Pig_father" parent="." unique_id=1539945809 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(18.994513, -0.4566276, 0, 0.4566276, 18.994513, 0, 0, 0, 19, 0.32, -0.15, 0.98)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(0.53, 0, 1.26, 0.32, 0, 0.74, 0.03, 0, 0.44, 0.32, 0, 0.98)
+stop_durations = PackedFloat32Array(3.5, 0.5, 2.4, 1)
+start_delay = 0.6
+feeding_trough_path = NodePath("../trough/FeedInteraction")
+display_name = "Heo bố"
+
+[node name="Skeleton3D" parent="Pig_father/Sketchfab_model/ff5150d6a825427a9a9c1d86002fc269_fbx/Object_2/RootNode/8(C)_ Pig_White/Object_5" parent_id_path=PackedInt32Array(1539945809, 351106304) index="0" unique_id=723785624]
+bones/2/position = Vector3(-0.013859832, 1.0637312, -0.5986293)
+bones/2/rotation = Quaternion(0.70178366, 0.027248913, 0.71028876, 0.047404613)
+bones/3/position = Vector3(-0.05496255, -0.040273577, 0.3062721)
+bones/3/rotation = Quaternion(-0.5606311, 0.8244686, -0.021931756, 0.073915176)
+bones/4/rotation = Quaternion(2.0990936e-17, 1.8769431e-17, -0.48972565, 0.8718766)
+bones/5/rotation = Quaternion(-0.066800006, -0.0153728565, 0.3527486, 0.9332041)
+bones/6/rotation = Quaternion(0.0019825543, 0.004146445, 0.33575138, 0.9419395)
+bones/7/position = Vector3(-0.0826481, -0.04102317, -0.29989854)
+bones/7/rotation = Quaternion(0.82178146, 0.56562364, -0.045578312, -0.05165114)
+bones/8/rotation = Quaternion(-4.1116534e-18, 1.112706e-16, -0.44526607, 0.8953984)
+bones/9/rotation = Quaternion(-0.06711122, -0.013430098, 0.32486433, 0.943281)
+bones/10/rotation = Quaternion(-0.0048450623, -0.002027358, 0.3202117, 0.94733155)
+bones/11/position = Vector3(0.29415622, 6.264e-05, -0.00018512565)
+bones/11/rotation = Quaternion(0.007779572, -0.021333704, 0.050227106, 0.99847966)
+bones/11/scale = Vector3(1, 1.0116351, 1.0121007)
+bones/12/position = Vector3(0.27519935, -2.0599364e-06, -1.8945188e-05)
+bones/12/rotation = Quaternion(0.008287809, -0.018847153, 0.045283176, 0.9987621)
+bones/12/scale = Vector3(1.0002784, 1.0000012, 0.9997207)
+bones/13/position = Vector3(0.27774227, 7.611372e-06, -1.8234252e-05)
+bones/13/rotation = Quaternion(0.007187821, 0.03289509, -0.030263316, 0.9989747)
+bones/13/scale = Vector3(0.9996498, 0.9886002, 0.9883197)
+bones/14/position = Vector3(0.00538637, -0.21337509, 0.10044715)
+bones/14/rotation = Quaternion(-0.54383034, 0.72312534, 0.40299243, 0.13760632)
+bones/14/scale = Vector3(1.0003422, 0.9996713, 0.99998564)
+bones/15/rotation = Quaternion(-0.17797561, 0.44824877, -0.32269892, 0.8144097)
+bones/15/scale = Vector3(1.0003452, 0.9999356, 0.9997193)
+bones/16/rotation = Quaternion(-3.2862598e-14, -3.197442e-14, 0.5352341, 0.8447038)
+bones/16/scale = Vector3(1.0003543, 0.9996449, 0.999999)
+bones/17/rotation = Quaternion(0.19331576, -0.14307983, -0.11726924, 0.9635379)
+bones/17/scale = Vector3(1.0000621, 0.9999816, 0.9999584)
+bones/18/rotation = Quaternion(-0.0013760682, -0.004530461, 0.37486437, 0.92706764)
+bones/18/scale = Vector3(1.0001969, 0.99980325, 0.9999999)
+bones/19/rotation = Quaternion(0.71482235, 0.54161876, -0.15000138, 0.41614625)
+bones/19/scale = Vector3(1.0003424, 0.9996694, 0.9999874)
+bones/20/rotation = Quaternion(-0.17922503, 0.4479347, -0.3229621, 0.8142043)
+bones/20/scale = Vector3(1.0003451, 0.999936, 0.99971914)
+bones/21/rotation = Quaternion(6.217248e-15, -1.7763566e-15, 0.53640735, 0.8439593)
+bones/21/scale = Vector3(1.0003552, 0.9996439, 0.999999)
+bones/22/rotation = Quaternion(0.19322531, -0.14320242, -0.1177878, 0.9634745)
+bones/22/scale = Vector3(1.0000604, 0.99998134, 0.9999583)
+bones/23/rotation = Quaternion(0.0009673551, 0.00045822386, 0.37456876, 0.9271986)
+bones/23/scale = Vector3(1.0001955, 0.9998046, 1)
+bones/24/position = Vector3(0.20717725, 0.0031227898, 0)
+bones/24/rotation = Quaternion(0.005471114, -0.00060127175, -0.12769991, 0.99179757)
+bones/24/scale = Vector3(1.0000192, 0.9999808, 1)
+bones/25/rotation = Quaternion(0.0009561959, -0.00017067687, -0.1758355, 0.98441917)
+bones/25/scale = Vector3(1.0000352, 0.9999649, 1)
+bones/26/rotation = Quaternion(-0.013979205, -0.033784557, -0.43948498, 0.8975056)
+bones/26/scale = Vector3(1.0002425, 0.9997594, 0.99999624)
+bones/27/rotation = Quaternion(-0.2680328, 0.6214117, 0.55901057, 0.47907543)
+bones/27/scale = Vector3(1.0002882, 0.9997973, 0.9999156)
+bones/28/rotation = Quaternion(-0.045124687, -0.0021459232, -0.030685352, 0.9985077)
+bones/28/scale = Vector3(1.0000352, 0.9999815, 0.99998325)
+bones/29/rotation = Quaternion(0.67044514, 0.09146809, -0.30668062, 0.66939074)
+bones/29/scale = Vector3(1.0002092, 0.99981153, 0.99998033)
+bones/30/rotation = Quaternion(0.050780203, 0.11734336, 0.018809142, 0.9916139)
+bones/30/scale = Vector3(1.0000466, 0.99997604, 0.99997735)
+bones/31/rotation = Quaternion(0.038675766, -0.031395227, 0.7754023, 0.6294997)
+bones/31/scale = Vector3(1.0003955, 0.9996046, 1)
+bones/32/position = Vector3(-0.16341062, -0.117685884, 0.006044586)
+bones/32/rotation = Quaternion(-0.37567407, 0.9242548, -0.010445604, -0.06717983)
+bones/32/scale = Vector3(1.0834154, 1, 1)
+
+[node name="Object_8" parent="Pig_father/Sketchfab_model/ff5150d6a825427a9a9c1d86002fc269_fbx/Object_2/RootNode/8(C)_ Pig_White/Object_5/Skeleton3D" index="0" unique_id=155356130]
+transform = Transform3D(1.0000002, -7.450581e-09, 2.0679515e-24, 7.450581e-09, 1.0000002, -9.264423e-23, -1.6543612e-24, -9.264423e-23, 0.9999997, 0.85881335, -0.020645842, -1.117404)
+
+[node name="AnimationPlayer" parent="Pig_father" index="1" unique_id=937041935]
+autoplay = &"idle"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1321410195]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1722318899]
+transform = Transform3D(0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, -0.4055798, 0.579228, 4.88, 3.6915, 3.68)
+projection = 1
+current = true
+size = 7.4
+script = ExtResource("farm_camera")
+
+[node name="barn" parent="." unique_id=391215442 instance=ExtResource("3_wmtd1")]
+transform = Transform3D(0.0034, 0, 0, 0, 0.0034, 0, 0, 0, 0.0034, -0.3, -0.15039, -0.95)
+
+[node name="Sketchfab_Scene" parent="." unique_id=1556617225 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.92901, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=225499095 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.46831, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene10" parent="." unique_id=620334260 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.00761, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene11" parent="." unique_id=1497297010 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -1.54691, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene3" parent="." unique_id=551492923 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -1.08621, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene4" parent="." unique_id=1490935792 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -0.62551, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene5" parent="." unique_id=1202755075 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -0.16481, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene6" parent="." unique_id=1649270253 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 0.29589, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene7" parent="." unique_id=122116028 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 0.75659, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene8" parent="." unique_id=1389531670 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 1.21729, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene9" parent="." unique_id=612212012 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 1.67799, -0.12628, -2.52733)
+
+[node name="Sketchfab_Scene12" parent="." unique_id=1982139692 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -2.92901)
+
+[node name="Sketchfab_Scene13" parent="." unique_id=280111251 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -2.46831)
+
+[node name="Sketchfab_Scene14" parent="." unique_id=209057237 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -2.00761)
+
+[node name="Sketchfab_Scene15" parent="." unique_id=1842224966 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -1.54691)
+
+[node name="Sketchfab_Scene16" parent="." unique_id=1803168995 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -1.08621)
+
+[node name="Sketchfab_Scene17" parent="." unique_id=533717538 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -0.62551)
+
+[node name="Sketchfab_Scene18" parent="." unique_id=516856499 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, -0.16481)
+
+[node name="Sketchfab_Scene19" parent="." unique_id=921237597 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, 0.29589)
+
+[node name="Sketchfab_Scene20" parent="." unique_id=705988428 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, 0.75659)
+
+[node name="Sketchfab_Scene21" parent="." unique_id=1782760787 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, 1.21729)
+
+[node name="Sketchfab_Scene22" parent="." unique_id=1239382465 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.54667, -0.12628, 1.67799)
+
+[node name="Sketchfab_Scene23" parent="." unique_id=35952594 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, -2.92901)
+
+[node name="Sketchfab_Scene24" parent="." unique_id=1861532630 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, -2.46831)
+
+[node name="Sketchfab_Scene25" parent="." unique_id=845698125 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, -2.00761)
+
+[node name="Sketchfab_Scene26" parent="." unique_id=147871617 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, -1.54691)
+
+[node name="Sketchfab_Scene27" parent="." unique_id=1055098300 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, -1.08621)
+
+[node name="Sketchfab_Scene28" parent="." unique_id=246925097 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, -0.62551)
+
+[node name="FarmerGate" type="Node3D" parent="." unique_id=2106059460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.54, -0.15, 0.23035)
+
+[node name="GatePanel" parent="FarmerGate" unique_id=666746628 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.00667, 0.02372, -0.39516)
+
+[node name="Sketchfab_Scene30" parent="." unique_id=377845057 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, 0.29589)
+
+[node name="Sketchfab_Scene31" parent="." unique_id=1989196613 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, 0.75659)
+
+[node name="Sketchfab_Scene32" parent="." unique_id=1914207764 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, 1.21729)
+
+[node name="Sketchfab_Scene33" parent="." unique_id=461122159 instance=ExtResource("4_7h3db")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.53333, -0.12628, 1.67799)
+
+[node name="FrontFence01" parent="." unique_id=1002579800 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.92901, -0.12628, 2.54067)
+
+[node name="FrontFence02" parent="." unique_id=1866557331 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.46831, -0.12628, 2.54067)
+
+[node name="FrontFence03" parent="." unique_id=930008228 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.00761, -0.12628, 2.54067)
+
+[node name="FrontFence04" parent="." unique_id=1074870323 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -1.54691, -0.12628, 2.54067)
+
+[node name="FrontFence05" parent="." unique_id=1237677634 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -1.08621, -0.12628, 2.54067)
+
+[node name="FrontFence06" parent="." unique_id=1005723479 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -0.62551, -0.12628, 2.54067)
+
+[node name="FrontFence07" parent="." unique_id=344083700 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -0.16481, -0.12628, 2.54067)
+
+[node name="FrontFence08" parent="." unique_id=645720830 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 0.29589, -0.12628, 2.54067)
+
+[node name="FrontFence09" parent="." unique_id=1853957086 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 0.75659, -0.12628, 2.54067)
+
+[node name="FrontFence10" parent="." unique_id=333722907 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 1.21729, -0.12628, 2.54067)
+
+[node name="FrontFence11" parent="." unique_id=1774774567 instance=ExtResource("4_7h3db")]
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, 1.67799, -0.12628, 2.54067)
+
+[node name="PigAdult" parent="." unique_id=1187917634 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(17, 0, 0, 0, 17, 0, 0, 0, 17, -0.65, -0.15, 1.13)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(-0.82, 0, 1.27, -0.64, 0, 0.56, -0.3, 0, 0.42, -0.65, 0, 1.13)
+stop_durations = PackedFloat32Array(3.8, 0.6, 2, 1)
+walk_speed = 0.37
+start_delay = 1.4
+feeding_trough_path = NodePath("../Trough02/FeedInteraction")
+display_name = "Heo trưởng thành"
+
+[node name="PigYoung" parent="." unique_id=1529751066 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, -1.38, -0.15, 0.83)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(-1.77, 0, 0.79, -1.85, 0, 1.63, -1.48, 0, 1.53, -1.38, 0, 0.83)
+stop_durations = PackedFloat32Array(1.2, 2.8, 1.2, 1)
+walk_speed = 0.49
+start_delay = 2.1
+feeding_trough_path = NodePath("../Trough02/FeedInteraction")
+display_name = "Heo tơ"
+
+[node name="Piglet" parent="." unique_id=598295069 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 1.42, -0.15, 0.96)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(1.61, 0, 1.28, 1.85, 0, 0.52, 1.92, 0, -0.12, 1.42, 0, 0.96)
+stop_durations = PackedFloat32Array(2.7, 0.6, 3, 1)
+walk_speed = 0.48
+start_delay = 0.9
+feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+display_name = "Heo con 1"
+
+[node name="Piglet02" parent="." unique_id=886080722 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -1.77, -0.15, 0.28)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(-1.72, 0, 0.4, -1.95, 0, 0.27, -1.75, 0, 0.62)
+stop_durations = PackedFloat32Array(1.8, 1, 1.1)
+walk_speed = 0.39
+start_delay = 0.75
+feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+display_name = "Heo con 2"
+play_partner_path = NodePath("../Piglet03")
+
+[node name="Piglet03" parent="." unique_id=417659055 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -1.15, -0.15, 0.31)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(-1.15, 0, 0.47, -1.05, 0, 0.33, -1.18, 0, 0.76)
+stop_durations = PackedFloat32Array(1.3, 1.6, 0.8)
+walk_speed = 0.43
+start_delay = 1.25
+feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+display_name = "Heo con 3"
+
+[node name="Piglet04" parent="." unique_id=206883560 instance=ExtResource("2_wmtd1")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 1.12, -0.15, 0.55)
+script = ExtResource("pig_activity")
+route = PackedVector3Array(1.11, 0, 0.76, 0.85, 0, 0.94, 1.12, 0, 0.55)
+stop_durations = PackedFloat32Array(1.1, 1.5, 0.8)
+walk_speed = 0.46
+start_delay = 1.75
+feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+display_name = "Heo con 4"
+
+[node name="Trough02" parent="." unique_id=1836665493 instance=ExtResource("1_ibmro")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.83, -0.07587, 1.65)
+
+[node name="FeedInteraction" parent="Trough02" unique_id=2017629805 instance=ExtResource("trough_feed")]
+
+[node name="Trough03" parent="." unique_id=1552280659 instance=ExtResource("1_ibmro")]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 1.62, -0.09996, 1.65)
+
+[node name="FeedInteraction" parent="Trough03" unique_id=306294011 instance=ExtResource("trough_feed")]
+trough_title = "Máng heo con"
+
+[node name="Nature" type="Node3D" parent="." unique_id=1722983475]
+
+[node name="BirchA01" parent="Nature" unique_id=1875856558 instance=ExtResource("nature_BirchA")]
+transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, -0.3, -0.15, -3.65)
+
+[node name="BirchB02" parent="Nature" unique_id=1668120212 instance=ExtResource("nature_BirchB")]
+transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, -3.62, -0.15, 0.35)
+
+[node name="BirchA03" parent="Nature" unique_id=62091287 instance=ExtResource("nature_BirchA")]
+transform = Transform3D(0.36, 0, 0, 0, 0.36, 0, 0, 0, 0.36, -3.28, -0.15, -3.1)
+
+[node name="Bush04" parent="Nature" unique_id=407245340 instance=ExtResource("nature_Bush")]
+transform = Transform3D(0.48, 0, 0, 0, 0.48, 0, 0, 0, 0.48, 3.05, -0.12934369, -1.58)
+
+[node name="Bush05" parent="Nature" unique_id=242503141 instance=ExtResource("nature_Bush")]
+transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, -1.75, -0.017, 3.05)
+
+[node name="Flowers06" parent="Nature" unique_id=1515306749 instance=ExtResource("nature_Flowers")]
+transform = Transform3D(0.54, 0, 0, 0, 0.54, 0, 0, 0, 0.54, 1.75, -0.15430054, -3)
+
+[node name="Flowers07" parent="Nature" unique_id=1577315596 instance=ExtResource("nature_Flowers")]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, -3.15, -0.003, 1.82)
+
+[node name="PenDecor" type="Node3D" parent="." unique_id=835916074]
+
+[node name="Flowers1" parent="PenDecor" unique_id=1724468312 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, -2.13, -0.15, -1.39)
+
+[node name="Flowers2" parent="PenDecor" unique_id=1688919084 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, -2.11, -0.15, 0.85)
+
+[node name="Flowers3" parent="PenDecor" unique_id=612727990 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, -1.87, -0.15, 2.15)
+
+[node name="Flowers4" parent="PenDecor" unique_id=412539364 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, -0.66, -0.15, 2.17)
+
+[node name="Flowers5" parent="PenDecor" unique_id=666140089 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0.64, -0.15, 2.15)
+
+[node name="Flowers6" parent="PenDecor" unique_id=1448836357 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 1.58, -0.15, 2.16)
+
+[node name="Flowers7" parent="PenDecor" unique_id=1736035695 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, 2.12, -0.15, 0.53)
+
+[node name="Flowers8" parent="PenDecor" unique_id=2053717358 instance=ExtResource("pen_flowers")]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 2.14, -0.15, -1.7)
+
+[node name="Mud" type="MeshInstance3D" parent="PenDecor" unique_id=1701912575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.78, 1.68, -0.14, -0.72)
+mesh = SubResource("MudMesh")
+
+[node name="Stone1" type="MeshInstance3D" parent="PenDecor" unique_id=1291775693]
+transform = Transform3D(0.8, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.09, -0.14, -0.72)
+mesh = SubResource("StoneMesh")
+
+[node name="Stone2" type="MeshInstance3D" parent="PenDecor" unique_id=1903435237]
+transform = Transform3D(1, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.35, -0.14, -1.06)
+mesh = SubResource("StoneMesh")
+
+[node name="Stone3" type="MeshInstance3D" parent="PenDecor" unique_id=1557600653]
+transform = Transform3D(0.7, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.8, -0.14, -1.14)
+mesh = SubResource("StoneMesh")
+
+[node name="Stone4" type="MeshInstance3D" parent="PenDecor" unique_id=1789240866]
+transform = Transform3D(0.8, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 2.14, -0.14, -0.97)
+mesh = SubResource("StoneMesh")
+
+[node name="Stone5" type="MeshInstance3D" parent="PenDecor" unique_id=387454991]
+transform = Transform3D(1, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 2.22, -0.14, -0.53)
+mesh = SubResource("StoneMesh")
+
+[node name="Stone6" type="MeshInstance3D" parent="PenDecor" unique_id=1329731602]
+transform = Transform3D(0.7, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.7, -0.14, -0.32)
+mesh = SubResource("StoneMesh")
+
+[node name="Sketchfab_Scene34" parent="." unique_id=1835592281 instance=ExtResource("12_sys3y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3376582, 0.14171115, 1.3289449)
+
+[node name="FarmPaths" type="Node3D" parent="." unique_id=1538871688]
+script = ExtResource("farm_paths")
+gate_points = PackedVector3Array(2.46, -0.1508, 0.46, 2.85, -0.1508, 0.46, 3.32, -0.1508, 0.68, 3.85, -0.1508, 0.63, 4.42, -0.1508, 0.27)
+house_points = PackedVector3Array(4.42, -0.1508, 0.27, 4.64, -0.1508, -0.37, 4.45, -0.1508, -0.92, 4.66, -0.1508, -1.41, 5.13, -0.1508, -1.73, 5.65, -0.1508, -1.8)
+warehouse_points = PackedVector3Array(4.42, -0.1508, 0.27, 4.41, -0.1508, 0.94, 4.76, -0.1508, 1.46, 5.37, -0.1508, 1.61, 5.82, -0.1508, 2.04)
+path_material = SubResource("StandardMaterial3D_FarmPath")
+
+[node name="ImportedNature" type="Node3D" parent="." unique_id=80077355]
+
+[node name="NorthMeadow" parent="ImportedNature" unique_id=63666107 instance=ExtResource("field_grass")]
+transform = Transform3D(0.44, 0, 0, 0, 0.72, 0, 0, 0, 0.46, -4.35, -0.14136, -3.76)
+
+[node name="WestMeadow" parent="ImportedNature" unique_id=981143598 instance=ExtResource("field_grass")]
+transform = Transform3D(0.4, 0, 0, 0, 0.63, 0, 0, 0, 0.4, -4.98, -0.14315, 2.13)
+
+[node name="SouthMeadow" parent="ImportedNature" unique_id=836193595 instance=ExtResource("field_grass")]
+transform = Transform3D(0.42, 0, 0, 0, 0.74, 0, 0, 0, 0.42, 5.63, -0.14096, 3.98)
+
+[node name="NorthBank" parent="ImportedNature" unique_id=1774269429 instance=ExtResource("field_grass")]
+transform = Transform3D(0.53, 0, 0, 0, 0.81, 0, 0, 0, 0.45, 1.45, -0.13956, -4.25)
+
+[node name="NorthEastBank" parent="ImportedNature" unique_id=285720132 instance=ExtResource("field_grass")]
+transform = Transform3D(0.36, 0, 0, 0, 0.56, 0, 0, 0, 0.32, 3.45, -0.14454, -4.18)
+
+[node name="EastBank" parent="ImportedNature" unique_id=1660262914 instance=ExtResource("field_grass")]
+transform = Transform3D(0.37, 0, 0, 0, 0.64, 0, 0, 0, 0.5, 7.1, -0.14295, 0.3)
+
+[node name="WestBank" parent="ImportedNature" unique_id=95820859 instance=ExtResource("field_grass")]
+transform = Transform3D(0.48, 0, 0, 0, 0.55, 0, 0, 0, 0.42, -4.1, -0.14474, -0.85)
+
+[node name="SouthBank" parent="ImportedNature" unique_id=529974934 instance=ExtResource("field_grass")]
+transform = Transform3D(0.42, 0, 0, 0, 0.55, 0, 0, 0, 0.42, -2.9, -0.14474, 3.85)
+
+[node name="SouthField" parent="ImportedNature" unique_id=1856878263 instance=ExtResource("field_grass")]
+transform = Transform3D(0.5, 0, 0, 0, 0.79, 0, 0, 0, 0.45, 0.2, -0.13996, 4.7)
+
+[node name="PenWest" parent="ImportedNature" unique_id=39401690 instance=ExtResource("field_grass")]
+transform = Transform3D(0.115, 0, 0, 0, 0.3, 0, 0, 0, 0.24, -2.14, -0.14972, -0.1)
+
+[node name="PenEastNorth" parent="ImportedNature" unique_id=1397011164 instance=ExtResource("field_grass")]
+transform = Transform3D(0.075, 0, 0, 0, 0.35, 0, 0, 0, 0.26, 2.27, -0.14872, -1.65)
+
+[node name="PenEastSouth" parent="ImportedNature" unique_id=827479150 instance=ExtResource("field_grass")]
+transform = Transform3D(0.077, 0, 0, 0, 0.22, 0, 0, 0, 0.18, 2.24, -0.15131, 1.05)
+
+[node name="PenFrontWest" parent="ImportedNature" unique_id=403693131 instance=ExtResource("field_grass")]
+transform = Transform3D(0.17, 0, 0, 0, 0.16, 0, 0, 0, 0.09, -1.7, -0.15251, 2.3)
+
+[node name="PenFrontEast" parent="ImportedNature" unique_id=1411100581 instance=ExtResource("field_grass")]
+transform = Transform3D(0.25, 0, 0, 0, 0.22, 0, 0, 0, 0.09, 0.82, -0.15131, 2.3)
+
+[node name="StonesAndGrass" parent="ImportedNature" unique_id=1552502677 instance=ExtResource("stone_cluster")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 6.26, -0.025, -0.36)
+
+[node name="FieldRocks" type="Node3D" parent="." unique_id=598559925]
+
+[node name="Rock1" type="MeshInstance3D" parent="FieldRocks" unique_id=2120688820]
+transform = Transform3D(2.3, 0, 0, 0, 1.1, 0, 0, 0, 1.4, -4.8, -0.133, -3.4)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock2" type="MeshInstance3D" parent="FieldRocks" unique_id=1700955476]
+transform = Transform3D(1.6, 0, 0, 0, 0.9, 0, 0, 0, 1.24, -5.2, -0.133, 1.9)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock3" type="MeshInstance3D" parent="FieldRocks" unique_id=618543316]
+transform = Transform3D(2.5, 0, 0, 0, 1.4, 0, 0, 0, 1.8, -3.6, -0.133, 4.7)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock4" type="MeshInstance3D" parent="FieldRocks" unique_id=1640956653]
+transform = Transform3D(1.9, 0, 0, 0, 1.25, 0, 0, 0, 1.6, 0.1, -0.133, 4.5)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock5" type="MeshInstance3D" parent="FieldRocks" unique_id=1310997647]
+transform = Transform3D(1.75, 0, 0, 0, 1.1, 0, 0, 0, 1.36, 2.6, -0.133, -4.05)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock6" type="MeshInstance3D" parent="FieldRocks" unique_id=2002811004]
+transform = Transform3D(2.25, 0, 0, 0, 1.28, 0, 0, 0, 1.8, 3.3, -0.133, -3.55)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock7" type="MeshInstance3D" parent="FieldRocks" unique_id=660426368]
+transform = Transform3D(1.9, 0, 0, 0, 1.2, 0, 0, 0, 1.55, 5.58, -0.133, -0.74)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock8" type="MeshInstance3D" parent="FieldRocks" unique_id=1633562377]
+transform = Transform3D(1.55, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 6.35, -0.133, 1.11)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock9" type="MeshInstance3D" parent="FieldRocks" unique_id=1969825284]
+transform = Transform3D(1.75, 0, 0, 0, 1.04, 0, 0, 0, 1.3, 4.15, -0.133, 3.31)
+mesh = SubResource("StoneMesh")
+
+[node name="Rock10" type="MeshInstance3D" parent="FieldRocks" unique_id=1743533002]
+transform = Transform3D(2.6, 0, 0, 0, 1.55, 0, 0, 0, 1.9, 6.85, -0.133, -3.25)
+mesh = SubResource("StoneMesh")
+
+[node name="Farmstead" type="Node3D" parent="." unique_id=739636002]
+
+[node name="FarmerHouse" parent="Farmstead" unique_id=17265341 instance=ExtResource("farmhouse")]
+transform = Transform3D(0.17, 0, 0, 0, 0.17, 0, 0, 0, 0.17, 5.82, 1.14449, -3.46)
+
+[node name="Warehouse" parent="Farmstead" unique_id=1938497433 instance=ExtResource("warehouse")]
+transform = Transform3D(0.041167393, 0, -0.8289784, 0, 0.83, 0, 0.8289784, 0, 0.041167393, 5.82, 0.67431, 2.49)
+
+[node name="Farmer" parent="Farmstead" unique_id=1722521260 instance=ExtResource("farmer")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 3.32, -0.15559, 0.68)
+script = ExtResource("farmer_display")
+yard_route = PackedVector3Array(2.17, 0, 0.46, 2.17, 0, 1.97)
+gate_path = NodePath("../../FarmerGate")
+farm_paths_path = NodePath("../../FarmPaths")
+
+[node name="BarnLight" type="OmniLight3D" parent="." unique_id=352658304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.52, -0.82)
+light_color = Color(1, 0.73, 0.44, 1)
+light_energy = 0.0
+omni_range = 2.7
+
+[node name="FarmClock" type="Node" parent="." unique_id=1297917892]
+script = ExtResource("farm_clock")
+barn_entry = PackedVector3Array(0.84, 0, 0.35, 0.78, 0, -0.8, -0.15, 0, -0.8)
+resting_spots = PackedVector3Array(-0.99, 0, -1.24, -0.65, 0, -0.51, -0.87, 0, -0.86, -0.38, 0, -1.17, -0.41, 0, -0.76, -1.02, 0, -0.49, -0.7, 0, -1.12)
+
+[node name="FarmAudio" type="Node" parent="." unique_id=1637617760]
+script = ExtResource("farm_audio")
+
+[node name="Music" type="AudioStreamPlayer" parent="FarmAudio" unique_id=1764584642]
+stream = ExtResource("morning_dew")
+volume_db = -17.0
+
+[node name="PigOink" type="AudioStreamPlayer3D" parent="FarmAudio" unique_id=888904623]
+stream = ExtResource("pig_oink")
+volume_db = 1.0
+unit_size = 8.0
+max_db = 1.0
+
+[node name="OinkTimer" type="Timer" parent="FarmAudio" unique_id=1019673203]
+one_shot = true
+
+[node name="FeedingHud" type="CanvasLayer" parent="." unique_id=1289727373]
+script = ExtResource("pig_selection_hud")
+
+[node name="Card" type="Panel" parent="FeedingHud" unique_id=1985767492]
+visible = false
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 198.0
+offset_bottom = 77.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_FeedingHud")
+
+[node name="Heading" type="Label" parent="FeedingHud/Card" unique_id=2031086542]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "Heo lớn"
+
+[node name="HungerLabel" type="Label" parent="FeedingHud/Card" unique_id=1482028618]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 22.0
+theme_override_font_sizes/font_size = 13
+text = "No 35%"
+
+[node name="FullnessBar" type="ProgressBar" parent="FeedingHud/Card" unique_id=1507173769]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 44.0
+offset_right = 170.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_FullnessTrack")
+theme_override_styles/fill = SubResource("StyleBoxFlat_FullnessFill")
+value = 35.0
+show_percentage = false
+
+[node name="Close" type="Button" parent="FeedingHud/Card" unique_id=1782126504]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 3.0
+offset_right = 176.0
+offset_bottom = 24.0
+tooltip_text = "Đóng bảng trạng thái"
+focus_mode = 0
+text = "×"
+flat = true
+
+[node name="Clock" type="CenterContainer" parent="FeedingHud" unique_id=970790694]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="FeedingHud/Clock" unique_id=1946863156]
+custom_minimum_size = Vector2(184, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_FeedingHud")
+
+[node name="Time" type="Label" parent="FeedingHud/Clock/Card" unique_id=482814563]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "Ngày 1 · 08:00 · Sáng"
+horizontal_alignment = 1
+
+[node name="MusicToggle" type="Button" parent="FeedingHud" unique_id=639932292]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 50.0
+tooltip_text = "Tắt nhạc nền"
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+text = "♫"
+
+[node name="HelpButton" type="Button" parent="FeedingHud" unique_id=1104425996]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -110.0
+offset_top = 16.0
+offset_right = -76.0
+offset_bottom = 50.0
+tooltip_text = "Xem điều khiển"
+focus_mode = 0
+text = "?"
+
+[node name="ControlsHint" type="Label" parent="FeedingHud" unique_id=1845672696]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -39.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.09, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+text = "Bấm heo để xem trạng thái · Bấm máng để đổ cám · ? Điều khiển"
+horizontal_alignment = 1
+
+[node name="FarmMenu" parent="FeedingHud" unique_id=833482462 instance=ExtResource("farm_menu")]
+layout_mode = 3
+anchors_preset = 15
+
+[connection signal="refill_requested" from="trough/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
+[connection signal="refill_requested" from="Trough02/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
+[connection signal="refill_requested" from="Trough03/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
+[connection signal="pig_selected" from="FeedingHud" to="FarmAudio" method="play_oink"]
+[connection signal="pressed" from="FeedingHud/Card/Close" to="FeedingHud" method="_clear_selection"]
+[connection signal="toggled" from="FeedingHud/MusicToggle" to="FarmAudio" method="set_music_enabled"]
+[connection signal="pressed" from="FeedingHud/HelpButton" to="FeedingHud/FarmMenu" method="show_help"]
+
+[editable path="Pig_father"]
