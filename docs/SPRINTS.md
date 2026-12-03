@@ -930,15 +930,16 @@ Acceptance criteria:
 - Eligibility is predictable.
 - Breeding can be enabled or disabled.
 
-Each pig has an assigned sex and an opt-in setting on its card. The
-individual check requires adulthood, a configurable happiness threshold
+Each pig has an assigned sex. Only adults can enable breeding on their card.
+Candidates must weigh strictly more than 100 kg. The individual check also
+requires a configurable happiness threshold
 (70% by default), and no remaining cooldown. The default cooldown is six
 game days and follows the farm clock. Pair compatibility, capacity and
 breeding requests belong to GAME-037. Review the new card layout in-game.
 
 ## GAME-037 — Breeding System
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-036
 
@@ -955,6 +956,14 @@ Acceptance criteria:
 - Eligible animals can initiate breeding.
 - Invalid requests are rejected.
 - Population limits are respected.
+
+The pig card can open a partner picker for an eligible pig. Confirmation
+requires two compatible, opted-in adults in the same prototype enclosure.
+The farm reserves four piglet places per litter by default, rejects duplicate
+requests, and records a gestation of 12 game days. The boar starts cooldown
+on confirmation. Headless Godot checks the picker, incompatible and opted-out
+pairs, insufficient capacity, duplicate requests, and the due date. Check
+the picker visually. GAME-038 will materialize the reserved litter at birth.
 
 ## GAME-038 — Offspring Spawning
 

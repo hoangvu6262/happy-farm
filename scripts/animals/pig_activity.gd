@@ -34,6 +34,7 @@ const ADULT_LENGTH_CM: float = 135.0
 const NEWBORN_WEIGHT_KG: float = 1.5
 const JUVENILE_WEIGHT_KG: float = 20.0
 const ADULT_WEIGHT_KG: float = 110.0
+const BREEDING_WEIGHT_THRESHOLD_KG: float = 100.0
 
 enum FeedingState { NONE, APPROACH, EAT }
 enum GrowthStage { PIGLET, JUVENILE, ADULT }
@@ -48,7 +49,9 @@ enum Sex { FEMALE, MALE }
 @export var water_trough_path: NodePath = NodePath("../WaterTrough/WaterInteraction")
 @export var display_name: String = "Heo"
 @export var sex: Sex = Sex.FEMALE
-@export var breeding_enabled: bool = false
+var breeding_enabled: bool = false:
+	set(enabled):
+		breeding_enabled = enabled and growth_stage() == GrowthStage.ADULT
 @export_range(0.0, 100.0, 1.0) var breeding_min_happiness: float = 70.0
 @export_range(0.0, 60.0, 0.5) var breeding_cooldown_days: float = 6.0
 @export_range(0.0, 3650.0, 0.1) var starting_age_days: float = 4.0
@@ -68,6 +71,9 @@ enum Sex { FEMALE, MALE }
 var age_days: float = 0.0
 var development_days: float = 0.0
 var breeding_cooldown_remaining: float = 0.0
+var litter_due_age: float = -1.0
+var litter_sire: Node3D
+var reserved_piglet_count: int = 0
 @export_range(0.0, 100.0) var thirst: float = 25.0
 @export_range(0.0, 100.0) var happiness: float = 60.0
 var energy: float = 100.0
@@ -365,10 +371,14 @@ func growth_stage() -> GrowthStage:
 	return GrowthStage.ADULT
 
 func breeding_block_reason() -> String:
-	if not breeding_enabled:
-		return "Đã tắt phối giống"
+	if has_pending_litter():
+		return "Đang có lứa heo con"
 	if growth_stage() != GrowthStage.ADULT:
 		return "Chưa trưởng thành"
+	if weight_kg() <= BREEDING_WEIGHT_THRESHOLD_KG:
+		return "Cần trên 100 kg"
+	if not breeding_enabled:
+		return "Đã tắt phối giống"
 	if breeding_cooldown_remaining > 0.0:
 		return "Đang hồi phục"
 	if happiness < breeding_min_happiness:
@@ -380,6 +390,17 @@ func can_breed() -> bool:
 
 func start_breeding_cooldown() -> void:
 	breeding_cooldown_remaining = breeding_cooldown_days
+
+func has_pending_litter() -> bool:
+	return litter_due_age >= 0.0
+
+func litter_days_remaining() -> float:
+	return maxf(0.0, litter_due_age - age_days)
+
+func reserve_litter(sire: Node3D, duration_days: float, count: int) -> void:
+	litter_sire = sire
+	litter_due_age = age_days + duration_days
+	reserved_piglet_count = count
 
 func growth_progress() -> float:
 	return clampf(development_days / (piglet_duration_days + juvenile_duration_days), 0.0, 1.0)

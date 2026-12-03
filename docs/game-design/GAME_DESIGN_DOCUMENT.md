@@ -369,7 +369,7 @@ Mỗi heo có 1–2 thiên hướng nhẹ: bình tĩnh, tò mò, ham ăn, thân 
 ### 14.1 Điều kiện phối giống **[GL]**
 
 - Cùng loài, khác giới.
-- Đã trưởng thành và đạt trọng lượng tối thiểu.
+- Chỉ heo trưởng thành mới bật được quyền phối giống. Cả hai con trong cặp phải nặng trên 100 kg **[GL]**.
 - Sức khỏe ≥ 70, stress ≤ 30, không đang điều trị.
 - Heo nái không mang thai và hết cooldown sau lứa trước.
 - Có chuồng đẻ còn chỗ trước ngày sinh dự kiến.

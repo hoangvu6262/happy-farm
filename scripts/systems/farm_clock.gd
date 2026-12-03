@@ -15,6 +15,9 @@ const STAGGER_SECONDS: float = 0.65
 @export_range(30.0, 1200.0) var day_length_seconds: float = 180.0
 @export var barn_entry: PackedVector3Array
 @export var resting_spots: PackedVector3Array
+@export_range(2, 100) var enclosure_capacity: int = 20
+@export_range(0.1, 60.0, 0.1) var gestation_days: float = 12.0
+@export_range(1, 10) var piglets_per_litter: int = 4
 
 @onready var _sun: DirectionalLight3D = $"../DirectionalLight3D"
 @onready var _environment: Environment = $"../WorldEnvironment".environment
@@ -56,6 +59,27 @@ func skip_night() -> void:
 	if dawn <= _elapsed_minutes:
 		dawn += MINUTES_PER_DAY
 	_advance_to(dawn)
+
+func request_breeding(first: PigActivity, second: PigActivity) -> String:
+	if not is_instance_valid(first) or not is_instance_valid(second) or first == second:
+		return "Chọn hai con heo khác nhau."
+	if not _pigs.has(first) or not _pigs.has(second) or first.sex == second.sex:
+		return "Cần một heo đực và một heo cái trong trại."
+	for pig: PigActivity in [first, second]:
+		var reason := pig.breeding_block_reason()
+		if not reason.is_empty():
+			return "%s: %s." % [pig.display_name, reason]
+	var occupied := 0
+	for pig in _pigs:
+		if is_instance_valid(pig):
+			occupied += 1 + pig.reserved_piglet_count
+	if occupied + piglets_per_litter > enclosure_capacity:
+		return "Chuồng không đủ chỗ cho lứa heo con."
+	var sow := first if first.sex == PigActivity.Sex.FEMALE else second
+	var sire := second if sow == first else first
+	sow.reserve_litter(sire, gestation_days, piglets_per_litter)
+	sire.start_breeding_cooldown()
+	return ""
 
 func _advance_to(minutes: float) -> void:
 	var days := (minutes - _elapsed_minutes) / MINUTES_PER_DAY

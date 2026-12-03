@@ -128,7 +128,39 @@ func _run() -> void:
 	if not is_equal_approx(grown_scale.x, float(piglet.get("adult_model_scale"))) or not piglet.scale.is_equal_approx(grown_scale) or not pig.scale.is_equal_approx(adult_scale):
 		_fail("Adult pigs did not hold their configured final size.")
 		return
-	print("Day/night routes, care-based growth, stable adult sizes and completion verified.")
+	var sow := pen.get_node("PigAdult")
+	pig.set("breeding_enabled", true)
+	pig.set("happiness", 100.0)
+	sow.set("happiness", 100.0)
+	if clock.call("request_breeding", pig, sow) == "" or clock.call("request_breeding", pig, piglet) == "":
+		_fail("An opted-out or same-sex pairing was accepted.")
+		return
+	sow.set("breeding_enabled", true)
+	clock.set("enclosure_capacity", 7)
+	if clock.call("request_breeding", pig, sow) == "" or sow.call("has_pending_litter"):
+		_fail("A litter was reserved despite insufficient capacity.")
+		return
+	clock.set("enclosure_capacity", 11)
+	var hud := pen.get_node("FeedingHud")
+	pig.emit_signal("selected", pig)
+	(hud.get_node("Card/Breed") as Button).pressed.emit()
+	var choices := hud.get_node("BreedingPanel/Content/Partners") as OptionButton
+	for index in choices.item_count:
+		if choices.get_item_metadata(index) == sow:
+			choices.select(index)
+			break
+	(hud.get_node("BreedingPanel/Content/Actions/Confirm") as Button).pressed.emit()
+	if not sow.call("has_pending_litter") or int(sow.get("reserved_piglet_count")) != 4 or sow.get("litter_sire") != pig:
+		_fail("A valid confirmed pair did not reserve a litter.")
+		return
+	if clock.call("request_breeding", pig, sow) == "":
+		_fail("The same pair could submit a duplicate pregnancy.")
+		return
+	clock.call("advance_time", day_seconds * 12.0)
+	if float(sow.call("litter_days_remaining")) > 0.01 or not sow.call("has_pending_litter") or int(sow.get("reserved_piglet_count")) != 4:
+		_fail("The pending litter did not become due while keeping its reservation.")
+		return
+	print("Day/night, growth, pair selection and reserved litter timing verified.")
 	quit()
 
 func _fail(message: String) -> void:

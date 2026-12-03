@@ -68,10 +68,13 @@ func _run() -> void:
 	var young_pig := pen.get_node("Piglet")
 	young_pig.set("breeding_enabled", true)
 	young_pig.set("happiness", 100.0)
-	if young_pig.call("can_breed"):
+	young_pig.emit_signal("selected", young_pig)
+	if young_pig.get("breeding_enabled") or young_pig.call("can_breed") or not breeding_toggle.disabled:
 		_fail("A piglet was eligible for breeding.")
 		return
+	assert(float(first_pig.call("weight_kg")) > 100.0)
 	young_pig.set("breeding_enabled", false)
+	first_pig.emit_signal("selected", first_pig)
 	var name_field := hud.get_node_or_null("Card/Heading") as LineEdit
 	if name_field == null or name_field.text != first_pig.get("display_name"):
 		_fail("Selecting a pig did not open its editable name.")

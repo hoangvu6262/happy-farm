@@ -3,6 +3,7 @@ extends CanvasLayer
 signal pig_selected(pig: Node3D)
 
 const PigActivity = preload("res://scripts/animals/pig_activity.gd")
+const FarmClock = preload("res://scripts/systems/farm_clock.gd")
 const TroughFeed = preload("res://scripts/systems/trough_feed.gd")
 const FEED_CURSOR = preload("res://assets/ui/icons/feed_cursor.svg")
 const WATER_CURSOR = preload("res://assets/ui/icons/water_cursor.svg")
@@ -22,6 +23,12 @@ enum Supply { NONE, FEED, WATER }
 @onready var _measurements: Label = $Card/Measurements
 @onready var _breeding_toggle: CheckButton = $Card/BreedingToggle
 @onready var _breeding_status: Label = $Card/BreedingStatus
+@onready var _breed_button: Button = $Card/Breed
+@onready var _breeding_panel: PanelContainer = $BreedingPanel
+@onready var _breeding_partners: OptionButton = $BreedingPanel/Content/Partners
+@onready var _breeding_result: Label = $BreedingPanel/Content/Result
+@onready var _breeding_confirm: Button = $BreedingPanel/Content/Actions/Confirm
+@onready var _farm_clock: FarmClock = $"../FarmClock"
 @onready var _feed_button: Button = $SupplyPicker/Choices/Feed
 @onready var _water_button: Button = $SupplyPicker/Choices/Water
 @onready var _cancel_button: Button = $SupplyPicker/Choices/Cancel
@@ -42,6 +49,9 @@ var _preview_tween: Tween
 
 func _ready() -> void:
 	_breeding_toggle.toggled.connect(_set_breeding_enabled)
+	_breed_button.pressed.connect(_open_breeding)
+	_breeding_confirm.pressed.connect(_confirm_breeding)
+	$BreedingPanel/Content/Actions/Close.pressed.connect(_breeding_panel.hide)
 	$HerdButton.pressed.connect(_toggle_herd)
 	$HerdPanel/Content/Header/Close.pressed.connect(_close_herd)
 	_herd.item_selected.connect(_select_herd_pig)
@@ -222,8 +232,15 @@ func _process(delta: float) -> void:
 	]
 	var sex_name := "Đực" if _selected_pig.sex == PigActivity.Sex.MALE else "Cái"
 	var blocked := _selected_pig.breeding_block_reason()
+	var is_adult := _selected_pig.growth_stage() == PigActivity.GrowthStage.ADULT
+	_breeding_toggle.disabled = not is_adult
+	_breeding_toggle.tooltip_text = "Cho phép dùng con này để phối giống" if is_adult else "Chỉ heo trưởng thành mới bật được phối giống"
+	if _selected_pig.has_pending_litter():
+		var remaining_days := _selected_pig.litter_days_remaining()
+		blocked = "Mang thai · %d ngày" % ceili(remaining_days) if remaining_days > 0.0 else "Đến ngày sinh"
 	_breeding_status.text = "%s · %s" % [sex_name, "Đủ điều kiện" if blocked.is_empty() else blocked]
-	_breeding_status.tooltip_text = "Cần trưởng thành, hạnh phúc từ %d%% và hết thời gian hồi phục." % roundi(_selected_pig.breeding_min_happiness)
+	_breeding_status.tooltip_text = "Cần trưởng thành, trên 100 kg, hạnh phúc từ %d%% và hết thời gian hồi phục." % roundi(_selected_pig.breeding_min_happiness)
+	_breed_button.disabled = not blocked.is_empty()
 	_growth.tooltip_text = "%s · Tuổi %d ngày game" % [stage, floori(_selected_pig.age_days)]
 	if remaining > 0.0:
 		_growth.tooltip_text += "\nƯớc tính theo mức chăm sóc hiện tại"
@@ -236,6 +253,38 @@ func _process(delta: float) -> void:
 func _set_breeding_enabled(enabled: bool) -> void:
 	if is_instance_valid(_selected_pig):
 		_selected_pig.breeding_enabled = enabled
+
+func _open_breeding() -> void:
+	if not is_instance_valid(_selected_pig) or not _selected_pig.can_breed():
+		return
+	_breeding_partners.clear()
+	for child in get_parent().get_children():
+		var partner := child as PigActivity
+		if partner == null or partner.sex == _selected_pig.sex:
+			continue
+		var reason := partner.breeding_block_reason()
+		var caption := partner.display_name if reason.is_empty() else "%s · %s" % [partner.display_name, reason]
+		_breeding_partners.add_item(caption)
+		var i := _breeding_partners.item_count - 1
+		_breeding_partners.set_item_metadata(i, partner)
+		_breeding_partners.set_item_disabled(i, not reason.is_empty())
+	_breeding_partners.select(-1)
+	_breeding_confirm.disabled = false
+	_breeding_result.text = "Chọn bạn phối cho %s." % _selected_pig.display_name
+	_breeding_panel.show()
+
+func _confirm_breeding() -> void:
+	if _breeding_partners.selected < 0:
+		_breeding_result.text = "Hãy chọn một con đủ điều kiện."
+		return
+	var partner := _breeding_partners.get_selected_metadata() as PigActivity
+	var reason := _farm_clock.request_breeding(_selected_pig, partner)
+	if not reason.is_empty():
+		_breeding_result.text = reason
+		return
+	var sow := _selected_pig if _selected_pig.sex == PigActivity.Sex.FEMALE else partner
+	_breeding_result.text = "%s đã mang thai. Dự sinh sau %d ngày." % [sow.display_name, ceili(sow.litter_days_remaining())]
+	_breeding_confirm.disabled = true
 
 func _order_care(drink: bool) -> void:
 	if is_instance_valid(_selected_pig):
@@ -256,6 +305,7 @@ func _show_selected_name() -> void:
 		_heading.text = _selected_pig.display_name
 
 func _clear_selection() -> void:
+	_breeding_panel.hide()
 	if is_instance_valid(_selected_pig):
 		_selected_pig.set_selected(false)
 	_selected_pig = null
