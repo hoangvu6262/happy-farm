@@ -780,7 +780,7 @@ pose in the rendered scene before closing the ticket.
 
 ## GAME-032 — Playable Prototype Validation
 
-Status: TODO
+Status: REVIEW
 Priority: P0
 Dependencies: GAME-025–031
 
@@ -800,6 +800,13 @@ Acceptance criteria:
 - Core interactions are understandable.
 - No known blocking gameplay errors.
 - Prototype milestone is documented.
+
+Godot 4.7.2 headless verified selection and renaming, supply choice and
+refills, adult and piglet trough routing, hunger and thirst response,
+empty-trough messages, energy recovery, pause/resume, and day/night routes.
+The care loop is ready for visual review. In the game window, check cursor
+feedback, target picking, the piglet water trough position, and the resting
+pose in daylight and at night before closing the milestone.
 
 Sprint exit criteria:
 

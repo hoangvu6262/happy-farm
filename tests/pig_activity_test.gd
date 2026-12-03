@@ -6,6 +6,9 @@ func _initialize() -> void:
 func _run() -> void:
 	var pen := (load("res://scenes/world/pig_pen.tscn") as PackedScene).instantiate()
 	root.add_child(pen)
+	if not _camera_covers_ground(pen):
+		_fail("Camera rotation exposes the background at a viewport corner.")
+		return
 	var hud := pen.get_node("FeedingHud")
 	var first_pig := pen.get_node("Pig_father")
 	var other_pig := pen.get_node("PigAdult")
@@ -69,8 +72,62 @@ func _run() -> void:
 	if float(first_pig.get("happiness")) <= low_happiness or float(first_pig.get("energy")) > 100.0 or first_pig.call("activity_text") == "Đang nằm nghỉ":
 		_fail("Care did not restore happiness or the rested pig did not resume activity.")
 		return
-	print("Pig selection, movement, care and rest verified.")
+	first_pig.set("hunger", 15.0)
+	first_pig.set("thirst", 15.0)
+	if first_pig.call("order_care", false) != "Hãy nạp cám trước" or first_pig.call("order_care", true) != "Hãy châm nước trước":
+		_fail("A care order did not report its empty trough.")
+		return
+	var menu := hud.get_node("FarmMenu") as Control
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	menu.call("_unhandled_key_input", escape)
+	if not paused or not menu.visible:
+		_fail("Escape did not open the pause menu and stop the simulation.")
+		return
+	var paused_thirst: float = first_pig.get("thirst")
+	var paused_position: Vector3 = (first_pig as Node3D).position
+	await create_timer(0.5, true).timeout
+	if float(first_pig.get("thirst")) != paused_thirst or (first_pig as Node3D).position != paused_position:
+		_fail("The pig continued to simulate while the game was paused.")
+		return
+	(menu.get_node("Center/PausePanel/Padding/Items/Resume") as Button).pressed.emit()
+	await create_timer(0.5).timeout
+	if paused or menu.visible or float(first_pig.get("thirst")) <= paused_thirst:
+		_fail("Resume did not restart the simulation.")
+		return
+	print("Pig selection, care, empty troughs, rest and pause/resume verified.")
 	quit()
+
+func _camera_covers_ground(pen: Node) -> bool:
+	var camera := pen.get_node("Camera3D") as Camera3D
+	var ground := pen.get_node("MeshInstance3D") as MeshInstance3D
+	var half_ground := (ground.mesh as PlaneMesh).size * 0.5
+	var floor_plane := Plane(Vector3.UP, ground.global_position.y)
+	var original_transform := camera.transform
+	var original_size := camera.size
+	var viewport_size := root.size
+	root.size = Vector2i(1280, 720)
+	camera.size = 8.0
+	camera.set("_pan_offset", Vector3(3.0, 0.0, 3.0))
+	camera.call("_orbit", 0.0, PI)
+	var covered := true
+	for turn in range(16):
+		camera.call("_orbit", TAU / 16.0, 0.0)
+		var screen_size := camera.get_viewport().get_visible_rect().size
+		for corner in [Vector2.ZERO, Vector2(screen_size.x, 0), Vector2(0, screen_size.y), screen_size]:
+			var hit: Variant = floor_plane.intersects_ray(camera.project_ray_origin(corner), camera.project_ray_normal(corner))
+			if hit == null:
+				covered = false
+				continue
+			var local_hit := ground.to_local(hit)
+			if absf(local_hit.x) > half_ground.x or absf(local_hit.z) > half_ground.y:
+				covered = false
+	camera.set("_pan_offset", Vector3.ZERO)
+	camera.transform = original_transform
+	camera.size = original_size
+	root.size = viewport_size
+	return covered
 
 func _fail(message: String) -> void:
 	push_error(message)
