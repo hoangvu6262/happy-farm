@@ -18,7 +18,14 @@ const FOOD_PER_SECOND: float = 0.34
 const HUNGER_RELIEF_PER_PORTION: float = 30.0
 const HUNGER_GAIN_PER_SECOND: float = 0.35
 const MAX_HUNGER: float = 100.0
-const MIN_HUNGER_TO_START_EATING: float = 10.0
+const MIN_HUNGER_TO_START_EATING: float = 35.0
+const THIRST_GAIN_PER_SECOND: float = 0.45
+const MIN_THIRST_TO_DRINK: float = 35.0
+const REST_START_ENERGY: float = 25.0
+const REST_END_ENERGY: float = 65.0
+const ENERGY_DRAIN: float = 1.0
+const ENERGY_RECOVERY: float = 4.0
+const HAPPINESS_CHANGE: float = 2.0
 
 enum FeedingState { NONE, APPROACH, EAT }
 
@@ -28,14 +35,21 @@ enum FeedingState { NONE, APPROACH, EAT }
 @export_range(0.0, 5.0) var start_delay: float = 0.5
 @export var model_forward_offset_degrees: float = 0.0
 @export var feeding_trough_path: NodePath
+@export var water_trough_path: NodePath = NodePath("../WaterTrough/WaterInteraction")
 @export var display_name: String = "Heo"
 @export var play_partner_path: NodePath
 
 @onready var _animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
 @onready var _trough: TroughFeed = get_node_or_null(feeding_trough_path) as TroughFeed if not feeding_trough_path.is_empty() else null
+@onready var _water: TroughFeed = get_node_or_null(water_trough_path) as TroughFeed
 @onready var _play_partner: Node3D = get_node_or_null(play_partner_path) as Node3D if not play_partner_path.is_empty() else null
 
 var hunger: float = 65.0
+var thirst: float = 25.0
+var happiness: float = 60.0
+var energy: float = 100.0
+var _day_rest: bool = false
+var _active_trough: TroughFeed
 var _stop_index: int = 0
 var _wait_remaining: float
 var _walking: bool = false
@@ -55,27 +69,41 @@ func _ready() -> void:
 	_wait_remaining = start_delay
 	_play_animation(IDLE)
 	_create_selection_target()
-	set_physics_process(not route.is_empty() or _trough != null)
+	set_physics_process(not route.is_empty() or _trough != null or _water != null)
 
 func _physics_process(delta: float) -> void:
+	if _active_trough != _water or _feeding_state != FeedingState.EAT:
+		thirst = minf(100.0, thirst + THIRST_GAIN_PER_SECOND * delta)
+	_update_wellbeing(delta)
 	if _update_barn_route(delta):
 		return
 	if _update_play(delta):
 		return
 
-	if is_instance_valid(_trough):
-		if _feeding_state != FeedingState.EAT:
-			hunger = minf(MAX_HUNGER, hunger + HUNGER_GAIN_PER_SECOND * delta)
-		var hungry := hunger >= MIN_HUNGER_TO_START_EATING if _feeding_state == FeedingState.NONE else hunger > 0.0
-		if _trough.food_amount > 0.0 and hungry and _trough.claim_feeding_spot(self):
-			_feed_at_trough(delta)
+	if _active_trough != _trough or _feeding_state != FeedingState.EAT:
+		hunger = minf(MAX_HUNGER, hunger + HUNGER_GAIN_PER_SECOND * delta)
+	if is_instance_valid(_active_trough):
+		var need := thirst if _active_trough.holds_water else hunger
+		if need > 0.0 and _active_trough.food_amount > 0.0:
+			_use_trough(delta)
 			return
 	if _feeding_state != FeedingState.NONE:
-		if is_instance_valid(_trough):
-			_trough.release_feeding_spot(self)
-		_feeding_state = FeedingState.NONE
+		_release_trough()
 		_walking = false
 		_wait_remaining = 0.6
+		_play_animation(IDLE)
+	if _try_trough(_water, thirst >= MIN_THIRST_TO_DRINK) or _try_trough(_trough, hunger >= MIN_HUNGER_TO_START_EATING):
+		_day_rest = false
+		_use_trough(delta)
+		return
+	if _day_rest or energy <= REST_START_ENERGY:
+		if energy < REST_END_ENERGY:
+			if not _day_rest:
+				_day_rest = true
+				_walking = false
+				_show_lying_pose()
+			return
+		_day_rest = false
 		_play_animation(IDLE)
 	if _try_play(delta):
 		return
@@ -118,13 +146,12 @@ func _try_play(delta: float) -> bool:
 	return true
 
 func can_play() -> bool:
-	return not _night_rest and _barn_route.is_empty() and not is_instance_valid(_play_target) and _feeding_state == FeedingState.NONE
+	return happiness >= 40.0 and energy > REST_START_ENERGY and not _day_rest and not _night_rest and _barn_route.is_empty() and not is_instance_valid(_play_target) and _feeding_state == FeedingState.NONE
 
 func set_barn_route(path: PackedVector3Array, delay: float, staying_inside: bool) -> void:
 	var was_lying_down := _night_rest and _barn_route.is_empty()
-	if is_instance_valid(_trough):
-		_trough.release_feeding_spot(self)
-	_feeding_state = FeedingState.NONE
+	_day_rest = false
+	_release_trough()
 	_play_target = null
 	_play_remaining = 0.0
 	_walking = false
@@ -199,9 +226,38 @@ func _update_play(delta: float) -> bool:
 	_play_animation(IDLE)
 	return true
 
-func _feed_at_trough(delta: float) -> void:
+func order_care(drink: bool) -> String:
+	if _night_rest or not _barn_route.is_empty() or is_instance_valid(_play_target):
+		return "Heo đang bận"
+	if (thirst if drink else hunger) < 1.0:
+		return "Heo chưa khát" if drink else "Heo đã no"
+	var trough := _water if drink else _trough
+	if not is_instance_valid(trough) or trough.food_amount <= 0.0:
+		return "Hãy châm nước trước" if drink else "Hãy nạp cám trước"
+	if _active_trough != trough:
+		if not trough.claim_feeding_spot(self):
+			return "Máng đang có heo khác"
+		_release_trough()
+		_active_trough = trough
+		_day_rest = false
+		_use_trough(0.0)
+	return ""
+
+func _try_trough(trough: TroughFeed, needs_refill: bool) -> bool:
+	if not needs_refill or not is_instance_valid(trough) or trough.food_amount <= 0.0 or not trough.claim_feeding_spot(self):
+		return false
+	_active_trough = trough
+	return true
+
+func _release_trough() -> void:
+	if is_instance_valid(_active_trough):
+		_active_trough.release_feeding_spot(self)
+	_active_trough = null
+	_feeding_state = FeedingState.NONE
+
+func _use_trough(delta: float) -> void:
 	var pen := get_parent() as Node3D
-	var destination := pen.to_local(_trough.feeding_spot.global_position)
+	var destination := pen.to_local(_active_trough.feeding_spot.global_position)
 	destination.y = position.y
 	if not position.is_equal_approx(destination):
 		if _feeding_state != FeedingState.APPROACH:
@@ -213,9 +269,14 @@ func _feed_at_trough(delta: float) -> void:
 	if _feeding_state != FeedingState.EAT:
 		_feeding_state = FeedingState.EAT
 		_play_animation(IDLE)
-	_face(pen.to_local(_trough.global_position), delta)
-	var portion := minf(FOOD_PER_SECOND * delta, hunger / HUNGER_RELIEF_PER_PORTION)
-	hunger = maxf(0.0, hunger - _trough.consume(portion) * HUNGER_RELIEF_PER_PORTION)
+	_face(pen.to_local(_active_trough.global_position), delta)
+	var need := thirst if _active_trough.holds_water else hunger
+	var portion := minf(FOOD_PER_SECOND * delta, need / HUNGER_RELIEF_PER_PORTION)
+	var relief := _active_trough.consume(portion) * HUNGER_RELIEF_PER_PORTION
+	if _active_trough.holds_water:
+		thirst = maxf(0.0, thirst - relief)
+	else:
+		hunger = maxf(0.0, hunger - relief)
 
 func _face(destination: Vector3, delta: float) -> void:
 	var direction := destination - position
@@ -226,16 +287,31 @@ func _face(destination: Vector3, delta: float) -> void:
 func fullness() -> float:
 	return MAX_HUNGER - hunger
 
+func _update_wellbeing(delta: float) -> void:
+	var active := _walking or not _barn_route.is_empty() or is_instance_valid(_play_target) or _feeding_state == FeedingState.APPROACH
+	var resting := _day_rest or (_night_rest and _barn_route.is_empty())
+	var energy_rate := ENERGY_RECOVERY if resting else (-ENERGY_DRAIN if active else 0.5)
+	energy = clampf(energy + energy_rate * delta, 0.0, 100.0)
+	var comfort := fullness() * 0.40 + (100.0 - thirst) * 0.40 + energy * 0.20
+	happiness = move_toward(happiness, comfort, HAPPINESS_CHANGE * delta)
+
+func low_happiness_reason() -> String:
+	if thirst >= hunger and thirst >= 100.0 - energy:
+		return "Khát nước"
+	return "Đói" if hunger >= 100.0 - energy else "Thiếu năng lượng"
+
 func activity_text() -> String:
 	if not _barn_route.is_empty():
 		return "Về chuồng" if _night_rest else "Ra sân"
 	if _night_rest:
 		return "Nghỉ trong chuồng"
+	if _day_rest:
+		return "Đang nằm nghỉ"
 	match _feeding_state:
 		FeedingState.APPROACH:
-			return "Đến máng"
+			return "Đến máng nước" if _active_trough == _water else "Đến máng ăn"
 		FeedingState.EAT:
-			return "Đang ăn"
+			return "Đang uống" if _active_trough == _water else "Đang ăn"
 	if is_instance_valid(_play_target):
 		return "Đang chơi"
 	return "Đi dạo" if _walking else "Đang nghỉ"

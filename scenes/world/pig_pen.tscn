@@ -3,6 +3,8 @@
 [ext_resource type="Theme" path="res://resources/farm_ui_theme.tres" id="farm_ui"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/heart.png" id="fullness_heart"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/sun.png" id="clock_sun"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/feed_cursor.svg" id="feed_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/water_cursor.svg" id="water_icon"]
 
 [ext_resource type="PackedScene" uid="uid://ydn57tm53j17" path="res://assets/props/troughs/feeding_trough._low_poly_and_game-ready..glb" id="1_ibmro"]
 [ext_resource type="PackedScene" uid="uid://ctq0agh22wj7m" path="res://assets/animals/pigs/pig_spotted.glb" id="2_wmtd1"]
@@ -340,6 +342,7 @@ stop_durations = PackedFloat32Array(2.7, 0.6, 3, 1)
 walk_speed = 0.48
 start_delay = 0.9
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 1"
 
 [node name="Piglet02" parent="." unique_id=886080722 instance=ExtResource("2_wmtd1")]
@@ -350,6 +353,7 @@ stop_durations = PackedFloat32Array(1.8, 1, 1.1)
 walk_speed = 0.39
 start_delay = 0.75
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 2"
 play_partner_path = NodePath("../Piglet03")
 
@@ -361,6 +365,7 @@ stop_durations = PackedFloat32Array(1.3, 1.6, 0.8)
 walk_speed = 0.43
 start_delay = 1.25
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 3"
 
 [node name="Piglet04" parent="." unique_id=206883560 instance=ExtResource("2_wmtd1")]
@@ -371,6 +376,7 @@ stop_durations = PackedFloat32Array(1.1, 1.5, 0.8)
 walk_speed = 0.46
 start_delay = 1.75
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 4"
 
 [node name="Trough02" parent="." unique_id=1836665493 instance=ExtResource("1_ibmro")]
@@ -383,6 +389,21 @@ transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 1.62, -0.09996, 1
 
 [node name="FeedInteraction" parent="Trough03" unique_id=306294011 instance=ExtResource("trough_feed")]
 trough_title = "Máng heo con"
+capacity = 12.0
+
+[node name="WaterTrough" parent="." instance=ExtResource("1_ibmro")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.14, -0.07587, 1.65)
+
+[node name="WaterInteraction" parent="WaterTrough" instance=ExtResource("trough_feed")]
+trough_title = "Máng nước"
+holds_water = true
+
+[node name="PigletWaterTrough" parent="." instance=ExtResource("1_ibmro")]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 2.02, -0.09996, 1.65)
+
+[node name="WaterInteraction" parent="PigletWaterTrough" instance=ExtResource("trough_feed")]
+trough_title = "Máng nước heo con"
+holds_water = true
 
 [node name="Nature" type="Node3D" parent="." unique_id=1722983475]
 
@@ -591,31 +612,35 @@ visible = false
 offset_left = 18.0
 offset_top = 16.0
 offset_right = 222.0
-offset_bottom = 77.0
+offset_bottom = 196.0
 mouse_filter = 2
 theme = ExtResource("farm_ui")
 
-[node name="Heading" type="Label" parent="FeedingHud/Card" unique_id=2031086542]
+[node name="Heading" type="LineEdit" parent="FeedingHud/Card" unique_id=2031086542]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 5.0
+offset_top = 9.0
+offset_right = 175.0
+offset_bottom = 33.0
+tooltip_text = "Nhập tên mới rồi nhấn Enter"
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_font_sizes/font_size = 13
+max_length = 32
 text = "Heo lớn"
 
 [node name="HungerLabel" type="Label" parent="FeedingHud/Card" unique_id=1482028618]
 layout_mode = 0
 offset_left = 28.0
-offset_top = 22.0
+offset_top = 40.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 13
 text = "No 35%"
 
 [node name="Heart" type="TextureRect" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 23.0
+offset_top = 42.0
 offset_right = 24.0
-offset_bottom = 37.0
+offset_bottom = 56.0
 mouse_filter = 2
 texture = ExtResource("fullness_heart")
 expand_mode = 1
@@ -624,9 +649,9 @@ stretch_mode = 5
 [node name="FullnessBar" type="ProgressBar" parent="FeedingHud/Card" unique_id=1507173769]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 44.0
+offset_top = 62.0
 offset_right = 194.0
-offset_bottom = 52.0
+offset_bottom = 69.0
 mouse_filter = 2
 value = 35.0
 show_percentage = false
@@ -634,13 +659,42 @@ show_percentage = false
 [node name="Close" type="Button" parent="FeedingHud/Card" unique_id=1782126504]
 layout_mode = 0
 offset_left = 178.0
-offset_top = 3.0
+offset_top = 9.0
 offset_right = 200.0
-offset_bottom = 24.0
+offset_bottom = 33.0
 tooltip_text = "Đóng bảng trạng thái"
 focus_mode = 0
 text = "×"
 flat = true
+
+[node name="Wellbeing" type="Label" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 78.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="Activity" type="Label" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 119.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.66, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="CareActions" type="HBoxContainer" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 141.0
+offset_right = 194.0
+offset_bottom = 174.0
+
+[node name="Eat" type="Button" parent="FeedingHud/Card/CareActions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Đi ăn"
+
+[node name="Drink" type="Button" parent="FeedingHud/Card/CareActions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Đi uống"
 
 [node name="Clock" type="CenterContainer" parent="FeedingHud" unique_id=970790694]
 anchors_preset = 10
@@ -648,6 +702,42 @@ anchor_right = 1.0
 offset_top = 16.0
 offset_bottom = 50.0
 mouse_filter = 2
+
+[node name="SupplyPicker" type="PanelContainer" parent="FeedingHud"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 58.0
+offset_right = -18.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme = ExtResource("farm_ui")
+
+[node name="Choices" type="HBoxContainer" parent="FeedingHud/SupplyPicker"]
+layout_mode = 2
+alignment = 2
+
+[node name="Feed" type="Button" parent="FeedingHud/SupplyPicker/Choices"]
+layout_mode = 2
+tooltip_text = "Bao cám · Bấm vào máng ăn để nạp"
+toggle_mode = true
+icon = ExtResource("feed_icon")
+icon_alignment = 1
+theme_override_constants/icon_max_width = 24
+
+[node name="Water" type="Button" parent="FeedingHud/SupplyPicker/Choices"]
+layout_mode = 2
+tooltip_text = "Xô nước · Bấm vào máng nước để châm"
+toggle_mode = true
+icon = ExtResource("water_icon")
+icon_alignment = 1
+theme_override_constants/icon_max_width = 24
+
+[node name="Cancel" type="Button" parent="FeedingHud/SupplyPicker/Choices"]
+layout_mode = 2
+text = "Hủy"
+disabled = true
+tooltip_text = "Bỏ vật tư đang cầm (Esc)"
 
 [node name="Card" type="PanelContainer" parent="FeedingHud/Clock" unique_id=1946863156]
 custom_minimum_size = Vector2(214, 32)
@@ -714,7 +804,7 @@ theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.09, 0.05, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
-text = "Bấm heo để xem trạng thái · Bấm máng để đổ cám · ? Điều khiển"
+text = "Chọn cám hoặc nước ở góc phải, rồi bấm máng cần nạp"
 horizontal_alignment = 1
 
 [node name="FarmMenu" parent="FeedingHud" unique_id=833482462 instance=ExtResource("farm_menu")]
@@ -723,10 +813,12 @@ anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
 
-[connection signal="refill_requested" from="trough/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
-[connection signal="refill_requested" from="Trough02/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
-[connection signal="refill_requested" from="Trough03/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
 [connection signal="pig_selected" from="FeedingHud" to="FarmAudio" method="play_oink"]
+[connection signal="refill_clicked" from="trough/FeedInteraction" to="FeedingHud" method="_on_refill_clicked"]
+[connection signal="refill_clicked" from="Trough02/FeedInteraction" to="FeedingHud" method="_on_refill_clicked"]
+[connection signal="refill_clicked" from="Trough03/FeedInteraction" to="FeedingHud" method="_on_refill_clicked"]
+[connection signal="refill_clicked" from="WaterTrough/WaterInteraction" to="FeedingHud" method="_on_refill_clicked"]
+[connection signal="refill_clicked" from="PigletWaterTrough/WaterInteraction" to="FeedingHud" method="_on_refill_clicked"]
 [connection signal="pressed" from="FeedingHud/Card/Close" to="FeedingHud" method="_clear_selection"]
 [connection signal="toggled" from="FeedingHud/MusicToggle" to="FarmAudio" method="set_music_enabled"]
 [connection signal="pressed" from="FeedingHud/HelpButton" to="FeedingHud/FarmMenu" method="show_help"]

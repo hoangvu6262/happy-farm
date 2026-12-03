@@ -641,7 +641,7 @@ Acceptance criteria:
 
 ## GAME-027 — Feeding Trough
 
-Status: IN_PROGRESS
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-014, GAME-026
 
@@ -660,14 +660,14 @@ Acceptance criteria:
 - Food cannot become negative.
 - Trough exposes available feeding locations.
 
-The three prototype troughs hold one serving and expose a feeding marker.
-Clicking queues a refill. The farmer walks through the side gate and refills
-the trough on arrival. Consumption lowers the visible feed level.
-Godot runtime verification is pending.
+The prototype troughs have larger reserves. Choose the feed bag in the
+top-right toolbar, then click any feed trough below capacity to refill it.
+The cursor keeps the selected supply for consecutive refills until canceled.
+Manual check: verify the cursor and assess refill frequency in normal play.
 
 ## GAME-028 — Feeding Behavior
 
-Status: IN_PROGRESS
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-022, GAME-026, GAME-027
 
@@ -690,11 +690,13 @@ Acceptance criteria:
 
 All seven pigs are assigned to troughs in the prototype. Pigs reserve a feeding
 spot before approaching, use the idle clip while eating, and resume their
-routes afterward. Runtime validation remains pending.
+routes afterward. Godot 4.7.2 headless: verified that two pigs use their
+assigned troughs, finish the feed, and become less hungry. Manual check:
+watch pigs resume their routes with empty troughs.
 
 ## GAME-029 — Animal Information Panel
 
-Status: IN_PROGRESS
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-023, GAME-026
 
@@ -712,14 +714,17 @@ Acceptance criteria:
 - Selecting an animal opens its information.
 - Displayed values match runtime state.
 - Renaming updates the selected animal.
-
-The compact card opens on pig selection and shows the selected pig's name,
-fullness, and activity. Renaming and runtime validation remain pending.
 - Deselecting closes or clears the panel.
+
+The card shows species, fullness, and activity. Edit the name and press Enter
+to apply it for the current session. Godot 4.7.2 headless: verified naming,
+empty input rejection, switching pigs, and closing the card. Manual check:
+verify focus and legibility in the rendered scene. The activity and feeding
+tests exit successfully but Godot reports resources still in use at shutdown.
 
 ## GAME-030 — Water and Thirst
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-027, GAME-028
 
@@ -738,9 +743,16 @@ Acceptance criteria:
 - Drinking reduces thirst.
 - Water and thirst remain within valid bounds.
 
+Adult pigs and piglets have separate water troughs that start full. Refill
+either trough using the water bucket. The pig card shows thirst and offers
+Eat and Drink commands for the selected pig. Each trough serves one pig at
+a time and the card explains when a command cannot start.
+Manual check: verify trough visibility, mouse interaction, and the pig card
+in the rendered scene.
+
 ## GAME-031 — Happiness and Rest
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-028, GAME-030
 
@@ -758,6 +770,13 @@ Acceptance criteria:
 - Animals can rest.
 - Values remain within valid bounds.
 - Poor care does not cause animal death.
+
+Happiness approaches a score based on hunger, thirst and energy. Tired pigs
+rest until their energy recovers, while available food or water takes priority.
+The pig card displays both values and a reason when happiness is low.
+Godot 4.7.2 headless verified declining happiness with unmet needs, recovery
+after care, and returning to activity after resting. Verify the card and rest
+pose in the rendered scene before closing the ticket.
 
 ## GAME-032 — Playable Prototype Validation
 

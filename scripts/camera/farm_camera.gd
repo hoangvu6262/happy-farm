@@ -20,6 +20,8 @@ const MAX_PITCH: float = -PI * 20.0 / 180.0
 var _pan_offset: Vector3 = Vector3.ZERO
 
 func _process(delta: float) -> void:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return
 	var orbit_axis := float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E))
 	if orbit_axis != 0.0:
 		_orbit(orbit_axis * KEYBOARD_ORBIT_SPEED * delta, 0.0)

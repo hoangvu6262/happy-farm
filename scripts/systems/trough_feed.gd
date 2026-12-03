@@ -1,10 +1,10 @@
 extends Area3D
 
-signal refill_requested(trough: Area3D)
-
-const CAPACITY: float = 1.0
+signal refill_clicked(trough: Area3D)
 
 @export var trough_title: String = "Máng ăn"
+@export var holds_water: bool = false
+@export_range(0.1, 20.0) var capacity: float = 8.0
 
 @onready var _feed: MeshInstance3D = $Feed
 @onready var _hint: Label3D = $Hint
@@ -16,7 +16,6 @@ const CAPACITY: float = 1.0
 var food_amount: float = 0.0
 var _feeding_pig: Node3D
 var _is_eating: bool = false
-var _refill_pending: bool = false
 
 func _ready() -> void:
 	get_viewport().physics_object_picking = true
@@ -24,26 +23,28 @@ func _ready() -> void:
 	_hint.global_basis = Basis.IDENTITY
 	mouse_entered.connect(_hint.show)
 	mouse_exited.connect(_hint.hide)
+	if holds_water:
+		var water_material := StandardMaterial3D.new()
+		water_material.albedo_color = Color("#38aee0")
+		_feed.material_override = water_material
+		fill()
 	_update_hint()
 
 func _input_event(
 	_camera: Camera3D, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int
 ) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if _refill_pending or food_amount >= CAPACITY:
-			return
-		_refill_pending = true
-		_update_hint()
-		refill_requested.emit(self)
+		refill_clicked.emit(self)
 
 func complete_refill() -> void:
-	if food_amount < CAPACITY and not _pour_sound.playing:
+	if food_amount >= capacity:
+		return
+	if not holds_water and not _pour_sound.playing:
 		_pour_sound.play()
 	fill()
 
 func fill() -> void:
-	_refill_pending = false
-	food_amount = CAPACITY
+	food_amount = capacity
 	_update_feed()
 
 func claim_feeding_spot(pig: Node3D) -> bool:
@@ -68,7 +69,7 @@ func consume(amount: float) -> float:
 func _update_feed() -> void:
 	_feed.visible = food_amount > 0.0
 	if _feed.visible:
-		var fraction := food_amount / CAPACITY
+		var fraction := food_amount / capacity
 		_feed.scale.y = fraction
 		_feed.position.y = _feed_base_y + _feed_height * fraction * 0.5
 	_update_hint()
@@ -77,8 +78,10 @@ func _update_hint() -> void:
 	var status := "Có cám" if food_amount > 0.0 else "Bấm để đổ cám"
 	if food_amount > 0.0 and _is_eating and is_instance_valid(_feeding_pig):
 		status = "Đang ăn"
-	if _refill_pending:
-		status = "Đang chờ đổ cám"
+	if holds_water:
+		status = "Có nước" if food_amount > 0.0 else "Bấm để thêm nước"
+		if food_amount > 0.0 and _is_eating and is_instance_valid(_feeding_pig):
+			status = "Đang uống"
 	var caption := "%s · %s" % [trough_title, status]
 	if _hint.text != caption:
 		_hint.text = caption

@@ -15,6 +15,7 @@ content_margin_left = 8.0
 content_margin_right = 8.0
 content_margin_top = 4.0
 content_margin_bottom = 4.0
+modulate_color = Color(0.76, 0.74, 0.7, 1)
 
 [sub_resource type="StyleBoxTexture" id="normal_button"]
 texture = ExtResource("button")
@@ -52,9 +53,10 @@ texture_margin_left = 7.0
 texture_margin_right = 7.0
 
 [resource]
-Button/colors/font_color = Color(1, 0.95, 0.83, 1)
-Button/colors/font_hover_color = Color(1, 1, 0.94, 1)
-Button/colors/font_pressed_color = Color(1, 0.91, 0.72, 1)
+Button/colors/font_color = Color(0.25, 0.15, 0.08, 1)
+Button/colors/font_hover_color = Color(0.25, 0.15, 0.08, 1)
+Button/colors/font_pressed_color = Color(0.25, 0.15, 0.08, 1)
+Button/colors/font_focus_color = Color(0.25, 0.15, 0.08, 1)
 Button/styles/normal = SubResource("normal_button")
 Button/styles/hover = SubResource("hover_button")
 Button/styles/pressed = SubResource("pressed_button")
