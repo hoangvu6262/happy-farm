@@ -20,7 +20,12 @@ func _run() -> void:
 	if float(trough.get("food_amount")) != 0.0 or float(small_trough.get("food_amount")) != 0.0:
 		_fail("Food appeared before the farmer reached the trough.")
 		return
-	await create_timer(22.0).timeout
+	var sack := pen.get_node("Farmstead/Farmer/CarriedFeed") as Node3D
+	await create_timer(0.5).timeout
+	if not sack.visible:
+		_fail("The farmer did not carry a feed sack after the refill request.")
+		return
+	await create_timer(21.5).timeout
 	if not is_zero_approx(float(trough.get("food_amount"))) or not is_zero_approx(float(small_trough.get("food_amount"))):
 		_fail("The pigs did not finish their food.")
 		return

@@ -14,12 +14,22 @@ const POUR_DELAY: float = 0.55
 @onready var _home_yaw: float = rotation.y
 @onready var _gate: Node3D = get_node_or_null(gate_path) as Node3D
 @onready var _farm_paths: FarmPaths = get_node_or_null(farm_paths_path) as FarmPaths if not farm_paths_path.is_empty() else null
+@onready var _sack: Node3D = get_node_or_null("CarriedFeed") as Node3D
+@onready var _skeleton: Skeleton3D = find_child("Skeleton3D", true, false) as Skeleton3D
 
 var _queue: Array[TroughFeed] = []
 var _working: bool = false
 var _clips: Dictionary = {}
+var _wrist_index: int = -1
 
 func _ready() -> void:
+	set_process(false)
+	if _skeleton != null:
+		for i in _skeleton.get_bone_count():
+			var bone := str(_skeleton.get_bone_name(i)).to_lower().replace(".", "_")
+			if bone.ends_with("wrist_r"):
+				_wrist_index = i
+				break
 	if _player != null:
 		for clip in _player.get_animation_list():
 			var clip_name := clip.to_lower().replace("|", "_").get_file()
@@ -29,6 +39,11 @@ func _ready() -> void:
 					if action != "interact":
 						_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_play("idle")
+
+func _process(_delta: float) -> void:
+	if _sack != null and _wrist_index >= 0:
+		var wrist := _skeleton.get_bone_global_pose(_wrist_index).origin
+		_sack.position = to_local(_skeleton.to_global(wrist)) + Vector3(0, -0.29, 0.14)
 
 func queue_refill(target: Area3D) -> void:
 	var trough := target as TroughFeed
@@ -41,6 +56,7 @@ func queue_refill(target: Area3D) -> void:
 
 func _deliver_feed() -> void:
 	while not _queue.is_empty():
+		_set_carrying(true)
 		var approach := _farm_paths.get_yard_approach(_home) if _farm_paths != null else PackedVector3Array()
 		for point in approach:
 			await _walk_to(point)
@@ -55,10 +71,16 @@ func _deliver_feed() -> void:
 			await _walk_to(trough.global_position + Vector3(0, 0, 0.32))
 			_face(trough.global_position)
 			_play("interact")
+			if _sack != null:
+				create_tween().tween_property(_sack, "rotation:x", 1.20, 0.38)
 			await get_tree().create_timer(POUR_DELAY, false).timeout
 			if is_instance_valid(trough):
 				trough.complete_refill()
+			if _sack != null:
+				create_tween().tween_property(_sack, "rotation:x", 0.0, 0.30)
 			await get_tree().create_timer(0.35, false).timeout
+
+		_set_carrying(false)
 
 		for i in range(yard_route.size() - 1, -1, -1):
 			await _walk_to(yard_route[i])
@@ -71,6 +93,13 @@ func _deliver_feed() -> void:
 		rotation.y = _home_yaw
 		_play("idle")
 	_working = false
+
+func _set_carrying(carrying: bool) -> void:
+	if _sack == null:
+		return
+	_sack.visible = carrying
+	_sack.rotation.x = 0.0
+	set_process(carrying)
 
 func _walk_to(point: Vector3) -> void:
 	var destination := Vector3(point.x, global_position.y, point.z)

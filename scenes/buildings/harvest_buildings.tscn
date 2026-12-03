@@ -1,0 +1,370 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Village_Builder/glTF/mdvl_village_cottage_01.glb" id="village_cottage"]
+
+[sub_resource type="StandardMaterial3D" id="MatPlaster"]
+albedo_color = Color(0.79, 0.69, 0.53, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.57, 0.54, 0.46, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatTile"]
+albedo_color = Color(0.56, 0.28, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.3, 0.19, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatSail"]
+albedo_color = Color(0.84, 0.79, 0.63, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="MeshWindmillBase"]
+material = SubResource("MatStone")
+top_radius = 0.55
+bottom_radius = 0.5885000000000001
+height = 1.95
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="MeshWindmillCollar"]
+material = SubResource("MatWood")
+top_radius = 0.627
+bottom_radius = 0.627
+height = 0.1
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="MeshWindmillRoof"]
+material = SubResource("MatTile")
+top_radius = 0.022
+bottom_radius = 0.6930000000000001
+height = 0.66
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="MeshWindmillDoor"]
+material = SubResource("MatWood")
+size = Vector3(0.363, 0.41, 0.06)
+
+[sub_resource type="CylinderMesh" id="MeshHub"]
+material = SubResource("MatWood")
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.17
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="MeshBlade0"]
+material = SubResource("MatSail")
+size = Vector3(0.14, 0.78, 0.055)
+
+[sub_resource type="CylinderMesh" id="MeshGranaryTowerBase"]
+material = SubResource("MatStone")
+top_radius = 0.35
+bottom_radius = 0.3745
+height = 1.35
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="MeshGranaryTowerCollar"]
+material = SubResource("MatWood")
+top_radius = 0.39899999999999997
+bottom_radius = 0.39899999999999997
+height = 0.1
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="MeshGranaryTowerRoof"]
+material = SubResource("MatTile")
+top_radius = 0.022
+bottom_radius = 0.44099999999999995
+height = 0.42
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="MeshGranaryTowerDoor"]
+material = SubResource("MatWood")
+size = Vector3(0.231, 0.41, 0.06)
+
+[sub_resource type="BoxMesh" id="MeshCottageWalls"]
+material = SubResource("MatPlaster")
+size = Vector3(1.13, 0.82, 0.87)
+
+[sub_resource type="PrismMesh" id="MeshCottageRoof"]
+material = SubResource("MatTile")
+size = Vector3(1.3, 0.47, 1.05)
+
+[sub_resource type="BoxMesh" id="MeshCottageDoor"]
+material = SubResource("MatWood")
+size = Vector3(0.28, 0.52, 0.06)
+
+[sub_resource type="BoxMesh" id="MeshCottageBeam"]
+material = SubResource("MatWood")
+size = Vector3(1.15, 0.07, 0.055)
+
+[sub_resource type="CylinderMesh" id="MeshWaterwheel"]
+material = SubResource("MatWood")
+top_radius = 0.37
+bottom_radius = 0.37
+height = 0.11
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="MeshWheelSpoke0"]
+material = SubResource("MatSail")
+size = Vector3(0.021, 0.67, 0.043)
+
+[sub_resource type="BoxMesh" id="TimberPost"]
+material = SubResource("MatWood")
+size = Vector3(0.056, 0.82, 0.056)
+
+[sub_resource type="BoxMesh" id="TimberBrace"]
+material = SubResource("MatWood")
+size = Vector3(0.05, 0.52, 0.047)
+
+[sub_resource type="BoxMesh" id="TimberSide"]
+material = SubResource("MatWood")
+size = Vector3(0.06, 0.07, 0.88)
+
+[sub_resource type="BoxMesh" id="RoofBatten"]
+material = SubResource("MatWood")
+size = Vector3(0.81, 0.038, 0.025)
+
+[sub_resource type="BoxMesh" id="CottageStep"]
+material = SubResource("MatStone")
+size = Vector3(0.37, 0.09, 0.22)
+
+[sub_resource type="BoxMesh" id="CottageWindow"]
+material = SubResource("MatWood")
+size = Vector3(0.14, 0.19, 0.045)
+
+[node name="HarvestBuildings" type="Node3D"]
+
+[node name="Windmill" type="Node3D" parent="."]
+position = Vector3(4.94, -0.165, -1.75)
+rotation = Vector3(0, 0.5, 0)
+
+[node name="WindmillBase" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0, 0.975, 0)
+mesh = SubResource("MeshWindmillBase")
+
+[node name="WindmillCollar" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0, 1.95, 0)
+mesh = SubResource("MeshWindmillCollar")
+
+[node name="WindmillRoof" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0, 2.28, 0)
+mesh = SubResource("MeshWindmillRoof")
+
+[node name="WindmillDoor" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0, 0.205, 0.568)
+mesh = SubResource("MeshWindmillDoor")
+
+[node name="Hub" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0, 1.599, 0.68)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("MeshHub")
+
+[node name="Blade0" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(-0.0917, 2.0089, 0.76)
+rotation = Vector3(0, 0, 0.22)
+mesh = SubResource("MeshBlade0")
+
+[node name="Blade1" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(-0.4099, 1.5073, 0.76)
+rotation = Vector3(0, 0, 1.7908)
+mesh = SubResource("MeshBlade0")
+
+[node name="Blade2" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0.0917, 1.1891, 0.76)
+rotation = Vector3(0, 0, 3.3616)
+mesh = SubResource("MeshBlade0")
+
+[node name="Blade3" type="MeshInstance3D" parent="Windmill"]
+position = Vector3(0.4099, 1.6907, 0.76)
+rotation = Vector3(0, 0, 4.9324)
+mesh = SubResource("MeshBlade0")
+
+[node name="GranaryTower" type="Node3D" parent="."]
+position = Vector3(3.62, -0.165, -2.93)
+
+[node name="GranaryTowerBase" type="MeshInstance3D" parent="GranaryTower"]
+position = Vector3(0, 0.675, 0)
+mesh = SubResource("MeshGranaryTowerBase")
+
+[node name="GranaryTowerCollar" type="MeshInstance3D" parent="GranaryTower"]
+position = Vector3(0, 1.35, 0)
+mesh = SubResource("MeshGranaryTowerCollar")
+
+[node name="GranaryTowerRoof" type="MeshInstance3D" parent="GranaryTower"]
+position = Vector3(0, 1.56, 0)
+mesh = SubResource("MeshGranaryTowerRoof")
+
+[node name="GranaryTowerDoor" type="MeshInstance3D" parent="GranaryTower"]
+position = Vector3(0, 0.205, 0.368)
+mesh = SubResource("MeshGranaryTowerDoor")
+
+[node name="CanalCottage" type="Node3D" parent="."]
+position = Vector3(6.24, -0.165, 0.72)
+
+[node name="VillageCottage" parent="CanalCottage" instance=ExtResource("village_cottage")]
+position = Vector3(-0.63, 0.008, 0.63)
+scale = Vector3(0.195, 0.195, 0.195)
+
+
+mesh = SubResource("MeshCottageWalls")
+
+
+mesh = SubResource("MeshCottageRoof")
+
+
+mesh = SubResource("MeshCottageDoor")
+
+
+mesh = SubResource("MeshCottageBeam")
+
+[node name="Waterwheel" type="MeshInstance3D" parent="CanalCottage"]
+position = Vector3(0.65, 0.36, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("MeshWaterwheel")
+
+[node name="WheelSpoke0" type="MeshInstance3D" parent="CanalCottage"]
+position = Vector3(0.713, 0.36, 0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MeshWheelSpoke0")
+
+[node name="WheelSpoke1" type="MeshInstance3D" parent="CanalCottage"]
+position = Vector3(0.713, 0.36, 0)
+rotation = Vector3(0.7854, 0, 0)
+mesh = SubResource("MeshWheelSpoke0")
+
+[node name="WheelSpoke2" type="MeshInstance3D" parent="CanalCottage"]
+position = Vector3(0.713, 0.36, 0)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("MeshWheelSpoke0")
+
+[node name="WheelSpoke3" type="MeshInstance3D" parent="CanalCottage"]
+position = Vector3(0.713, 0.36, 0)
+rotation = Vector3(2.3562, 0, 0)
+mesh = SubResource("MeshWheelSpoke0")
+
+
+mesh = SubResource("TimberPost")
+
+
+mesh = SubResource("TimberPost")
+
+
+rotation = Vector3(0, 0, -0.55)
+mesh = SubResource("TimberBrace")
+
+
+rotation = Vector3(0, 0, 0.55)
+mesh = SubResource("TimberBrace")
+
+
+mesh = SubResource("MeshCottageBeam")
+
+
+mesh = SubResource("TimberPost")
+
+
+mesh = SubResource("TimberPost")
+
+
+mesh = SubResource("TimberSide")
+
+
+mesh = SubResource("TimberSide")
+
+
+mesh = SubResource("TimberPost")
+
+
+rotation = Vector3(0.52, 1.5707963267948966, 0)
+mesh = SubResource("TimberBrace")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, 0.626)
+mesh = SubResource("RoofBatten")
+
+
+rotation = Vector3(0, 0, -0.626)
+mesh = SubResource("RoofBatten")
+
+
+mesh = SubResource("CottageStep")
+
+
+mesh = SubResource("CottageWindow")
+
+
+mesh = SubResource("CottageWindow")
+
+[node name="WestGranary" type="Node3D" parent="."]
+position = Vector3(-4.4, -0.165, -1.55)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="Base" type="MeshInstance3D" parent="WestGranary"]
+position = Vector3(0, 0.675, 0)
+mesh = SubResource("MeshGranaryTowerBase")
+
+[node name="Roof" type="MeshInstance3D" parent="WestGranary"]
+position = Vector3(0, 1.56, 0)
+mesh = SubResource("MeshGranaryTowerRoof")
+
+[node name="Door" type="MeshInstance3D" parent="WestGranary"]
+position = Vector3(0, 0.205, 0.368)
+mesh = SubResource("MeshGranaryTowerDoor")

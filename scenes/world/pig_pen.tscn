@@ -7,25 +7,25 @@
 [ext_resource type="PackedScene" uid="uid://2omvtyvm0sn7" path="res://assets/props/feed/golden_harvest__rustic_hay_bales.glb" id="12_sys3y"]
 [ext_resource type="PackedScene" uid="uid://crk58m42pkhou" path="res://assets/farmers/Farmer by Quaternius - 7pn3R6hPvE.glb" id="farmer"]
 [ext_resource type="Script" uid="uid://dw7evvfjics7p" path="res://scripts/systems/farmer_display.gd" id="farmer_display"]
-[ext_resource type="PackedScene" uid="uid://ddk4idsr6aoac" path="res://assets/buildings/farmer-house/prehistoric_house_asparn.glb" id="farmhouse"]
 [ext_resource type="Script" uid="uid://q37fm5twqgn3" path="res://scripts/systems/farm_audio.gd" id="farm_audio"]
 [ext_resource type="Script" uid="uid://cd4xt1u1oj7wu" path="res://scripts/camera/farm_camera.gd" id="farm_camera"]
 [ext_resource type="Script" uid="uid://bda16efces5hm" path="res://scripts/systems/farm_clock.gd" id="farm_clock"]
 [ext_resource type="PackedScene" path="res://scenes/ui/farm_menu.tscn" id="farm_menu"]
 [ext_resource type="Script" uid="uid://bxkhwckwj4u8g" path="res://scripts/systems/farm_paths.gd" id="farm_paths"]
-[ext_resource type="PackedScene" uid="uid://bvugrhrw06jbd" path="res://assets/environment/grass (1).glb" id="field_grass"]
+[ext_resource type="PackedScene" uid="uid://dwe7hm1xe5r6q" path="res://assets/environment/Nature_Terrain/glTF/mdvl_nature_boulder_01.glb" id="field_boulder"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/harvest_buildings.tscn" id="harvest_buildings"]
+[ext_resource type="PackedScene" path="res://scenes/world/harvest_landscape.tscn" id="harvest_landscape"]
+[ext_resource type="PackedScene" path="res://assets/props/Food_Market/glTF/mdvl_food_grain_sack_01.glb" id="carried_feed"]
 [ext_resource type="AudioStream" uid="uid://dghrlku6jn7xc" path="res://assets/audio/music/morning_dew_loop.ogg" id="morning_dew"]
-[ext_resource type="PackedScene" uid="uid://cyeny18111lac" path="res://assets/environment/quaternius_nature/glTF/BirchTree_1.gltf" id="nature_BirchA"]
-[ext_resource type="PackedScene" uid="uid://busyov8otllc0" path="res://assets/environment/quaternius_nature/glTF/BirchTree_3.gltf" id="nature_BirchB"]
 [ext_resource type="PackedScene" uid="uid://dpo0htjmlb3pw" path="res://assets/environment/quaternius_nature/glTF/Bush_Small.gltf" id="nature_Bush"]
 [ext_resource type="PackedScene" uid="uid://cujsvikuclj1t" path="res://assets/environment/quaternius_nature/glTF/Bush_Flowers.gltf" id="nature_Flowers"]
-[ext_resource type="PackedScene" uid="uid://d2t5rokipgmg0" path="res://assets/environment/quaternius_nature/glTF/Flower_1_Clump.gltf" id="pen_flowers"]
+[ext_resource type="PackedScene" uid="uid://bj8ldclt8a5qc" path="res://assets/environment/Nature_Terrain/glTF/mdvl_nature_flowers_01.glb" id="pen_flowers"]
+[ext_resource type="PackedScene" uid="uid://cfvyrhgku1edr" path="res://assets/environment/Nature_Terrain/glTF/mdvl_nature_grass_01.glb" id="pen_grass"]
+[ext_resource type="PackedScene" uid="uid://g3jenkreto8n" path="res://assets/environment/Nature_Terrain/glTF/mdvl_nature_rock_mossy_01.glb" id="pen_rock"]
 [ext_resource type="Script" uid="uid://cpgbfp3e1ir6i" path="res://scripts/animals/pig_activity.gd" id="pig_activity"]
 [ext_resource type="AudioStream" uid="uid://bmbdof0ymdbqi" path="res://assets/audio/animals/pig_oink.mp3" id="pig_oink"]
 [ext_resource type="Script" uid="uid://blramsep4em0y" path="res://scripts/ui/pig_selection_hud.gd" id="pig_selection_hud"]
-[ext_resource type="PackedScene" uid="uid://cvbksffbgcj2f" path="res://assets/environment/stones_and_grass.glb" id="stone_cluster"]
 [ext_resource type="PackedScene" path="res://scenes/buildings/trough_feed.tscn" id="trough_feed"]
-[ext_resource type="PackedScene" uid="uid://bb5asypoirmjy" path="res://assets/buildings/storage/medieval_warehouse.glb" id="warehouse"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_Farm"]
 sky_top_color = Color(0.32, 0.59, 0.83, 1)
@@ -45,12 +45,11 @@ ambient_light_sky_contribution = 0.0
 ambient_light_energy = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_FieldDirt"]
-albedo_color = Color(0.46, 0.35, 0.25, 1)
-roughness = 1.0
+albedo_color = Color(0.36, 0.51, 0.25, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8tc2x"]
 material = SubResource("StandardMaterial3D_FieldDirt")
-size = Vector2(20, 20)
+size = Vector2(50, 22)
 
 [sub_resource type="StandardMaterial3D" id="MudMaterial"]
 albedo_color = Color(0.28, 0.16, 0.09, 1)
@@ -62,16 +61,6 @@ top_radius = 0.57
 bottom_radius = 0.57
 height = 0.012
 radial_segments = 11
-
-[sub_resource type="StandardMaterial3D" id="StoneMaterial"]
-albedo_color = Color(0.45, 0.46, 0.42, 1)
-
-[sub_resource type="SphereMesh" id="StoneMesh"]
-material = SubResource("StoneMaterial")
-radius = 0.14
-height = 0.17
-radial_segments = 7
-rings = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_FarmPath"]
 cull_mode = 2
@@ -103,8 +92,8 @@ corner_radius_bottom_left = 5
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=483322670]
 environment = SubResource("Environment_Farm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1631863981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10335159, -0.15569162, 0.17339039)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1726927415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.111667156, -0.16515803, 0.1761725)
 mesh = SubResource("PlaneMesh_8tc2x")
 
 [node name="trough" parent="." unique_id=1152640591 instance=ExtResource("1_ibmro")]
@@ -199,11 +188,11 @@ shadow_enabled = true
 transform = Transform3D(0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, -0.4055798, 0.579228, 4.88, 3.6915, 3.68)
 projection = 1
 current = true
-size = 7.4
+size = 7.8
 script = ExtResource("farm_camera")
 
 [node name="barn" parent="." unique_id=391215442 instance=ExtResource("3_wmtd1")]
-transform = Transform3D(0.0034, 0, 0, 0, 0.0034, 0, 0, 0, 0.0034, -0.3, -0.15039, -0.95)
+transform = Transform3D(0.0034, 0, 0, 0, 0.0034, 0, 0, 0, 0.0034, -0.3, -0.1599, -1.07)
 
 [node name="Sketchfab_Scene" parent="." unique_id=1556617225 instance=ExtResource("4_7h3db")]
 transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -2.92901, -0.12628, -2.52733)
@@ -414,28 +403,64 @@ trough_title = "Máng heo con"
 
 [node name="Nature" type="Node3D" parent="." unique_id=1722983475]
 
-[node name="BirchA01" parent="Nature" unique_id=1875856558 instance=ExtResource("nature_BirchA")]
-transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, -0.3, -0.15, -3.65)
-
-[node name="BirchB02" parent="Nature" unique_id=1668120212 instance=ExtResource("nature_BirchB")]
-transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, -3.62, -0.15, 0.35)
-
-[node name="BirchA03" parent="Nature" unique_id=62091287 instance=ExtResource("nature_BirchA")]
-transform = Transform3D(0.36, 0, 0, 0, 0.36, 0, 0, 0, 0.36, -3.28, -0.15, -3.1)
-
 [node name="Bush04" parent="Nature" unique_id=407245340 instance=ExtResource("nature_Bush")]
-transform = Transform3D(0.48, 0, 0, 0, 0.48, 0, 0, 0, 0.48, 3.05, -0.12934369, -1.58)
+transform = Transform3D(-0.01568582, 0, -0.4797436, 0, 0.48, 0, 0.4797436, 0, -0.01568582, 2.717231, -0.12934369, -1.58)
+
+[node name="Bush06" parent="Nature" unique_id=1744495113 instance=ExtResource("nature_Bush")]
+transform = Transform3D(-0.01568582, 0, -0.4797436, 0, 0.48, 0, 0.4797436, 0, -0.01568582, 2.717231, -0.12934369, -0.74632615)
 
 [node name="Bush05" parent="Nature" unique_id=242503141 instance=ExtResource("nature_Bush")]
 transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, -1.75, -0.017, 3.05)
 
 [node name="Flowers06" parent="Nature" unique_id=1515306749 instance=ExtResource("nature_Flowers")]
-transform = Transform3D(0.54, 0, 0, 0, 0.54, 0, 0, 0, 0.54, 1.75, -0.15430054, -3)
+transform = Transform3D(0.54, 0, 0, 0, 0.54, 0, 0, 0, 0.54, 2.719945, -0.15430054, -2.2455747)
+
+[node name="Flowers08" parent="Nature" unique_id=2065808043 instance=ExtResource("nature_Flowers")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.7590141, -0.15430054, -0.1725297)
+
+[node name="Flowers09" parent="Nature" unique_id=1301210151 instance=ExtResource("nature_Flowers")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.7590141, -0.15430054, 1.0932257)
 
 [node name="Flowers07" parent="Nature" unique_id=1577315596 instance=ExtResource("nature_Flowers")]
 transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, -3.15, -0.003, 1.82)
 
 [node name="PenDecor" type="Node3D" parent="." unique_id=835916074]
+
+[node name="TerrainGrass1" parent="PenDecor" unique_id=1706036615 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, -2.26, -0.16, 0.1)
+
+[node name="TerrainGrass2" parent="PenDecor" unique_id=694633142 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.46, 0, 0, 0, 0.46, 0, 0, 0, 0.46, -2.24, -0.16, 0.48)
+
+[node name="TerrainGrass3" parent="PenDecor" unique_id=1914200275 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -2.2, -0.16, 1.48)
+
+[node name="TerrainGrass4" parent="PenDecor" unique_id=576549444 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, -1.89, -0.16, 2.24)
+
+[node name="TerrainGrass5" parent="PenDecor" unique_id=67569860 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, -1.11, -0.16, 2.29)
+
+[node name="TerrainGrass6" parent="PenDecor" unique_id=290540696 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, -0.17, -0.16, 2.29)
+
+[node name="TerrainGrass7" parent="PenDecor" unique_id=2090479525 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0.89, -0.16, 2.24)
+
+[node name="TerrainGrass8" parent="PenDecor" unique_id=2102566643 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 1.69, -0.16, 2.26)
+
+[node name="TerrainGrass9" parent="PenDecor" unique_id=1887862931 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.46, 0, 0, 0, 0.46, 0, 0, 0, 0.46, 2.25, -0.16, 1.74)
+
+[node name="TerrainGrass10" parent="PenDecor" unique_id=1690970404 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, -2.26, -0.16, -1.61)
+
+[node name="TerrainGrass11" parent="PenDecor" unique_id=308637890 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 2.28, -0.16, -1.87)
+
+[node name="TerrainGrass12" parent="PenDecor" unique_id=649579531 instance=ExtResource("pen_grass")]
+transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, -1.72, -0.16, -2.2)
 
 [node name="Flowers1" parent="PenDecor" unique_id=1724468312 instance=ExtResource("pen_flowers")]
 transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, -2.13, -0.15, -1.39)
@@ -465,136 +490,76 @@ transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 2.14, -0.15, -1.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.78, 1.68, -0.14, -0.72)
 mesh = SubResource("MudMesh")
 
-[node name="Stone1" type="MeshInstance3D" parent="PenDecor" unique_id=1291775693]
-transform = Transform3D(0.8, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.09, -0.14, -0.72)
-mesh = SubResource("StoneMesh")
+[node name="Stone1" parent="PenDecor" unique_id=1291775693 instance=ExtResource("pen_rock")]
+transform = Transform3D(0.176, 0, 0, 0, 0.1364, 0, 0, 0, 0.1716, 1.09, -0.15818, -0.72)
 
-[node name="Stone2" type="MeshInstance3D" parent="PenDecor" unique_id=1903435237]
-transform = Transform3D(1, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.35, -0.14, -1.06)
-mesh = SubResource("StoneMesh")
+[node name="Stone2" parent="PenDecor" unique_id=1903435237 instance=ExtResource("pen_rock")]
+transform = Transform3D(0.22, 0, 0, 0, 0.1364, 0, 0, 0, 0.1716, 1.35, -0.15818, -1.06)
 
-[node name="Stone3" type="MeshInstance3D" parent="PenDecor" unique_id=1557600653]
-transform = Transform3D(0.7, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.8, -0.14, -1.14)
-mesh = SubResource("StoneMesh")
+[node name="Stone3" parent="PenDecor" unique_id=1557600653 instance=ExtResource("pen_rock")]
+transform = Transform3D(0.154, 0, 0, 0, 0.1364, 0, 0, 0, 0.1716, 1.8, -0.15818, -1.14)
 
-[node name="Stone4" type="MeshInstance3D" parent="PenDecor" unique_id=1789240866]
-transform = Transform3D(0.8, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 2.14, -0.14, -0.97)
-mesh = SubResource("StoneMesh")
+[node name="Stone4" parent="PenDecor" unique_id=1789240866 instance=ExtResource("pen_rock")]
+transform = Transform3D(0.176, 0, 0, 0, 0.1364, 0, 0, 0, 0.1716, 2.14, -0.15818, -0.97)
 
-[node name="Stone5" type="MeshInstance3D" parent="PenDecor" unique_id=387454991]
-transform = Transform3D(1, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 2.22, -0.14, -0.53)
-mesh = SubResource("StoneMesh")
+[node name="Stone5" parent="PenDecor" unique_id=387454991 instance=ExtResource("pen_rock")]
+transform = Transform3D(0.22, 0, 0, 0, 0.1364, 0, 0, 0, 0.1716, 2.22, -0.15818, -0.53)
 
-[node name="Stone6" type="MeshInstance3D" parent="PenDecor" unique_id=1329731602]
-transform = Transform3D(0.7, 0, 0, 0, 0.62, 0, 0, 0, 0.78, 1.7, -0.14, -0.32)
-mesh = SubResource("StoneMesh")
+[node name="Stone6" parent="PenDecor" unique_id=1329731602 instance=ExtResource("pen_rock")]
+transform = Transform3D(0.154, 0, 0, 0, 0.1364, 0, 0, 0, 0.1716, 1.7, -0.15818, -0.32)
 
 [node name="Sketchfab_Scene34" parent="." unique_id=1835592281 instance=ExtResource("12_sys3y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3376582, 0.14171115, 1.3289449)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3376582, 0.14171115, 1.7445047)
 
 [node name="FarmPaths" type="Node3D" parent="." unique_id=1538871688]
 script = ExtResource("farm_paths")
 gate_points = PackedVector3Array(2.46, -0.1508, 0.46, 2.85, -0.1508, 0.46, 3.32, -0.1508, 0.68, 3.85, -0.1508, 0.63, 4.42, -0.1508, 0.27)
-house_points = PackedVector3Array(4.42, -0.1508, 0.27, 4.64, -0.1508, -0.37, 4.45, -0.1508, -0.92, 4.66, -0.1508, -1.41, 5.13, -0.1508, -1.73, 5.65, -0.1508, -1.8)
-warehouse_points = PackedVector3Array(4.42, -0.1508, 0.27, 4.41, -0.1508, 0.94, 4.76, -0.1508, 1.46, 5.37, -0.1508, 1.61, 5.82, -0.1508, 2.04)
+house_points = PackedVector3Array(4.42, -0.1508, 0.27, 4.57, -0.1508, -0.46, 4.73, -0.1508, -1.15, 5.09, -0.1508, -1.78, 5.53, -0.1508, -2.4)
+warehouse_points = PackedVector3Array(4.42, -0.1508, 0.27, 3.82, -0.1508, 0.84, 3.46, -0.1508, 1.64, 3.49, -0.1508, 2.67, 3.28, -0.1508, 3.6, 2.48, -0.1508, 4.37, 0.75, -0.1508, 5.46)
+village_points = PackedVector3Array(0.75, -0.1508, 5.46, -1.24, -0.1508, 4.81, -2.85, -0.1508, 4.11, -3.86, -0.1508, 3.19, -4.37, -0.1508, 2.15, -4.4, -0.1508, 0.94, -4.18, -0.1508, -0.72)
 path_material = SubResource("StandardMaterial3D_FarmPath")
 
 [node name="ImportedNature" type="Node3D" parent="." unique_id=80077355]
 
-[node name="NorthMeadow" parent="ImportedNature" unique_id=63666107 instance=ExtResource("field_grass")]
-transform = Transform3D(0.44, 0, 0, 0, 0.72, 0, 0, 0, 0.46, -4.35, -0.14136, -3.76)
-
-[node name="WestMeadow" parent="ImportedNature" unique_id=981143598 instance=ExtResource("field_grass")]
-transform = Transform3D(0.4, 0, 0, 0, 0.63, 0, 0, 0, 0.4, -4.98, -0.14315, 2.13)
-
-[node name="SouthMeadow" parent="ImportedNature" unique_id=836193595 instance=ExtResource("field_grass")]
-transform = Transform3D(0.42, 0, 0, 0, 0.74, 0, 0, 0, 0.42, 5.63, -0.14096, 3.98)
-
-[node name="NorthBank" parent="ImportedNature" unique_id=1774269429 instance=ExtResource("field_grass")]
-transform = Transform3D(0.53, 0, 0, 0, 0.81, 0, 0, 0, 0.45, 1.45, -0.13956, -4.25)
-
-[node name="NorthEastBank" parent="ImportedNature" unique_id=285720132 instance=ExtResource("field_grass")]
-transform = Transform3D(0.36, 0, 0, 0, 0.56, 0, 0, 0, 0.32, 3.45, -0.14454, -4.18)
-
-[node name="EastBank" parent="ImportedNature" unique_id=1660262914 instance=ExtResource("field_grass")]
-transform = Transform3D(0.37, 0, 0, 0, 0.64, 0, 0, 0, 0.5, 7.1, -0.14295, 0.3)
-
-[node name="WestBank" parent="ImportedNature" unique_id=95820859 instance=ExtResource("field_grass")]
-transform = Transform3D(0.48, 0, 0, 0, 0.55, 0, 0, 0, 0.42, -4.1, -0.14474, -0.85)
-
-[node name="SouthBank" parent="ImportedNature" unique_id=529974934 instance=ExtResource("field_grass")]
-transform = Transform3D(0.42, 0, 0, 0, 0.55, 0, 0, 0, 0.42, -2.9, -0.14474, 3.85)
-
-[node name="SouthField" parent="ImportedNature" unique_id=1856878263 instance=ExtResource("field_grass")]
-transform = Transform3D(0.5, 0, 0, 0, 0.79, 0, 0, 0, 0.45, 0.2, -0.13996, 4.7)
-
-[node name="PenWest" parent="ImportedNature" unique_id=39401690 instance=ExtResource("field_grass")]
-transform = Transform3D(0.115, 0, 0, 0, 0.3, 0, 0, 0, 0.24, -2.14, -0.14972, -0.1)
-
-[node name="PenEastNorth" parent="ImportedNature" unique_id=1397011164 instance=ExtResource("field_grass")]
-transform = Transform3D(0.075, 0, 0, 0, 0.35, 0, 0, 0, 0.26, 2.27, -0.14872, -1.65)
-
-[node name="PenEastSouth" parent="ImportedNature" unique_id=827479150 instance=ExtResource("field_grass")]
-transform = Transform3D(0.077, 0, 0, 0, 0.22, 0, 0, 0, 0.18, 2.24, -0.15131, 1.05)
-
-[node name="PenFrontWest" parent="ImportedNature" unique_id=403693131 instance=ExtResource("field_grass")]
-transform = Transform3D(0.17, 0, 0, 0, 0.16, 0, 0, 0, 0.09, -1.7, -0.15251, 2.3)
-
-[node name="PenFrontEast" parent="ImportedNature" unique_id=1411100581 instance=ExtResource("field_grass")]
-transform = Transform3D(0.25, 0, 0, 0, 0.22, 0, 0, 0, 0.09, 0.82, -0.15131, 2.3)
-
-[node name="StonesAndGrass" parent="ImportedNature" unique_id=1552502677 instance=ExtResource("stone_cluster")]
-transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 6.26, -0.025, -0.36)
-
 [node name="FieldRocks" type="Node3D" parent="." unique_id=598559925]
 
-[node name="Rock1" type="MeshInstance3D" parent="FieldRocks" unique_id=2120688820]
-transform = Transform3D(2.3, 0, 0, 0, 1.1, 0, 0, 0, 1.4, -4.8, -0.133, -3.4)
-mesh = SubResource("StoneMesh")
+[node name="Rock1" parent="FieldRocks" unique_id=2120688820 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.552, 0, 0, 0, 0.264, 0, 0, 0, 0.336, -4.8, -0.1518, -3.4)
 
-[node name="Rock2" type="MeshInstance3D" parent="FieldRocks" unique_id=1700955476]
-transform = Transform3D(1.6, 0, 0, 0, 0.9, 0, 0, 0, 1.24, -5.2, -0.133, 1.9)
-mesh = SubResource("StoneMesh")
+[node name="Rock2" parent="FieldRocks" unique_id=1700955476 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.384, 0, 0, 0, 0.216, 0, 0, 0, 0.2976, -5.2, -0.1542, 1.9)
 
-[node name="Rock3" type="MeshInstance3D" parent="FieldRocks" unique_id=618543316]
-transform = Transform3D(2.5, 0, 0, 0, 1.4, 0, 0, 0, 1.8, -3.6, -0.133, 4.7)
-mesh = SubResource("StoneMesh")
+[node name="Rock3" parent="FieldRocks" unique_id=618543316 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.6, 0, 0, 0, 0.336, 0, 0, 0, 0.432, -3.6, -0.1482, 4.7)
 
-[node name="Rock4" type="MeshInstance3D" parent="FieldRocks" unique_id=1640956653]
-transform = Transform3D(1.9, 0, 0, 0, 1.25, 0, 0, 0, 1.6, 0.1, -0.133, 4.5)
-mesh = SubResource("StoneMesh")
+[node name="Rock4" parent="FieldRocks" unique_id=1640956653 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.456, 0, 0, 0, 0.3, 0, 0, 0, 0.384, 0.1, -0.15, 4.5)
 
-[node name="Rock5" type="MeshInstance3D" parent="FieldRocks" unique_id=1310997647]
-transform = Transform3D(1.75, 0, 0, 0, 1.1, 0, 0, 0, 1.36, 2.6, -0.133, -4.05)
-mesh = SubResource("StoneMesh")
+[node name="Rock5" parent="FieldRocks" unique_id=1310997647 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.42, 0, 0, 0, 0.264, 0, 0, 0, 0.3264, 2.6, -0.1518, -4.05)
 
-[node name="Rock6" type="MeshInstance3D" parent="FieldRocks" unique_id=2002811004]
-transform = Transform3D(2.25, 0, 0, 0, 1.28, 0, 0, 0, 1.8, 3.3, -0.133, -3.55)
-mesh = SubResource("StoneMesh")
+[node name="Rock6" parent="FieldRocks" unique_id=2002811004 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.54, 0, 0, 0, 0.3072, 0, 0, 0, 0.432, 3.3, -0.14964, -3.55)
 
-[node name="Rock7" type="MeshInstance3D" parent="FieldRocks" unique_id=660426368]
-transform = Transform3D(1.9, 0, 0, 0, 1.2, 0, 0, 0, 1.55, 5.58, -0.133, -0.74)
-mesh = SubResource("StoneMesh")
+[node name="Rock7" parent="FieldRocks" unique_id=660426368 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.456, 0, 0, 0, 0.288, 0, 0, 0, 0.372, 5.58, -0.1506, -0.74)
 
-[node name="Rock8" type="MeshInstance3D" parent="FieldRocks" unique_id=1633562377]
-transform = Transform3D(1.55, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 6.35, -0.133, 1.11)
-mesh = SubResource("StoneMesh")
+[node name="Rock8" parent="FieldRocks" unique_id=1633562377 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.372, 0, 0, 0, 0.264, 0, 0, 0, 0.264, 6.35, -0.1518, 1.11)
 
-[node name="Rock9" type="MeshInstance3D" parent="FieldRocks" unique_id=1969825284]
-transform = Transform3D(1.75, 0, 0, 0, 1.04, 0, 0, 0, 1.3, 4.15, -0.133, 3.31)
-mesh = SubResource("StoneMesh")
+[node name="Rock9" parent="FieldRocks" unique_id=1969825284 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.42, 0, 0, 0, 0.2496, 0, 0, 0, 0.312, 4.15, -0.15252, 3.31)
 
-[node name="Rock10" type="MeshInstance3D" parent="FieldRocks" unique_id=1743533002]
-transform = Transform3D(2.6, 0, 0, 0, 1.55, 0, 0, 0, 1.9, 6.85, -0.133, -3.25)
-mesh = SubResource("StoneMesh")
+[node name="Rock10" parent="FieldRocks" unique_id=1743533002 instance=ExtResource("field_boulder")]
+transform = Transform3D(0.624, 0, 0, 0, 0.372, 0, 0, 0, 0.456, 6.85, -0.1464, -3.25)
+
+[node name="HarvestLandscape" parent="." unique_id=1221095066 instance=ExtResource("harvest_landscape")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2857988)
+
+[node name="HarvestBuildings" parent="." unique_id=433546058 instance=ExtResource("harvest_buildings")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.033364773)
 
 [node name="Farmstead" type="Node3D" parent="." unique_id=739636002]
-
-[node name="FarmerHouse" parent="Farmstead" unique_id=17265341 instance=ExtResource("farmhouse")]
-transform = Transform3D(0.17, 0, 0, 0, 0.17, 0, 0, 0, 0.17, 5.82, 1.14449, -3.46)
-
-[node name="Warehouse" parent="Farmstead" unique_id=1938497433 instance=ExtResource("warehouse")]
-transform = Transform3D(0.041167393, 0, -0.8289784, 0, 0.83, 0, 0.8289784, 0, 0.041167393, 5.82, 0.67431, 2.49)
 
 [node name="Farmer" parent="Farmstead" unique_id=1722521260 instance=ExtResource("farmer")]
 transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 3.32, -0.15559, 0.68)
@@ -603,16 +568,21 @@ yard_route = PackedVector3Array(2.17, 0, 0.46, 2.17, 0, 1.97)
 gate_path = NodePath("../../FarmerGate")
 farm_paths_path = NodePath("../../FarmPaths")
 
+[node name="CarriedFeed" parent="Farmstead/Farmer" instance=ExtResource("carried_feed")]
+position = Vector3(0.24, 0.65, 0.28)
+scale = Vector3(0.86, 0.86, 0.86)
+visible = false
+
 [node name="BarnLight" type="OmniLight3D" parent="." unique_id=352658304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.52, -0.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.52, -0.94)
 light_color = Color(1, 0.73, 0.44, 1)
 light_energy = 0.0
 omni_range = 2.7
 
 [node name="FarmClock" type="Node" parent="." unique_id=1297917892]
 script = ExtResource("farm_clock")
-barn_entry = PackedVector3Array(0.84, 0, 0.35, 0.78, 0, -0.8, -0.15, 0, -0.8)
-resting_spots = PackedVector3Array(-0.99, 0, -1.24, -0.65, 0, -0.51, -0.87, 0, -0.86, -0.38, 0, -1.17, -0.41, 0, -0.76, -1.02, 0, -0.49, -0.7, 0, -1.12)
+barn_entry = PackedVector3Array(0.84, 0, 0.35, 0.78, 0, -0.92, -0.15, 0, -0.92)
+resting_spots = PackedVector3Array(-0.99, 0, -1.36, -0.65, 0, -0.63, -0.87, 0, -0.98, -0.38, 0, -1.29, -0.41, 0, -0.88, -1.02, 0, -0.61, -0.7, 0, -1.24)
 
 [node name="FarmAudio" type="Node" parent="." unique_id=1637617760]
 script = ExtResource("farm_audio")
@@ -743,6 +713,8 @@ horizontal_alignment = 1
 [node name="FarmMenu" parent="FeedingHud" unique_id=833482462 instance=ExtResource("farm_menu")]
 layout_mode = 3
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="refill_requested" from="trough/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]
 [connection signal="refill_requested" from="Trough02/FeedInteraction" to="Farmstead/Farmer" method="queue_refill"]

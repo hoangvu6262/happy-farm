@@ -31,8 +31,10 @@ Indicate any modifications made to these models when publishing the game.
 
 ## Environment Props
 
-- [Grass](https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e) by [Cosmic_dust](https://sketchfab.com/Cosmic_dust), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Scaled for the farm.
-- [Stones And Grass](https://sketchfab.com/3d-models/stones-and-grass-e73544a280c6418f918402d3e131e05b) by [grewe.juergen](https://sketchfab.com/grewe.juergen), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Scaled for the farm.
+- Farm & Harvest (Free Edition) by Avramania, [CC0 1.0](assets/environment/Farm_Harvest/License.txt).
+- Props, Tools & Fencing (Free Edition) by Avramania, [CC0 1.0](assets/props/props_tools_fencing/License.txt).
+- Food & Market (Free Edition) by Avramania, [CC0 1.0](assets/props/Food_Market/License.txt).
+- Nature & Terrain and Village Builder (Free Editions) by Avramania, CC0 1.0. [Nature & Terrain license](assets/environment/Nature_Terrain/License.txt) · [Village Builder license](assets/environment/Village_Builder/License.txt).
 
 ## Audio
 

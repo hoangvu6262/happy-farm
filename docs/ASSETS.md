@@ -99,17 +99,53 @@ Creator, source, and license are recorded in `asset.extras` in each Sketchfab GL
 The house and warehouse source and license details are embedded in their GLBs.
 The house is a 54 MB scan and should be replaced before any commercial release.
 
-## Field Grass and Stones
+## Archived Field, Grass and Stones
 
-| Project file | Source | License and use |
+`field_and_garden.glb` was removed from the active asset directory.
+[Field and Garden by Dominik Hagmann](https://sketchfab.com/3d-models/field-and-garden-2a0e1033e935452cb03d17c50fb12807),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per embedded metadata.
+
+`field.glb` was removed from the active asset directory.
+[Field by Forest Run Forever](https://sketchfab.com/3d-models/field-2d0f3ccc3a5f4576ab40b9d4bb80cf56),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per embedded metadata.
+
+| Archived file | Source | License |
 | --- | --- | --- |
-| `assets/environment/grass (1).glb` | [Grass by Cosmic_dust](https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), mixed-height patches inside and outside the pen |
-| `assets/environment/stones_and_grass.glb` | [Stones And Grass by grewe.juergen](https://sketchfab.com/3d-models/stones-and-grass-e73544a280c6418f918402d3e131e05b) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), one cluster near the farm buildings |
-| `assets/environment/grass.glb` | [grass by Georgeous](https://sketchfab.com/3d-models/grass-674d42354f6348a7a85fc06a7f004db5) | Sketchfab Standard per embedded metadata, unused in the scene |
+| `grass (1).glb` | [Grass by Cosmic_dust](https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `stones_and_grass.glb` | [Stones And Grass by grewe.juergen](https://sketchfab.com/3d-models/stones-and-grass-e73544a280c6418f918402d3e131e05b) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `grass.glb` | [grass by Georgeous](https://sketchfab.com/3d-models/grass-674d42354f6348a7a85fc06a7f004db5) | Sketchfab Standard per embedded metadata |
 
-Sources and license names are recorded in the GLB metadata. The approximately
-1.94 million source vertices in Stones And Grass warrant an in-game performance
-check before adding more copies.
+Sources and license names were recorded from the GLB metadata.
+
+## Farm & Harvest
+
+The current crop plots, apple trees, well, scarecrow, and hay bales use the
+free Avramania pack in `assets/environment/Farm_Harvest/glTF/`.
+The [bundled license](../assets/environment/Farm_Harvest/License.txt) identifies
+the pack as CC0 1.0. The farmhouse and warehouse models remain in the asset
+inventory and are unused in the current scene.
+
+## Nature & Terrain and Village Builder
+
+The farm uses Avramania's cottage, village wells, market stall, trees, bridge,
+water plants, rocks, and small plants from these two free packs. Both bundled
+licenses specify CC0 1.0.
+[Nature & Terrain license](../assets/environment/Nature_Terrain/License.txt) ·
+[Village Builder license](../assets/environment/Village_Builder/License.txt).
+
+## Farm Tools
+
+Avramania's Props, Tools & Fencing pack lives at
+`assets/props/props_tools_fencing/`. A wheelbarrow, shovel, feed sack, crate,
+and rope coil appear as decoration in the farm scene.
+The [bundled license](../assets/props/props_tools_fencing/License.txt) specifies CC0 1.0.
+
+## Food & Market
+
+The village stall uses produce and a grain sack from
+`assets/props/Food_Market/glTF/`. The farmer carries the same sack during
+trough refill trips. The Avramania free pack is
+[CC0 1.0](../assets/props/Food_Market/License.txt).
 
 ## Audio
 

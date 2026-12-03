@@ -4,6 +4,7 @@ extends Node3D
 @export var gate_points: PackedVector3Array
 @export var house_points: PackedVector3Array
 @export var warehouse_points: PackedVector3Array
+@export var village_points: PackedVector3Array
 @export var path_material: Material
 @export var gate_approach_x: float = 2.82
 
@@ -11,6 +12,7 @@ func _ready() -> void:
 	_draw_ribbon("GatePath", gate_points, 0.62, 0.0)
 	_draw_ribbon("HousePath", house_points, 0.58, 0.001)
 	_draw_ribbon("WarehousePath", warehouse_points, 0.56, 0.002)
+	_draw_ribbon("VillagePath", village_points, 0.82, 0.003)
 
 func get_yard_approach(start: Vector3) -> PackedVector3Array:
 	var house := _bake(house_points)

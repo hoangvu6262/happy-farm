@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="straw"]
+albedo_color = Color(0.61, 0.44, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="grain"]
+albedo_color = Color(0.96, 0.71, 0.28, 1)
+
+[sub_resource type="CylinderMesh" id="stalk"]
+material = SubResource("straw")
+top_radius = 0.007
+bottom_radius = 0.01
+height = 0.36
+radial_segments = 4
+
+[sub_resource type="SphereMesh" id="head"]
+material = SubResource("grain")
+radius = 0.027
+height = 0.13
+radial_segments = 5
+rings = 3
+
+[node name="WheatClump" type="Node3D"]
+
+[node name="Stalk1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.04, 0.18, -0.025)
+rotation = Vector3(0, 0, 0.12)
+mesh = SubResource("stalk")
+
+[node name="Grain1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0604, 0.38, -0.025)
+rotation = Vector3(0, 0, 0.12)
+mesh = SubResource("head")
+
+[node name="Stalk2" type="MeshInstance3D" parent="."]
+position = Vector3(0.011, 0.228, 0.021)
+rotation = Vector3(0, 0, -0.07)
+mesh = SubResource("stalk")
+
+[node name="Grain2" type="MeshInstance3D" parent="."]
+position = Vector3(0.0229, 0.428, 0.021)
+rotation = Vector3(0, 0, -0.07)
+mesh = SubResource("head")
+
+[node name="Stalk3" type="MeshInstance3D" parent="."]
+position = Vector3(0.045, 0.197, -0.015)
+rotation = Vector3(0, 0, -0.16)
+mesh = SubResource("stalk")
+
+[node name="Grain3" type="MeshInstance3D" parent="."]
+position = Vector3(0.0722, 0.397, -0.015)
+rotation = Vector3(0, 0, -0.16)
+mesh = SubResource("head")
