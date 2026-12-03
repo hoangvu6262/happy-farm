@@ -21,6 +21,7 @@ const STAGGER_SECONDS: float = 0.65
 @onready var _lantern: OmniLight3D = $"../BarnLight"
 @onready var _time_label: Label = $"../FeedingHud/Clock/Card/Row/Time"
 @onready var _phase_icon: TextureRect = $"../FeedingHud/Clock/Card/Row/PhaseIcon"
+@onready var _skip_button: Button = $"../FeedingHud/Clock/Card/Row/SkipNight"
 @onready var _day_sun_energy: float = _sun.light_energy
 @onready var _day_sun_color: Color = _sun.light_color
 @onready var _day_ambient_energy: float = _environment.ambient_light_energy
@@ -31,6 +32,7 @@ var _elapsed_minutes: float
 var _is_night: bool = false
 
 func _ready() -> void:
+	_skip_button.pressed.connect(skip_night)
 	for child in get_parent().get_children():
 		var pig := child as PigActivity
 		if pig != null:
@@ -45,7 +47,19 @@ func _ready() -> void:
 
 func advance_time(real_seconds: float) -> void:
 	var days := maxf(real_seconds, 0.0) / day_length_seconds
-	_elapsed_minutes += days * MINUTES_PER_DAY
+	_advance_to(_elapsed_minutes + days * MINUTES_PER_DAY)
+
+func skip_night() -> void:
+	if not _is_night:
+		return
+	var dawn := floorf(_elapsed_minutes / MINUTES_PER_DAY) * MINUTES_PER_DAY + DAWN_HOUR * 60.0
+	if dawn <= _elapsed_minutes:
+		dawn += MINUTES_PER_DAY
+	_advance_to(dawn)
+
+func _advance_to(minutes: float) -> void:
+	var days := (minutes - _elapsed_minutes) / MINUTES_PER_DAY
+	_elapsed_minutes = minutes
 	for pig in _pigs:
 		if is_instance_valid(pig):
 			pig.advance_age(days)
@@ -56,6 +70,7 @@ func _update_time() -> void:
 	var minutes := fposmod(_elapsed_minutes, MINUTES_PER_DAY)
 	var hour := minutes / 60.0
 	var night := hour < DAWN_HOUR or hour >= NIGHT_HOUR
+	_skip_button.disabled = not night
 	var icon: Texture2D = MOON_ICON if night else SUN_ICON
 	if _phase_icon.texture != icon:
 		_phase_icon.texture = icon

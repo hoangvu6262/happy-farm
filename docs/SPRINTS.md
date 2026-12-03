@@ -838,12 +838,12 @@ Acceptance criteria:
 - Growth progress remains valid.
 
 Each pig has a starting age and configurable piglet and juvenile durations.
-The prototype groups ages below 9 game days as piglet, from 9 to under 29
-as juvenile, and from 29 as adult. The farm clock advances age and growth
+The default stage thresholds are 9 and 29 development days. GAME-035
+separates development from chronological age. The farm clock advances age and growth
 progress stays within 0–100%. Godot 4.7.2 headless verified configurable
 stage boundaries, ages advancing together, pause/resume, negative time,
-and capped growth progress. The pig card shows elapsed days since joining
-the farm and the countdown to the next stage. GAME-032 is still in visual review. Model
+and capped growth progress. The pig card shows the countdown to the next
+stage. GAME-032 is still in visual review. Model
 scaling belongs to GAME-034 and care-based growth to GAME-035.
 
 ## GAME-034 — Visual Growth
@@ -875,7 +875,7 @@ the pigs reach adult size. Growth based on care belongs to GAME-035.
 
 ## GAME-035 — Care-Based Growth
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-031, GAME-033
 
@@ -891,6 +891,24 @@ Acceptance criteria:
 - Adequate care supports growth.
 - Poor care slows growth appropriately.
 - Growth cannot become negative.
+
+The farm clock advances age equally for all pigs. Development advances
+separately at 25–100% of the base rate by default, based on fullness,
+hydration and happiness. The size and stage use development progress.
+The HUD estimates time to the next stage using the current growth rate.
+Stage changes play a short scale animation on the pig and queue a named,
+centered congratulations notice that closes on click or after ten seconds.
+The notice animates a 3D preview and shows both the previous and new stage.
+The pig card shows the current stage name alongside the countdown.
+It also displays simulated length and weight. Both use the same growth
+curve as the stage: piglet below 60 cm and 20 kg, juvenile from those
+thresholds, and adult at 135 cm and 110 kg. Model size follows the length
+curve and the celebration animation does not affect either measurement.
+In a fresh prototype session, Heo con 2 starts one
+development day before the juvenile stage, with its basic needs met.
+Godot 4.7.2 headless verifies same-age pigs developing at different rates,
+no reverse growth, stable adult size, and one completion event. Manual
+review: tune the rate over a normal session and check the HUD estimate.
 
 ## GAME-036 — Animal Sex and Breeding Eligibility
 
@@ -1426,6 +1444,9 @@ Acceptance criteria:
 ## GAME-060 — Day and Night Cycle
 
 Status: REVIEW
+
+The skip button next to the clock is enabled at night and advances the
+simulation clock to 06:00, including pig age and development.
 Priority: P2
 Dependencies: GAME-025, GAME-057
 

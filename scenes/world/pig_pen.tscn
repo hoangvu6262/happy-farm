@@ -57,6 +57,24 @@ albedo_color = Color(0.36, 0.51, 0.25, 1)
 material = SubResource("StandardMaterial3D_FieldDirt")
 size = Vector2(50, 50)
 
+[sub_resource type="StyleBoxFlat" id="GrowthNoticePanel"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.28, 0.18, 0.10, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.57, 0.30, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 7
+
 [sub_resource type="StandardMaterial3D" id="MudMaterial"]
 albedo_color = Color(0.28, 0.16, 0.09, 1)
 roughness = 0.4
@@ -362,6 +380,10 @@ feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 2"
 adult_model_scale = 17.0
+starting_age_days = 8.0
+hunger = 0.0
+thirst = 0.0
+happiness = 100.0
 play_partner_path = NodePath("../Piglet03")
 
 [node name="Piglet03" parent="." unique_id=417659055 instance=ExtResource("2_wmtd1")]
@@ -629,7 +651,7 @@ visible = false
 offset_left = 18.0
 offset_top = 55.0
 offset_right = 190.0
-offset_bottom = 200.0
+offset_bottom = 220.0
 mouse_filter = 2
 theme = ExtResource("farm_ui")
 
@@ -745,18 +767,26 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 
-[node name="Activity" type="Label" parent="FeedingHud/Card"]
+[node name="Measurements" type="Label" parent="FeedingHud/Card"]
 offset_left = 10.0
 offset_top = 95.0
+offset_right = 162.0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 12
+tooltip_text = "Chiều dài và cân nặng giả lập"
+
+[node name="Activity" type="Label" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 114.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.66, 1)
 theme_override_font_sizes/font_size = 12
 
 [node name="CareActions" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 110.0
+offset_top = 130.0
 offset_right = 162.0
-offset_bottom = 132.0
+offset_bottom = 152.0
 
 [node name="Eat" type="Button" parent="FeedingHud/Card/CareActions"]
 layout_mode = 2
@@ -844,6 +874,14 @@ theme_override_font_sizes/font_size = 14
 text = "Ngày 1 · 08:00 · Sáng"
 horizontal_alignment = 1
 
+[node name="SkipNight" type="Button" parent="FeedingHud/Clock/Card/Row"]
+custom_minimum_size = Vector2(28, 24)
+layout_mode = 2
+tooltip_text = "Bỏ qua đêm đến 06:00"
+focus_mode = 0
+disabled = true
+text = "»"
+
 [node name="MusicToggle" type="Button" parent="FeedingHud" unique_id=639932292]
 anchors_preset = 1
 anchor_left = 1.0
@@ -926,6 +964,96 @@ theme_override_font_sizes/title_button_font_size = 12
 
 [node name="HerdRefresh" type="Timer" parent="FeedingHud"]
 wait_time = 0.5
+
+[node name="GrowthNotice" type="PanelContainer" parent="FeedingHud"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -128.0
+offset_right = 196.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("farm_ui")
+theme_override_styles/panel = SubResource("GrowthNoticePanel")
+
+[node name="Message" type="VBoxContainer" parent="FeedingHud/GrowthNotice"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="FeedingHud/GrowthNotice/Message"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spacer" type="Control" parent="FeedingHud/GrowthNotice/Message/Header"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="FeedingHud/GrowthNotice/Message/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+theme_override_font_sizes/font_size = 22
+text = "✦  Chúc mừng!"
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="FeedingHud/GrowthNotice/Message/Header"]
+custom_minimum_size = Vector2(30, 24)
+layout_mode = 2
+tooltip_text = "Đóng thông báo"
+focus_mode = 0
+text = "×"
+
+[node name="Details" type="Label" parent="FeedingHud/GrowthNotice/Message"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Preview" type="SubViewportContainer" parent="FeedingHud/GrowthNotice/Message"]
+custom_minimum_size = Vector2(0, 118)
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="FeedingHud/GrowthNotice/Message/Preview"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(360, 118)
+render_target_update_mode = 2
+
+[node name="Pig" parent="FeedingHud/GrowthNotice/Message/Preview/Viewport" instance=ExtResource("2_wmtd1")]
+rotation = Vector3(0, -0.62, 0)
+
+[node name="Camera" type="Camera3D" parent="FeedingHud/GrowthNotice/Message/Preview/Viewport"]
+position = Vector3(0, 0.52, 2.0)
+rotation = Vector3(-0.2, 0, 0)
+projection = 1
+size = 0.64
+current = true
+
+[node name="Light" type="DirectionalLight3D" parent="FeedingHud/GrowthNotice/Message/Preview/Viewport"]
+rotation = Vector3(-0.72, -0.40, 0)
+light_energy = 1.45
+
+[node name="Transition" type="Label" parent="FeedingHud/GrowthNotice/Message"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GrowthNoticeTimer" type="Timer" parent="FeedingHud"]
+wait_time = 10.0
+one_shot = true
+ignore_time_scale = true
 
 [node name="FarmMenu" parent="FeedingHud" unique_id=833482462 instance=ExtResource("farm_menu")]
 layout_mode = 3

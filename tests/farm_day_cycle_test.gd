@@ -9,6 +9,12 @@ func _run() -> void:
 	var clock := pen.get_node("FarmClock")
 	var pig := pen.get_node("Pig_father") as Node3D
 	var label := pen.get_node("FeedingHud/Clock/Card/Row/Time") as Label
+	var skip := pen.get_node("FeedingHud/Clock/Card/Row/SkipNight") as Button
+	var daytime := label.text
+	skip.pressed.emit()
+	if not skip.disabled or label.text != daytime:
+		_fail("Skip changed the clock during daytime.")
+		return
 	var initial_position := pig.position
 	clock.call("advance_time", 83.0)
 	if not label.text.contains("Đêm") or pig.call("activity_text") != "Về chuồng":
@@ -22,9 +28,12 @@ func _run() -> void:
 	if player.assigned_animation != &"Death" or player.is_playing():
 		_fail("The pig did not hold the lying pose.")
 		return
-	clock.call("advance_time", 76.0)
-	if not label.text.contains("Ngày 2") or pig.call("activity_text") != "Ra sân":
-		_fail("Dawn did not send the pig back outside.")
+	if skip.disabled:
+		_fail("Skip was not available at night.")
+		return
+	skip.pressed.emit()
+	if not label.text.contains("Ngày 2 · 06:00") or not skip.disabled or pig.call("activity_text") != "Ra sân":
+		_fail("Skipping did not advance directly to dawn and send the pig back outside.")
 		return
 	await create_timer(10.0).timeout
 	if pig.position.z <= 0.0 or pig.position.distance_to(initial_position) > 2.0:
@@ -47,21 +56,44 @@ func _run() -> void:
 		return
 	var young_pick_scale := selection_area.global_basis.get_scale()
 	var day_seconds: float = clock.get("day_length_seconds")
+	var other_piglet := pen.get_node("Piglet03")
+	piglet.set("hunger", 0.0)
+	piglet.set("thirst", 0.0)
+	piglet.set("happiness", 100.0)
+	other_piglet.set("hunger", 100.0)
+	other_piglet.set("thirst", 100.0)
+	other_piglet.set("happiness", 0.0)
+	var well_cared_before: float = piglet.get("development_days")
+	var poorly_cared_before: float = other_piglet.get("development_days")
+	clock.call("advance_time", day_seconds)
+	var well_cared_gain := float(piglet.get("development_days")) - well_cared_before
+	var poorly_cared_gain := float(other_piglet.get("development_days")) - poorly_cared_before
+	if not is_equal_approx(well_cared_gain, 1.0) or not is_equal_approx(poorly_cared_gain, 0.25) or not is_equal_approx(float(piglet.get("age_days")), float(other_piglet.get("age_days"))):
+		_fail("Care did not change development independently of chronological age.")
+		return
 	var initial_age: float = piglet.get("age_days")
 	var adult_age: float = pig.get("age_days")
-	piglet.set("piglet_duration_days", initial_age + 0.5)
+	var initial_development: float = piglet.get("development_days")
+	var initial_weight: float = piglet.call("weight_kg")
+	var initial_length: float = piglet.call("body_length_cm")
+	piglet.set("piglet_duration_days", initial_development + 0.5)
 	piglet.set("juvenile_duration_days", 1.0)
+	var maturity_events: Array[bool] = []
+	piglet.connect("growth_completed", func() -> void: maturity_events.append(true))
 	piglet.emit_signal("selected", piglet)
 	var growth_label := pen.get_node("FeedingHud/Card/Growth") as Label
-	if not growth_label.text.contains("Nuôi ") or not growth_label.text.contains("Còn 12 giờ"):
-		_fail("The selected piglet did not show time raised and time to its next stage.")
+	if growth_label.text != "Heo con · Còn 12 giờ":
+		_fail("The selected piglet did not show its stage and time to its next stage.")
 		return
 	if int(piglet.call("growth_stage")) != 0 or int(pig.call("growth_stage")) != 2:
 		_fail("The piglet and adult did not have distinct starting stages.")
 		return
+	if float(piglet.call("body_length_cm")) >= 60.0 or float(piglet.call("weight_kg")) >= 20.0:
+		_fail("A piglet reached the juvenile measurements too early.")
+		return
 	clock.call("advance_time", -day_seconds)
-	if float(piglet.get("age_days")) != initial_age:
-		_fail("Negative time reversed the piglet's age.")
+	if float(piglet.get("age_days")) != initial_age or float(piglet.get("development_days")) != initial_development:
+		_fail("Negative time reversed the piglet's age or development.")
 		return
 	clock.call("advance_time", day_seconds * 0.5)
 	if int(piglet.call("growth_stage")) != 1 or not is_equal_approx(float(pig.get("age_days")), adult_age + 0.5):
@@ -70,20 +102,33 @@ func _run() -> void:
 	if piglet.scale.x <= young_scale.x or selection_area.global_basis.get_scale().x <= young_pick_scale.x or not is_equal_approx(piglet.position.y, ground_height):
 		_fail("Growth did not enlarge the pig and its clickable area at the same ground height.")
 		return
+	if float(piglet.call("weight_kg")) <= initial_weight or float(piglet.call("body_length_cm")) <= initial_length:
+		_fail("The measurements did not increase as the piglet grew.")
+		return
+	if not is_equal_approx(float(piglet.call("body_length_cm")), 60.0) or not is_equal_approx(float(piglet.call("weight_kg")), 20.0):
+		_fail("The juvenile stage did not begin at the matching length and weight thresholds.")
+		return
 	clock.call("advance_time", day_seconds * 2.0)
 	if int(piglet.call("growth_stage")) != 2 or float(piglet.call("growth_progress")) != 1.0:
 		_fail("Stage or growth progress was invalid after adulthood.")
 		return
 	piglet.emit_signal("selected", piglet)
-	if not growth_label.text.contains("Đã lớn"):
+	if growth_label.text != "Heo trưởng thành":
 		_fail("The adult card still showed a growth countdown.")
+		return
+	var measurements := pen.get_node("FeedingHud/Card/Measurements") as Label
+	if measurements.text != "Dài 135 cm · 110,0 kg":
+		_fail("The adult card did not show its final length and weight.")
 		return
 	var grown_scale := piglet.scale
 	clock.call("advance_time", day_seconds)
+	if maturity_events.size() != 1:
+		_fail("Growth completion did not fire exactly once.")
+		return
 	if not is_equal_approx(grown_scale.x, float(piglet.get("adult_model_scale"))) or not piglet.scale.is_equal_approx(grown_scale) or not pig.scale.is_equal_approx(adult_scale):
 		_fail("Adult pigs did not hold their configured final size.")
 		return
-	print("Day/night routes, individual age, visual growth and stable adult sizes verified.")
+	print("Day/night routes, care-based growth, stable adult sizes and completion verified.")
 	quit()
 
 func _fail(message: String) -> void:

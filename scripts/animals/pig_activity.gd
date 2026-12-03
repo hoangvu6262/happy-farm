@@ -1,6 +1,8 @@
 extends Node3D
 
 signal selected(pig: Node3D)
+signal growth_completed
+signal growth_stage_reached(pig: Node3D, previous_stage: GrowthStage, stage: GrowthStage)
 
 const TroughFeed = preload("res://scripts/systems/trough_feed.gd")
 const IDLE: StringName = &"idle"
@@ -26,6 +28,12 @@ const REST_END_ENERGY: float = 65.0
 const ENERGY_DRAIN: float = 1.0
 const ENERGY_RECOVERY: float = 4.0
 const HAPPINESS_CHANGE: float = 2.0
+const NEWBORN_LENGTH_CM: float = 28.0
+const JUVENILE_LENGTH_CM: float = 60.0
+const ADULT_LENGTH_CM: float = 135.0
+const NEWBORN_WEIGHT_KG: float = 1.5
+const JUVENILE_WEIGHT_KG: float = 20.0
+const ADULT_WEIGHT_KG: float = 110.0
 
 enum FeedingState { NONE, APPROACH, EAT }
 enum GrowthStage { PIGLET, JUVENILE, ADULT }
@@ -42,6 +50,7 @@ enum GrowthStage { PIGLET, JUVENILE, ADULT }
 @export_range(1.0, 365.0, 0.1) var piglet_duration_days: float = 9.0
 @export_range(1.0, 365.0, 0.1) var juvenile_duration_days: float = 20.0
 @export_range(0.0, 100.0, 0.1) var adult_model_scale: float = 0.0
+@export_range(0.05, 1.0, 0.05) var minimum_growth_rate: float = 0.25
 @export var play_partner_path: NodePath
 
 @onready var _animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
@@ -50,10 +59,11 @@ enum GrowthStage { PIGLET, JUVENILE, ADULT }
 @onready var _water: TroughFeed = get_node_or_null(water_trough_path) as TroughFeed
 @onready var _play_partner: Node3D = get_node_or_null(play_partner_path) as Node3D if not play_partner_path.is_empty() else null
 
-var hunger: float = 65.0
+@export_range(0.0, 100.0) var hunger: float = 65.0
 var age_days: float = 0.0
-var thirst: float = 25.0
-var happiness: float = 60.0
+var development_days: float = 0.0
+@export_range(0.0, 100.0) var thirst: float = 25.0
+@export_range(0.0, 100.0) var happiness: float = 60.0
 var energy: float = 100.0
 var _day_rest: bool = false
 var _active_trough: TroughFeed
@@ -71,12 +81,16 @@ var _barn_stop: int
 var _barn_departure: float
 var _barn_walking: bool = false
 var _night_rest: bool = false
+var _growth_pulse: float = 1.0
+var _growth_tween: Tween
 
 func _ready() -> void:
 	age_days = maxf(0.0, starting_age_days)
+	development_days = age_days
 	_wait_remaining = start_delay
 	_play_animation(IDLE)
 	_create_selection_target()
+	_update_visual_growth()
 	set_physics_process(not route.is_empty() or _trough != null or _water != null)
 
 func _physics_process(delta: float) -> void:
@@ -296,17 +310,40 @@ func advance_age(days: float) -> void:
 	if days <= 0.0:
 		return
 	age_days += days
+	var adult_development := piglet_duration_days + juvenile_duration_days
+	if development_days >= adult_development:
+		return
+	var previous_stage := growth_stage()
+	development_days = minf(adult_development, development_days + days * growth_rate())
+	_update_visual_growth()
+	var current_stage := growth_stage()
+	if current_stage != previous_stage:
+		_celebrate_growth()
+		growth_stage_reached.emit(self, previous_stage, current_stage)
+	if development_days >= adult_development:
+		growth_completed.emit()
+
+func _celebrate_growth() -> void:
+	if _growth_tween != null and _growth_tween.is_valid():
+		_growth_tween.kill()
+	_growth_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	_growth_tween.tween_method(_set_growth_pulse, _growth_pulse, 1.16, 0.28)
+	_growth_tween.tween_method(_set_growth_pulse, 1.16, 1.0, 0.45)
+
+func _set_growth_pulse(pulse: float) -> void:
+	_growth_pulse = pulse
 	_update_visual_growth()
 
+func growth_rate() -> float:
+	var nutrition := clampf(minf(fullness(), 100.0 - thirst) / 80.0, 0.0, 1.0)
+	var comfort := clampf(happiness / 80.0, 0.0, 1.0)
+	return lerpf(minimum_growth_rate, 1.0, nutrition * comfort)
+
 func _update_visual_growth() -> void:
-	if adult_model_scale <= _starting_model_scale.x:
-		return
-	var adult_age := piglet_duration_days + juvenile_duration_days
-	if starting_age_days >= adult_age:
-		return
-	var progress := clampf((age_days - starting_age_days) / (adult_age - starting_age_days), 0.0, 1.0)
-	var target := _starting_model_scale * (adult_model_scale / _starting_model_scale.x)
-	var next_scale := _starting_model_scale.lerp(target, progress)
+	var next_scale := _starting_model_scale
+	if adult_model_scale > 0.0 and _starting_model_scale.x > 0.0:
+		next_scale *= (adult_model_scale / _starting_model_scale.x) * (body_length_cm() / ADULT_LENGTH_CM)
+	next_scale *= _growth_pulse
 	if next_scale.is_equal_approx(scale):
 		return
 	# The selection area follows the same uniform growth as the model.
@@ -314,24 +351,33 @@ func _update_visual_growth() -> void:
 	_selection_marker.pixel_size = 0.0025 / scale.x
 
 func growth_stage() -> GrowthStage:
-	if age_days < piglet_duration_days:
+	if development_days < piglet_duration_days:
 		return GrowthStage.PIGLET
-	if age_days < piglet_duration_days + juvenile_duration_days:
+	if development_days < piglet_duration_days + juvenile_duration_days:
 		return GrowthStage.JUVENILE
 	return GrowthStage.ADULT
 
 func growth_progress() -> float:
-	return clampf(age_days / (piglet_duration_days + juvenile_duration_days), 0.0, 1.0)
+	return clampf(development_days / (piglet_duration_days + juvenile_duration_days), 0.0, 1.0)
 
-func days_raised() -> float:
-	return maxf(0.0, age_days - starting_age_days)
+func body_length_cm() -> float:
+	return _growth_measurement(NEWBORN_LENGTH_CM, JUVENILE_LENGTH_CM, ADULT_LENGTH_CM)
+
+func weight_kg() -> float:
+	return _growth_measurement(NEWBORN_WEIGHT_KG, JUVENILE_WEIGHT_KG, ADULT_WEIGHT_KG)
+
+func _growth_measurement(newborn: float, juvenile: float, adult: float) -> float:
+	if development_days < piglet_duration_days:
+		return lerpf(newborn, juvenile, clampf(development_days / piglet_duration_days, 0.0, 1.0))
+	var progress := clampf((development_days - piglet_duration_days) / juvenile_duration_days, 0.0, 1.0)
+	return lerpf(juvenile, adult, progress)
 
 func days_until_next_stage() -> float:
 	match growth_stage():
 		GrowthStage.PIGLET:
-			return piglet_duration_days - age_days
+			return (piglet_duration_days - development_days) / growth_rate()
 		GrowthStage.JUVENILE:
-			return piglet_duration_days + juvenile_duration_days - age_days
+			return (piglet_duration_days + juvenile_duration_days - development_days) / growth_rate()
 	return 0.0
 
 func fullness() -> float:

@@ -115,7 +115,49 @@ func _run() -> void:
 	if paused or menu.visible or float(first_pig.get("thirst")) <= paused_thirst or float(first_pig.get("age_days")) <= paused_age:
 		_fail("Resume did not restart the simulation.")
 		return
-	print("Pig selection, care, empty troughs, rest and pause/resume verified.")
+	var demo := pen.get_node("Piglet02") as Node3D
+	var notice := hud.get_node("GrowthNotice") as PanelContainer
+	var detail := notice.get_node("Message/Details") as Label
+	var transition := notice.get_node("Message/Transition") as Label
+	var preview := notice.get_node("Message/Preview/Viewport/Pig") as Node3D
+	demo.set("hunger", 0.0)
+	demo.set("thirst", 0.0)
+	demo.set("happiness", 100.0)
+	if float(demo.call("days_until_next_stage")) > 1.0 or int(demo.call("growth_stage")) != 0:
+		_fail("The demo piglet was not set up one day away from passing the stage.")
+		return
+	demo.call("advance_age", 1.0)
+	if not notice.visible or detail.text != "Heo con 2" or transition.text != "Heo con  →  Heo tơ":
+		_fail("The demo piglet did not show a named growth notification.")
+		return
+	var preview_start := preview.scale.x
+	await create_timer(0.25).timeout
+	if float(demo.get("_growth_pulse")) <= 1.0:
+		_fail("The demo piglet did not play its growth animation.")
+		return
+	if preview.scale.x <= preview_start:
+		_fail("The preview pig did not animate inside the notification.")
+		return
+	await create_timer(0.6).timeout
+	if not is_equal_approx(float(demo.get("_growth_pulse")), 1.0):
+		_fail("The growth animation did not settle back to normal size.")
+		return
+	var close_notice := notice.get_node("Message/Header/Close") as Button
+	close_notice.pressed.emit()
+	if notice.visible:
+		_fail("Closing the growth notification did not hide it.")
+		return
+	demo.emit_signal("growth_stage_reached", demo, 0, 1)
+	await process_frame
+	var view_center := root.get_visible_rect().get_center()
+	if notice.get_global_rect().get_center().distance_to(view_center) > 2.0:
+		_fail("The growth notification was not centered.")
+		return
+	await create_timer(10.1, true, false, true).timeout
+	if notice.visible:
+		_fail("The growth notification did not close after ten seconds.")
+		return
+	print("Pig selection, care, pause/resume and growth celebration verified.")
 	quit()
 
 func _camera_covers_ground(pen: Node) -> bool:
