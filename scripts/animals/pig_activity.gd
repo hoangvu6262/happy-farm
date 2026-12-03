@@ -41,9 +41,11 @@ enum GrowthStage { PIGLET, JUVENILE, ADULT }
 @export_range(0.0, 3650.0, 0.1) var starting_age_days: float = 4.0
 @export_range(1.0, 365.0, 0.1) var piglet_duration_days: float = 9.0
 @export_range(1.0, 365.0, 0.1) var juvenile_duration_days: float = 20.0
+@export_range(0.0, 100.0, 0.1) var adult_model_scale: float = 0.0
 @export var play_partner_path: NodePath
 
 @onready var _animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
+@onready var _starting_model_scale: Vector3 = scale
 @onready var _trough: TroughFeed = get_node_or_null(feeding_trough_path) as TroughFeed if not feeding_trough_path.is_empty() else null
 @onready var _water: TroughFeed = get_node_or_null(water_trough_path) as TroughFeed
 @onready var _play_partner: Node3D = get_node_or_null(play_partner_path) as Node3D if not play_partner_path.is_empty() else null
@@ -291,7 +293,25 @@ func _face(destination: Vector3, delta: float) -> void:
 		rotation.y = rotate_toward(rotation.y, facing, TURN_SPEED * delta)
 
 func advance_age(days: float) -> void:
-	age_days += maxf(0.0, days)
+	if days <= 0.0:
+		return
+	age_days += days
+	_update_visual_growth()
+
+func _update_visual_growth() -> void:
+	if adult_model_scale <= _starting_model_scale.x:
+		return
+	var adult_age := piglet_duration_days + juvenile_duration_days
+	if starting_age_days >= adult_age:
+		return
+	var progress := clampf((age_days - starting_age_days) / (adult_age - starting_age_days), 0.0, 1.0)
+	var target := _starting_model_scale * (adult_model_scale / _starting_model_scale.x)
+	var next_scale := _starting_model_scale.lerp(target, progress)
+	if next_scale.is_equal_approx(scale):
+		return
+	# The selection area follows the same uniform growth as the model.
+	scale = next_scale
+	_selection_marker.pixel_size = 0.0025 / scale.x
 
 func growth_stage() -> GrowthStage:
 	if age_days < piglet_duration_days:

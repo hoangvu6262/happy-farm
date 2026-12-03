@@ -337,6 +337,7 @@ start_delay = 2.1
 feeding_trough_path = NodePath("../Trough02/FeedInteraction")
 display_name = "Heo tơ"
 starting_age_days = 14.0
+adult_model_scale = 17.0
 
 [node name="Piglet" parent="." unique_id=598295069 instance=ExtResource("2_wmtd1")]
 transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 1.42, -0.15, 0.96)
@@ -348,6 +349,7 @@ start_delay = 0.9
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 1"
+adult_model_scale = 17.0
 
 [node name="Piglet02" parent="." unique_id=886080722 instance=ExtResource("2_wmtd1")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -1.77, -0.15, 0.28)
@@ -359,6 +361,7 @@ start_delay = 0.75
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 2"
+adult_model_scale = 17.0
 play_partner_path = NodePath("../Piglet03")
 
 [node name="Piglet03" parent="." unique_id=417659055 instance=ExtResource("2_wmtd1")]
@@ -371,6 +374,7 @@ start_delay = 1.25
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 3"
+adult_model_scale = 17.0
 
 [node name="Piglet04" parent="." unique_id=206883560 instance=ExtResource("2_wmtd1")]
 transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 1.12, -0.15, 0.55)
@@ -382,6 +386,7 @@ start_delay = 1.75
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 4"
+adult_model_scale = 17.0
 
 [node name="Trough02" parent="." unique_id=1836665493 instance=ExtResource("1_ibmro")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.83, -0.07587, 1.65)

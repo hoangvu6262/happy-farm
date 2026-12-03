@@ -848,7 +848,7 @@ scaling belongs to GAME-034 and care-based growth to GAME-035.
 
 ## GAME-034 — Visual Growth
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-033
 
@@ -864,6 +864,14 @@ Acceptance criteria:
 - Animals visibly grow.
 - Growth does not break navigation.
 - Adult size remains stable.
+
+Piglets and the juvenile interpolate from their scene-authored size to a
+configurable adult size as the farm clock advances. The clickable area
+follows the model, while floor height and waypoint coordinates stay fixed.
+The prototype uses its existing model across all stages. Godot 4.7.2 headless
+checks growth, selection area size, ground height and the adult size cap.
+Manual review: check spacing at the small troughs and inside the barn after
+the pigs reach adult size. Growth based on care belongs to GAME-035.
 
 ## GAME-035 — Care-Based Growth
 
