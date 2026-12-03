@@ -963,11 +963,11 @@ The farm reserves four piglet places per litter by default, rejects duplicate
 requests, and records a gestation of 12 game days. The boar starts cooldown
 on confirmation. Headless Godot checks the picker, incompatible and opted-out
 pairs, insufficient capacity, duplicate requests, and the due date. Check
-the picker visually. GAME-038 will materialize the reserved litter at birth.
+the picker visually. GAME-038 materializes the reserved litter at birth.
 
 ## GAME-038 — Offspring Spawning
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-037
 
@@ -985,6 +985,15 @@ Acceptance criteria:
 - New animals behave independently.
 - No duplicate identifiers.
 - Offspring use valid navigation areas.
+
+Due litters spawn in reserved batches at clear points in the piglet yard.
+Each newborn has an individual ID and parent IDs, starts at age zero, can
+be selected or listed in the herd panel, and follows a short individual
+yard route. The litter reservation clears after birth and the sow starts
+recovery. Godot headless verified due timing, bounds, unique IDs, selection
+and independent movement. Check spacing and visibility in the game window.
+Newborns use the existing piglet troughs; nursing and beds for the expanded
+herd are future work.
 
 ## GAME-039 — Lifecycle UI
 

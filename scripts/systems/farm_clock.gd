@@ -1,5 +1,7 @@
 extends Node
 
+signal pig_added(pig: Node3D)
+
 const PigActivity = preload("res://scripts/animals/pig_activity.gd")
 const SUN_ICON = preload("res://assets/ui/icons/sun.png")
 const MOON_ICON = preload("res://assets/ui/icons/moon.png")
@@ -18,6 +20,8 @@ const STAGGER_SECONDS: float = 0.65
 @export_range(2, 100) var enclosure_capacity: int = 20
 @export_range(0.1, 60.0, 0.1) var gestation_days: float = 12.0
 @export_range(1, 10) var piglets_per_litter: int = 4
+@export var newborn_model: PackedScene
+@export var newborn_spawn_points: PackedVector3Array
 
 @onready var _sun: DirectionalLight3D = $"../DirectionalLight3D"
 @onready var _environment: Environment = $"../WorldEnvironment".environment
@@ -33,6 +37,7 @@ const STAGGER_SECONDS: float = 0.65
 var _pigs: Array[PigActivity] = []
 var _elapsed_minutes: float
 var _is_night: bool = false
+var _next_newborn_number: int = 1
 
 func _ready() -> void:
 	_skip_button.pressed.connect(skip_night)
@@ -88,6 +93,57 @@ func _advance_to(minutes: float) -> void:
 		if is_instance_valid(pig):
 			pig.advance_age(days)
 	_update_time()
+	_spawn_due_litters()
+
+func _spawn_due_litters() -> void:
+	if newborn_model == null or newborn_spawn_points.is_empty():
+		return
+	for sow in _pigs.duplicate():
+		if not is_instance_valid(sow) or not sow.has_pending_litter() or sow.litter_days_remaining() > 0.000001:
+			continue
+		var spots := _available_newborn_spots(sow.reserved_piglet_count)
+		if spots.size() < sow.reserved_piglet_count:
+			continue
+		for spot in spots:
+			_spawn_piglet(sow, spot)
+		sow.finish_litter()
+
+func _available_newborn_spots(count: int) -> PackedVector3Array:
+	var spots := PackedVector3Array()
+	for spot in newborn_spawn_points:
+		var occupied := false
+		for pig in _pigs:
+			if is_instance_valid(pig) and Vector2(pig.position.x, pig.position.z).distance_to(Vector2(spot.x, spot.z)) < 0.22:
+				occupied = true
+				break
+		if not occupied:
+			spots.append(spot)
+			if spots.size() >= count:
+				break
+	return spots
+
+func _spawn_piglet(sow: PigActivity, spot: Vector3) -> void:
+	var piglet := newborn_model.instantiate() as Node3D
+	piglet.set_script(PigActivity)
+	var newborn := piglet as PigActivity
+	newborn.name = "Newborn_%d" % _next_newborn_number
+	newborn.display_name = "Heo sơ sinh %d" % _next_newborn_number
+	_next_newborn_number += 1
+	newborn.mother_id = sow.animal_id
+	var sire := sow.litter_sire as PigActivity
+	if is_instance_valid(sire):
+		newborn.father_id = sire.animal_id
+	newborn.sex = PigActivity.Sex.MALE if _next_newborn_number % 2 == 0 else PigActivity.Sex.FEMALE
+	newborn.starting_age_days = 0.0
+	newborn.adult_model_scale = 17.0
+	newborn.position = spot
+	newborn.route = PackedVector3Array([spot, spot + Vector3(-0.32, 0.0, -0.18)])
+	newborn.walk_speed = 0.3
+	newborn.feeding_trough_path = NodePath("../Trough03/FeedInteraction")
+	newborn.water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
+	get_parent().add_child(newborn)
+	_pigs.append(newborn)
+	pig_added.emit(newborn)
 
 func _update_time() -> void:
 	var day := floori(_elapsed_minutes / MINUTES_PER_DAY) + 1

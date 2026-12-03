@@ -71,11 +71,19 @@ func _ready() -> void:
 	for child in get_parent().get_children():
 		var pig := child as PigActivity
 		if pig != null:
-			pig.selected.connect(_select)
-			pig.growth_stage_reached.connect(_on_growth_stage_reached)
+			_connect_pig(pig)
+	_farm_clock.pig_added.connect(_connect_pig)
 	set_process(false)
 	var hint: Label = $ControlsHint
 	create_tween().tween_property(hint, "modulate:a", 0.0, 0.4).set_delay(8.0)
+
+func _connect_pig(pig: Node3D) -> void:
+	var animal := pig as PigActivity
+	animal.selected.connect(_select)
+	animal.growth_stage_reached.connect(_on_growth_stage_reached)
+	if _herd_panel.visible:
+		_close_herd()
+		_toggle_herd()
 
 func _on_growth_stage_reached(pig: Node3D, previous_stage: PigActivity.GrowthStage, stage: PigActivity.GrowthStage) -> void:
 	var animal := pig as PigActivity

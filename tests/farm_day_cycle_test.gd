@@ -156,11 +156,43 @@ func _run() -> void:
 	if clock.call("request_breeding", pig, sow) == "":
 		_fail("The same pair could submit a duplicate pregnancy.")
 		return
-	clock.call("advance_time", day_seconds * 12.0)
-	if float(sow.call("litter_days_remaining")) > 0.01 or not sow.call("has_pending_litter") or int(sow.get("reserved_piglet_count")) != 4:
-		_fail("The pending litter did not become due while keeping its reservation.")
+	clock.call("advance_time", day_seconds * 11.75)
+	if pen.has_node("Newborn_1") or not sow.call("has_pending_litter"):
+		_fail("Piglets appeared before the due date.")
 		return
-	print("Day/night, growth, pair selection and reserved litter timing verified.")
+	clock.call("advance_time", day_seconds * 0.25)
+	if sow.call("has_pending_litter") or int(sow.get("reserved_piglet_count")) != 0 or float(sow.get("breeding_cooldown_remaining")) <= 0.0:
+		_fail("Birth did not release the reservation and start the sow's recovery.")
+		return
+	var newborn_ids: Array[StringName] = []
+	for number in range(1, 5):
+		var newborn := pen.get_node_or_null("Newborn_%d" % number) as Node3D
+		if newborn == null:
+			_fail("The reserved litter did not spawn in full.")
+			return
+		var id: StringName = newborn.get("animal_id")
+		if id.is_empty() or newborn_ids.has(id) or int(newborn.call("growth_stage")) != 0 or float(newborn.get("age_days")) != 0.0:
+			_fail("A newborn lacked a unique ID or did not start at age zero.")
+			return
+		newborn_ids.append(id)
+		if newborn.get("mother_id") != sow.get("animal_id") or newborn.get("father_id") != pig.get("animal_id"):
+			_fail("The newborn did not retain both parent IDs.")
+			return
+		if not Rect2(0.79, 0.24, 0.93, 0.63).has_point(Vector2(newborn.position.x, newborn.position.z)):
+			_fail("A newborn was placed outside the birthing area.")
+			return
+	var first_newborn := pen.get_node("Newborn_1") as Node3D
+	first_newborn.emit_signal("selected", first_newborn)
+	var name_field := hud.get_node("Card/Heading") as LineEdit
+	if name_field.text != "Heo sơ sinh 1":
+		_fail("A newborn could not be selected through its status card.")
+		return
+	var born_position := first_newborn.position
+	await create_timer(3.0).timeout
+	if first_newborn.position.distance_to(born_position) < 0.02 or pen.has_node("Newborn_5"):
+		_fail("The newborn did not move independently or the litter was spawned again.")
+		return
+	print("Day/night, growth, pairing, and independent newborns verified.")
 	quit()
 
 func _fail(message: String) -> void:

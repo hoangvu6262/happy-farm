@@ -48,6 +48,9 @@ enum Sex { FEMALE, MALE }
 @export var feeding_trough_path: NodePath
 @export var water_trough_path: NodePath = NodePath("../WaterTrough/WaterInteraction")
 @export var display_name: String = "Heo"
+var animal_id: StringName
+var mother_id: StringName
+var father_id: StringName
 @export var sex: Sex = Sex.FEMALE
 var breeding_enabled: bool = false:
 	set(enabled):
@@ -97,6 +100,8 @@ var _growth_pulse: float = 1.0
 var _growth_tween: Tween
 
 func _ready() -> void:
+	if animal_id.is_empty():
+		animal_id = name
 	age_days = maxf(0.0, starting_age_days)
 	development_days = age_days
 	_wait_remaining = start_delay
@@ -401,6 +406,12 @@ func reserve_litter(sire: Node3D, duration_days: float, count: int) -> void:
 	litter_sire = sire
 	litter_due_age = age_days + duration_days
 	reserved_piglet_count = count
+
+func finish_litter() -> void:
+	litter_due_age = -1.0
+	litter_sire = null
+	reserved_piglet_count = 0
+	start_breeding_cooldown()
 
 func growth_progress() -> float:
 	return clampf(development_days / (piglet_duration_days + juvenile_duration_days), 0.0, 1.0)
