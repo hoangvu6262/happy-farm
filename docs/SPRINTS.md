@@ -912,7 +912,7 @@ review: tune the rate over a normal session and check the HUD estimate.
 
 ## GAME-036 — Animal Sex and Breeding Eligibility
 
-Status: TODO
+Status: REVIEW
 Priority: P1
 Dependencies: GAME-033
 
@@ -929,6 +929,12 @@ Acceptance criteria:
 - Ineligible animals cannot breed.
 - Eligibility is predictable.
 - Breeding can be enabled or disabled.
+
+Each pig has an assigned sex and an opt-in setting on its card. The
+individual check requires adulthood, a configurable happiness threshold
+(70% by default), and no remaining cooldown. The default cooldown is six
+game days and follows the farm clock. Pair compatibility, capacity and
+breeding requests belong to GAME-037. Review the new card layout in-game.
 
 ## GAME-037 — Breeding System
 

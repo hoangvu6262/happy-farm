@@ -32,6 +32,46 @@ func _run() -> void:
 	var other_pig := pen.get_node("PigAdult")
 	var other_name: String = other_pig.get("display_name")
 	first_pig.emit_signal("selected", first_pig)
+	var breeding_toggle := hud.get_node("Card/BreedingToggle") as CheckButton
+	var breeding_status := hud.get_node("Card/BreedingStatus") as Label
+	await process_frame
+	var card := hud.get_node("Card") as Panel
+	var care_actions := card.get_node("CareActions") as HBoxContainer
+	var care_rect := care_actions.get_global_rect()
+	var status_rect := breeding_status.get_global_rect()
+	var toggle_rect := breeding_toggle.get_global_rect()
+	if care_rect.end.y >= status_rect.position.y or status_rect.end.y >= toggle_rect.position.y or not card.get_global_rect().encloses(toggle_rect):
+		_fail("The care actions and breeding rows overlap or extend outside the pig card.")
+		return
+	if first_pig.call("can_breed") or not breeding_status.text.begins_with("Đực"):
+		_fail("The boar did not show its sex or was eligible while breeding was disabled.")
+		return
+	breeding_toggle.button_pressed = true
+	first_pig.set("happiness", 69.0)
+	if first_pig.call("can_breed"):
+		_fail("A pig below the happiness threshold was eligible.")
+		return
+	first_pig.set("happiness", 70.0)
+	if not first_pig.call("can_breed"):
+		_fail("An enabled, happy adult was not eligible.")
+		return
+	first_pig.call("start_breeding_cooldown")
+	first_pig.call("advance_age", 5.5)
+	if first_pig.call("can_breed"):
+		_fail("A pig was eligible before its cooldown elapsed.")
+		return
+	first_pig.call("advance_age", 0.5)
+	if not first_pig.call("can_breed"):
+		_fail("Eligibility did not return when the cooldown elapsed.")
+		return
+	breeding_toggle.button_pressed = false
+	var young_pig := pen.get_node("Piglet")
+	young_pig.set("breeding_enabled", true)
+	young_pig.set("happiness", 100.0)
+	if young_pig.call("can_breed"):
+		_fail("A piglet was eligible for breeding.")
+		return
+	young_pig.set("breeding_enabled", false)
 	var name_field := hud.get_node_or_null("Card/Heading") as LineEdit
 	if name_field == null or name_field.text != first_pig.get("display_name"):
 		_fail("Selecting a pig did not open its editable name.")

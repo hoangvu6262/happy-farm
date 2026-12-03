@@ -37,6 +37,7 @@ const ADULT_WEIGHT_KG: float = 110.0
 
 enum FeedingState { NONE, APPROACH, EAT }
 enum GrowthStage { PIGLET, JUVENILE, ADULT }
+enum Sex { FEMALE, MALE }
 
 @export var route: PackedVector3Array
 @export var stop_durations: PackedFloat32Array
@@ -46,6 +47,10 @@ enum GrowthStage { PIGLET, JUVENILE, ADULT }
 @export var feeding_trough_path: NodePath
 @export var water_trough_path: NodePath = NodePath("../WaterTrough/WaterInteraction")
 @export var display_name: String = "Heo"
+@export var sex: Sex = Sex.FEMALE
+@export var breeding_enabled: bool = false
+@export_range(0.0, 100.0, 1.0) var breeding_min_happiness: float = 70.0
+@export_range(0.0, 60.0, 0.5) var breeding_cooldown_days: float = 6.0
 @export_range(0.0, 3650.0, 0.1) var starting_age_days: float = 4.0
 @export_range(1.0, 365.0, 0.1) var piglet_duration_days: float = 9.0
 @export_range(1.0, 365.0, 0.1) var juvenile_duration_days: float = 20.0
@@ -62,6 +67,7 @@ enum GrowthStage { PIGLET, JUVENILE, ADULT }
 @export_range(0.0, 100.0) var hunger: float = 65.0
 var age_days: float = 0.0
 var development_days: float = 0.0
+var breeding_cooldown_remaining: float = 0.0
 @export_range(0.0, 100.0) var thirst: float = 25.0
 @export_range(0.0, 100.0) var happiness: float = 60.0
 var energy: float = 100.0
@@ -310,6 +316,7 @@ func advance_age(days: float) -> void:
 	if days <= 0.0:
 		return
 	age_days += days
+	breeding_cooldown_remaining = maxf(0.0, breeding_cooldown_remaining - days)
 	var adult_development := piglet_duration_days + juvenile_duration_days
 	if development_days >= adult_development:
 		return
@@ -356,6 +363,23 @@ func growth_stage() -> GrowthStage:
 	if development_days < piglet_duration_days + juvenile_duration_days:
 		return GrowthStage.JUVENILE
 	return GrowthStage.ADULT
+
+func breeding_block_reason() -> String:
+	if not breeding_enabled:
+		return "Đã tắt phối giống"
+	if growth_stage() != GrowthStage.ADULT:
+		return "Chưa trưởng thành"
+	if breeding_cooldown_remaining > 0.0:
+		return "Đang hồi phục"
+	if happiness < breeding_min_happiness:
+		return "Hạnh phúc chưa đủ"
+	return ""
+
+func can_breed() -> bool:
+	return breeding_block_reason().is_empty()
+
+func start_breeding_cooldown() -> void:
+	breeding_cooldown_remaining = breeding_cooldown_days
 
 func growth_progress() -> float:
 	return clampf(development_days / (piglet_duration_days + juvenile_duration_days), 0.0, 1.0)

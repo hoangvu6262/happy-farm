@@ -75,6 +75,22 @@ corner_radius_bottom_right = 12
 shadow_color = Color(0, 0, 0, 0.35)
 shadow_size = 7
 
+[sub_resource type="StyleBoxFlat" id="PigCardPanel"]
+bg_color = Color(0.29, 0.19, 0.12, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70, 0.49, 0.27, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0.12, 0.07, 0.03, 0.38)
+shadow_size = 4
+
+[sub_resource type="StyleBoxEmpty" id="PigCardToggleBackground"]
+
 [sub_resource type="StandardMaterial3D" id="MudMaterial"]
 albedo_color = Color(0.28, 0.16, 0.09, 1)
 roughness = 0.4
@@ -112,6 +128,7 @@ stop_durations = PackedFloat32Array(3.5, 0.5, 2.4, 1)
 start_delay = 0.6
 feeding_trough_path = NodePath("../trough/FeedInteraction")
 display_name = "Heo bố"
+sex = 1
 starting_age_days = 36.0
 
 [node name="Skeleton3D" parent="Pig_father/Sketchfab_model/ff5150d6a825427a9a9c1d86002fc269_fbx/Object_2/RootNode/8(C)_ Pig_White/Object_5" parent_id_path=PackedInt32Array(1539945809, 351106304) index="0" unique_id=723785624]
@@ -367,6 +384,7 @@ start_delay = 0.9
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 1"
+sex = 1
 adult_model_scale = 17.0
 
 [node name="Piglet02" parent="." unique_id=886080722 instance=ExtResource("2_wmtd1")]
@@ -396,6 +414,7 @@ start_delay = 1.25
 feeding_trough_path = NodePath("../Trough03/FeedInteraction")
 water_trough_path = NodePath("../PigletWaterTrough/WaterInteraction")
 display_name = "Heo con 3"
+sex = 1
 adult_model_scale = 17.0
 
 [node name="Piglet04" parent="." unique_id=206883560 instance=ExtResource("2_wmtd1")]
@@ -651,16 +670,17 @@ visible = false
 offset_left = 18.0
 offset_top = 55.0
 offset_right = 190.0
-offset_bottom = 220.0
+offset_bottom = 287.0
 mouse_filter = 2
 theme = ExtResource("farm_ui")
+theme_override_styles/panel = SubResource("PigCardPanel")
 
 [node name="Heading" type="LineEdit" parent="FeedingHud/Card" unique_id=2031086542]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 7.0
+offset_top = 9.0
 offset_right = 139.0
-offset_bottom = 30.0
+offset_bottom = 32.0
 tooltip_text = "Nhập tên mới rồi nhấn Enter"
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_font_sizes/font_size = 13
@@ -669,7 +689,7 @@ text = "Heo lớn"
 
 [node name="Growth" type="Label" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 32.0
+offset_top = 36.0
 offset_right = 162.0
 mouse_filter = 1
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
@@ -678,9 +698,9 @@ theme_override_font_sizes/font_size = 12
 [node name="Close" type="Button" parent="FeedingHud/Card" unique_id=1782126504]
 layout_mode = 0
 offset_left = 141.0
-offset_top = 7.0
+offset_top = 9.0
 offset_right = 165.0
-offset_bottom = 30.0
+offset_bottom = 32.0
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 0.94, 1)
 tooltip_text = "Đóng bảng trạng thái"
@@ -691,7 +711,7 @@ flat = true
 
 [node name="Fullness" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 52.0
+offset_top = 56.0
 offset_right = 83.0
 mouse_filter = 1
 tooltip_text = "Độ no"
@@ -710,7 +730,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 [node name="Thirst" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 88.0
-offset_top = 52.0
+offset_top = 56.0
 offset_right = 161.0
 mouse_filter = 1
 tooltip_text = "Độ khát"
@@ -729,7 +749,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 [node name="Happiness" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 73.0
+offset_top = 76.0
 offset_right = 83.0
 mouse_filter = 1
 tooltip_text = "Hạnh phúc"
@@ -748,7 +768,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 [node name="Energy" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 88.0
-offset_top = 73.0
+offset_top = 76.0
 offset_right = 161.0
 mouse_filter = 1
 tooltip_text = "Năng lượng"
@@ -769,7 +789,7 @@ theme_override_font_sizes/font_size = 12
 
 [node name="Measurements" type="Label" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 95.0
+offset_top = 98.0
 offset_right = 162.0
 mouse_filter = 1
 theme_override_font_sizes/font_size = 12
@@ -777,16 +797,17 @@ tooltip_text = "Chiều dài và cân nặng giả lập"
 
 [node name="Activity" type="Label" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 114.0
+offset_top = 117.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.66, 1)
 theme_override_font_sizes/font_size = 12
 
 [node name="CareActions" type="HBoxContainer" parent="FeedingHud/Card"]
 offset_left = 10.0
-offset_top = 130.0
+offset_top = 136.0
 offset_right = 162.0
-offset_bottom = 152.0
+offset_bottom = 170.0
+theme_override_constants/separation = 8
 
 [node name="Eat" type="Button" parent="FeedingHud/Card/CareActions"]
 layout_mode = 2
@@ -805,6 +826,40 @@ icon = ExtResource("water_icon")
 icon_alignment = 1
 theme_override_constants/icon_max_width = 19
 tooltip_text = "Đi uống"
+
+[node name="BreedingDivider" type="ColorRect" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 178.0
+offset_right = 162.0
+offset_bottom = 179.0
+mouse_filter = 2
+color = Color(0.78, 0.57, 0.30, 0.47)
+
+[node name="BreedingToggle" type="CheckButton" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 202.0
+offset_right = 162.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(1, 0.91, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.97, 0.89, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.91, 0.76, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.97, 0.89, 1)
+theme_override_colors/font_focus_color = Color(1, 0.97, 0.89, 1)
+theme_override_styles/normal = SubResource("PigCardToggleBackground")
+theme_override_styles/hover = SubResource("PigCardToggleBackground")
+theme_override_styles/pressed = SubResource("PigCardToggleBackground")
+theme_override_styles/hover_pressed = SubResource("PigCardToggleBackground")
+theme_override_font_sizes/font_size = 12
+text = "Cho phối giống"
+tooltip_text = "Cho phép dùng con này để phối giống"
+
+[node name="BreedingStatus" type="Label" parent="FeedingHud/Card"]
+offset_left = 10.0
+offset_top = 182.0
+offset_right = 162.0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.87, 0.66, 1)
 
 [node name="Clock" type="CenterContainer" parent="FeedingHud" unique_id=970790694]
 anchors_preset = 10

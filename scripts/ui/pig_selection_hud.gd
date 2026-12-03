@@ -20,6 +20,8 @@ enum Supply { NONE, FEED, WATER }
 @onready var _happiness_row: HBoxContainer = $Card/Happiness
 @onready var _growth: Label = $Card/Growth
 @onready var _measurements: Label = $Card/Measurements
+@onready var _breeding_toggle: CheckButton = $Card/BreedingToggle
+@onready var _breeding_status: Label = $Card/BreedingStatus
 @onready var _feed_button: Button = $SupplyPicker/Choices/Feed
 @onready var _water_button: Button = $SupplyPicker/Choices/Water
 @onready var _cancel_button: Button = $SupplyPicker/Choices/Cancel
@@ -39,6 +41,7 @@ var _growth_messages: Array[Dictionary] = []
 var _preview_tween: Tween
 
 func _ready() -> void:
+	_breeding_toggle.toggled.connect(_set_breeding_enabled)
 	$HerdButton.pressed.connect(_toggle_herd)
 	$HerdPanel/Content/Header/Close.pressed.connect(_close_herd)
 	_herd.item_selected.connect(_select_herd_pig)
@@ -189,6 +192,7 @@ func _select(pig: Node3D) -> void:
 	if _selected_pig == null:
 		return
 	_selected_pig.set_selected(true)
+	_breeding_toggle.set_pressed_no_signal(_selected_pig.breeding_enabled)
 	_show_selected_name()
 	_card.show()
 	set_process(true)
@@ -216,6 +220,10 @@ func _process(delta: float) -> void:
 		floori(_selected_pig.body_length_cm()),
 		("%.1f" % (floorf(_selected_pig.weight_kg() * 10.0) / 10.0)).replace(".", ","),
 	]
+	var sex_name := "Đực" if _selected_pig.sex == PigActivity.Sex.MALE else "Cái"
+	var blocked := _selected_pig.breeding_block_reason()
+	_breeding_status.text = "%s · %s" % [sex_name, "Đủ điều kiện" if blocked.is_empty() else blocked]
+	_breeding_status.tooltip_text = "Cần trưởng thành, hạnh phúc từ %d%% và hết thời gian hồi phục." % roundi(_selected_pig.breeding_min_happiness)
 	_growth.tooltip_text = "%s · Tuổi %d ngày game" % [stage, floori(_selected_pig.age_days)]
 	if remaining > 0.0:
 		_growth.tooltip_text += "\nƯớc tính theo mức chăm sóc hiện tại"
@@ -224,6 +232,10 @@ func _process(delta: float) -> void:
 	_happiness_row.tooltip_text = "Hạnh phúc"
 	if _selected_pig.happiness < 40.0:
 		_happiness_row.tooltip_text += " · " + _selected_pig.low_happiness_reason()
+
+func _set_breeding_enabled(enabled: bool) -> void:
+	if is_instance_valid(_selected_pig):
+		_selected_pig.breeding_enabled = enabled
 
 func _order_care(drink: bool) -> void:
 	if is_instance_valid(_selected_pig):
