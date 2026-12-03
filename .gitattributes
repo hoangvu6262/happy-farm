@@ -1,2 +1,25 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+
+# Large Godot models and textures. Keep their import settings in normal Git.
+assets/animals/pigs/pig_spotted.glb filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/farmer-house/prehistoric_house_asparn.glb filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/farmer-house/prehistoric_house_asparn_0.jpg filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/farmer-house/prehistoric_house_asparn_2.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/farmer-house/prehistoric_house_asparn_4.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/storage/medieval_warehouse.glb filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/storage/medieval_warehouse_1.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/storage/medieval_warehouse_3.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/storage/medieval_warehouse_5.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/buildings/storage/medieval_warehouse_7.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/environment/Village_Builder/glTF/mdvl_village_cottage_01.glb filter=lfs diff=lfs merge=lfs -text -eol
+assets/environment/quaternius_nature/glTF/BirchTree_Bark_Normal.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/environment/quaternius_nature/glTF/MapleTree_Bark_Normal.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/environment/quaternius_nature/glTF/NormalTree_Bark_Normal.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/environment/quaternius_nature/glTF/PalmTree_Trunk_Normal.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/environment/quaternius_nature/glTF/PineTree_Bark_Normal.png filter=lfs diff=lfs merge=lfs -text -eol
+"assets/farmers/Farmer by Quaternius - 7pn3R6hPvE.glb" filter=lfs diff=lfs merge=lfs -text -eol
+assets/props/feed/golden_harvest__rustic_hay_bales.glb filter=lfs diff=lfs merge=lfs -text -eol
+assets/props/feed/golden_harvest__rustic_hay_bales_2.png filter=lfs diff=lfs merge=lfs -text -eol
+assets/props/troughs/feeding_trough._low_poly_and_game-ready..glb filter=lfs diff=lfs merge=lfs -text -eol
+assets/props/troughs/feeding_trough._low_poly_and_game-ready_2.png filter=lfs diff=lfs merge=lfs -text -eol
