@@ -216,6 +216,9 @@ Giới hạn khởi điểm:
 
 ### 9.3 Hiển thị tăng trưởng
 
+- Tuổi cho biết giai đoạn sống. Cân nặng thể hiện mức phát triển của từng con, quyết định kích thước hiển thị và là cơ sở tính giá bán theo kg. Hai con cùng tuổi có thể khác cân nặng do điều kiện chăm sóc.
+- Heo không khỏe có thể ăn ít và chậm hoặc ngừng tăng cân. Trong MVP, heo giữ cân nặng và kích thước đã đạt khi ốm, rồi tiếp tục tăng trưởng khi hồi phục nếu vẫn còn trong giai đoạn tăng cân.
+- **[GL]** Ví dụ ở cùng ngày tuổi thứ 12 trong game, Bông nặng 31 kg nhờ được chăm đều, còn Mít nặng 26 kg sau một đợt ốm. Bảng của Mít hiển thị “Tăng cân chậm vì sức khỏe thấp” khi sức khỏe đang hạn chế tăng trưởng. Số cân trong ví dụ dùng để minh họa, chưa phải mốc cân bằng.
 - Scale hình ảnh nội suy theo căn bậc ba của tỷ lệ cân nặng để tránh heo phình quá mức.
 - Collision và điểm tương tác cập nhật theo mốc giai đoạn, không thay đổi mỗi frame.
 - Nếu có model riêng, chuyển model tại mốc sơ sinh/cai sữa/trưởng thành; nếu không, dùng scale và vật liệu biến thể.
@@ -240,7 +243,8 @@ Giới hạn khởi điểm:
 - Năng lượng giảm khi di chuyển, ăn, chơi; phục hồi khi nghỉ.
 - Sạch sẽ giảm từ thời gian trong chuồng, mật độ và lượng chất thải.
 - Stress tăng do đói/khát cao, chuồng bẩn, quá đông, bệnh hoặc bị di chuyển nhiều.
-- Hạnh phúc là chỉ số tổng hợp dùng cho UI và sinh sản.
+- Hạnh phúc là chỉ số 0–100 của từng con, dựa vào mức no, đủ nước, độ sạch, chỗ nghỉ và mật độ chuồng. Chỉ số thay đổi dần và bảng heo hiển thị nguyên nhân chính khi hạnh phúc thấp.
+- Heo vui có thể chơi và khám phá thường xuyên hơn. Hạnh phúc cao kéo dài có thể trở thành điều kiện sinh sản sau MVP **[GXN]**.
 
 ### 10.2 Ngưỡng phản hồi **[GL]**
 
@@ -313,10 +317,11 @@ FCR thấp hơn trong dải hợp lý là tốt hơn. Không dùng một FCR th�
 
 ### 12.1 Tắm heo
 
-- Người chơi chọn heo hoặc nhóm nhỏ rồi kích hoạt thao tác tắm tại điểm hợp lệ.
-- Tắm tăng sạch sẽ, giảm stress khi thời tiết nóng và tạo phản hồi hoạt ảnh/âm thanh.
-- Tắm quá thường xuyên không cộng thêm lợi ích; có cooldown ngắn để ngăn spam.
-- Nhân công có thể nhận công việc tắm theo ngưỡng sạch sẽ.
+- Đến lịch kiểm tra vệ sinh, heo đủ bẩn sẽ hiện lời nhắc nhẹ. Người chơi chọn **Tắm ngay**, **Để sau** hoặc **Giao nhân công** nếu đã thuê người. Hoãn một lần chỉ để độ sạch tiếp tục giảm theo sinh hoạt bình thường.
+- Khi chọn tắm thủ công và heo đã sẵn sàng tại điểm tắm, camera chuyển từ góc nhìn trang trại sang góc cận chếch bên hông. Người chơi hướng vòi bằng chuột và giữ nút chuột để xịt sạch các vệt bùn nhìn thấy được. Mục tiêu thời lượng **[GL]** là 10–20 giây mỗi con.
+- Nếu heo đang chơi, ăn hoặc ngủ, lệnh chờ đến khi hoạt động kết thúc. Trong lúc tắm, heo dành riêng cho thao tác này và quay về sinh hoạt bình thường sau đó.
+- Hoàn tất giúp tăng độ sạch và có thể tăng nhẹ hạnh phúc. Hoàn tất hoặc hủy đều đưa camera và điều khiển về trạng thái quản lý trang trại, đồng thời giải phóng heo và điểm tắm. Hủy giữa chừng không cấp thưởng hoàn tất. Có thời gian chờ ngắn giữa hai lần tắm cho cùng một con.
+- Nhân công dùng cùng quy tắc kiểm tra và giữ chỗ, không đổi camera người chơi. Bản thử đầu có một điểm tắm, một góc camera cận và vài vệt bùn. Tắm theo nhóm là mở rộng về sau.
 
 ### 12.2 Dọn chuồng
 
@@ -681,7 +686,9 @@ Hiển thị tối thiểu:
 
 - Tên, giới tính, tuổi, giai đoạn, cân nặng.
 - Đói, khát, sức khỏe, sạch sẽ, stress.
+- Hạnh phúc và nguyên nhân chính khi chỉ số thấp.
 - Tốc độ tăng cân gần đây và giá bán ước tính.
+- Lý do chậm lớn khi có, ví dụ thiếu nước, ăn ít hoặc sức khỏe thấp. Dùng cân nặng và xu hướng tăng cân để thể hiện mức phát triển của cá thể.
 - Trạng thái sinh sản nếu có.
 - Hành động: đổi tên, cho ăn, tắm, chuyển chuồng, phối giống, bán.
 
@@ -857,12 +864,16 @@ Lộ trình này là hướng thiết kế; chưa tự động thay thế các s
 - Mỗi heo có ID ổn định và dữ liệu riêng sau save/load.
 - Heo chuyển giai đoạn đúng theo thời gian mô phỏng và điều kiện chăm sóc.
 - Cân nặng chỉ tăng trong giới hạn cấu hình; chăm kém làm chậm rõ ràng.
+- Hai heo cùng tuổi được chăm khác nhau có thể đạt cân nặng khác nhau. Heo bị ốm tăng cân chậm hơn, giữ kích thước đã đạt và tiếp tục tăng trưởng khi hồi phục nếu còn trong giai đoạn tăng cân.
 - Hình ảnh/collision thay đổi mà không làm heo kẹt hoặc đi xuyên chuồng.
 
 ### 30.2 Chăm sóc
 
 - Heo tự tìm máng có chỗ khi đói/khát và xử lý được mục tiêu bị mất.
 - Cho ăn, uống, tắm và dọn chuồng cập nhật đúng tài nguyên và trạng thái.
+- Khi tới lịch tắm, lời nhắc cho phép hoãn hoặc giao việc. Chọn tắm khi heo đang chơi, ăn hay ngủ sẽ đưa lệnh vào hàng đợi và chỉ mở góc cận khi heo sẵn sàng.
+- Xịt đúng vệt bùn mới xóa vệt. Hoàn tất cập nhật độ sạch một lần. Hoàn tất và hủy đều trả camera, điều khiển và heo về trạng thái phù hợp. Nhân công thực hiện mà không đổi camera người chơi.
+- Bảng heo hiển thị hạnh phúc và lý do khi thấp. Sau khi cải thiện điều kiện gây giảm hạnh phúc, chỉ số phục hồi dần theo thời gian mô phỏng.
 - Không có lượng thức ăn/nước âm hoặc vượt sức chứa.
 - Bỏ bê tạo hậu quả có thể phục hồi; heo không chết trong MVP.
 
