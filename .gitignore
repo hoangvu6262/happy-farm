@@ -1,3 +1,17 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local operating system files
+.DS_Store
+Thumbs.db
+
+# Godot import output from asset catalog CSVs
+/assets/**/Contents.csv.import
+/assets/**/Contents.*.translation
+
+# Local copies of UI source packs. Keep license files and in-game assets.
+/assets/ui/kenney_ui-pack-adventure/*
+!/assets/ui/kenney_ui-pack-adventure/License.txt
+/assets/ui/seedling-farming-expansion/*
+!/assets/ui/seedling-farming-expansion/LICENSE.md
